@@ -5,16 +5,16 @@
 > 读法：① 读英文，卡住看下面译文；② 第二遍遮住译文，只看词义行；③ 第三遍全遮住，整段读到顺；④ 只看页尾词链把内容复述一遍。
 
 **DANIEL · 主持人（男声）**
-Mayor, when our factory **crashed**, the shops went **bare** and the bread went **stale**. Why did you decide to enter **politics**?
+Mayor, the wool market **crashed**. Our factory shut down and the shelves went **bare**. Even the bread went **stale**. So why enter **politics**?
 
 > **crashed** /kræʃt/ v. 倒闭、崩盘（crash 的过去式）
 > **bare** /beə(r)/ adj. 空的、光秃秃的　·　the shops went bare 店铺空空如也——指货架上什么都没有
 > **stale** /steɪl/ adj. 不新鲜的、走味的　·　bread went stale 面包放陈了；stale 也形容「陈旧的」
 > **politics** /ˈpɒlətɪks/ n. 政治、政治活动　·　不可数，作主语时谓语用单数
-> 译文：市长，我们的工厂倒闭时，店铺都空了，面包也放得不新鲜了。你为什么决定进入政界？
+> 译文：市长，羊毛市场崩盘了。我们的工厂关了门，货架都空了，连面包都放陈了。那您为什么还要从政？
 
 **MARIA · 市长（女声）**
-Because the town was **bored** of promises. I wanted one **concrete** **policy**, not another speech.
+Because the town was **bored** with promises. I wanted one **concrete** **policy**, not another speech.
 
 > **bored** /bɔːd/ adj. 厌倦的、觉得无聊的（bore 的过去分词）　·　be bored of sth 对某事厌倦
 > **concrete** /ˈkɒŋkriːt/ adj. 具体的、实在的　·　作形容词是「具体的」，作名词是「混凝土」
@@ -28,14 +28,14 @@ So you chose to **donate** the empty factory to young makers.
 > 译文：于是你选择把那座空工厂捐给年轻创客。
 
 **MARIA · 市长（女声）**
-Yes, and people called it **extraordinary**. My rivals, though, went looking for a **defect** — lawyers in **haste**, hoping to **detect** one mistake and **defeat** me.
+Yes, and people called it **extraordinary**. My rivals, though, went looking for a **defect** — their lawyers acted in **haste**, hoping to **detect** one mistake and **defeat** me.
 
 > **extraordinary** /ɪkˈstrɔːdnri/ adj. 非凡的、不寻常的　·　extra + ordinary，字面「超出寻常」
 > **defect** /ˈdiːfekt/ n. 缺陷、毛病　·　作名词重音在第一音节；作动词读 /dɪˈfekt/，意为「叛逃」
 > **haste** /heɪst/ n. 仓促、匆忙　·　in haste 匆忙地；比 hurry 更书面
 > **detect** /dɪˈtekt/ v. 发现、察觉（不易发现的东西）　·　与 defect / defeat 长得很像，注意区分
 > **defeat** /dɪˈfiːt/ v. 击败、战胜　·　作动词是「击败」，作名词是「失败」；别与 defect（缺陷）混
-> 译文：是的，大家说这很不寻常。不过我的对手们想找一个缺陷——律师们匆匆赶来，希望发现一处错误就把我击败。
+> 译文：是的，大家说这很不寻常。不过我的对手们想找一个缺陷——他们的律师仓促出手，希望发现一处错误就把我击败。
 
 **DANIEL · 主持人（男声）**
 **Despite** the **sorrow** of that spring, you **barely** stopped.
@@ -54,11 +54,11 @@ I followed the proper **process**. **Successive** committees approved the **corr
 > 译文：我走的是正规流程。接连几届委员会都批准了相应的预算。
 
 **DANIEL · 主持人（男声）**
-And in your victory speech you **condensed** a whole year into ten minutes. Would you call that **honourable** politics?
+And in your victory speech you **condensed** a whole year into ten minutes. Would you call that **honourable**?
 
 > **condensed** /kənˈdenst/ v. 压缩、浓缩（condense 的过去式）
 > **honourable** /ˈɒnərəbl/ adj. 正直的、光荣的　·　英式拼写 -our，美式 honorable
-> 译文：在你的胜选演讲里，你把整整一年浓缩成了十分钟。你会说这是正直的政治吗？
+> 译文：在你的胜选演讲里，你把整整一年浓缩成了十分钟。你会说那样做是正派的吗？
 
 **MARIA · 市长（女声）**
 I hope so — and **inclusive**, too. Everyone was invited, and the **applause** **bounced** off the walls.
@@ -69,9 +69,9 @@ I hope so — and **inclusive**, too. Everyone was invited, and the **applause**
 > 译文：我希望是——而且也是包容的。所有人都被邀请了，掌声在大厅的墙壁间回荡。
 
 **DANIEL · 主持人（男声）**
-A **merry** ending for a town that had lost everything.
+And that night the whole town was **merry**.
 
 > **merry** /ˈmeri/ adj. 欢乐的、愉快的　·　Merry Christmas 圣诞快乐
-> 译文：对一个失去了一切的小镇来说，这是个欢乐的结局。
+> 译文：那天晚上，整个小镇都欢腾起来。
 
-**词链**：crash → bare → stale → politics → bore → concrete → policy → donate → extraordinary → defect → haste → detect → defeat → despite → sorrow → barely → process → successive → corresponding → condense → honourable → inclusive → applause → bounce → merry
+**词链**：crashed → bare → stale → politics → bored → concrete → policy → donate → extraordinary → defect → haste → detect → defeat → Despite → sorrow → barely → process → Successive → corresponding → condensed → honourable → inclusive → applause → bounced → merry
