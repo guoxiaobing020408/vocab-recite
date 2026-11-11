@@ -7,8 +7,8 @@
 **DANIEL · 主持人（男声）**
 Mayor, the wool market **crashed**. Our factory shut down and the shelves went **bare**. Even the bread went **stale**. So why enter **politics**?
 
-> **crashed** /kræʃt/ v. 倒闭、崩盘（crash 的过去式）
-> **bare** /beə(r)/ adj. 空的、光秃秃的　·　the shops went bare 店铺空空如也——指货架上什么都没有
+> **crashed** /kræʃt/ v. 崩盘；暴跌（crash 的过去式）（crash 的过去式）　·　市场、股价用 crash；公司倒闭多说 go under / close down
+> **bare** /beə(r)/ adj. 空的、光秃秃的　·　the shelves went bare 货架空空的；bare shelves 空货架
 > **stale** /steɪl/ adj. 不新鲜的、走味的　·　bread went stale 面包放陈了；stale 也形容「陈旧的」
 > **politics** /ˈpɒlətɪks/ n. 政治、政治活动　·　不可数，作主语时谓语用单数
 > 译文：市长，羊毛市场崩盘了。我们的工厂关了门，货架都空了，连面包都放陈了。那您为什么还要从政？
@@ -16,7 +16,7 @@ Mayor, the wool market **crashed**. Our factory shut down and the shelves went *
 **MARIA · 市长（女声）**
 Because the town was **bored** with promises. I wanted one **concrete** **policy**, not another speech.
 
-> **bored** /bɔːd/ adj. 厌倦的、觉得无聊的（bore 的过去分词）　·　be bored of sth 对某事厌倦
+> **bored** /bɔːd/ adj. 厌倦的（bore 的过去分词）（bore 的过去分词）　·　be bored with sth 对…厌倦（口语也说 bored of）
 > **concrete** /ˈkɒŋkriːt/ adj. 具体的、实在的　·　作形容词是「具体的」，作名词是「混凝土」
 > **policy** /ˈpɒləsi/ n. 政策、方针　·　与 politics（政治）区分：policy 是一项项具体政策
 > 译文：因为这座小镇已经厌倦了空头承诺。我想要一项具体的政策，而不是又一场演讲。
@@ -32,7 +32,7 @@ Yes, and people called it **extraordinary**. My rivals, though, went looking for
 
 > **extraordinary** /ɪkˈstrɔːdnri/ adj. 非凡的、不寻常的　·　extra + ordinary，字面「超出寻常」
 > **defect** /ˈdiːfekt/ n. 缺陷、毛病　·　作名词重音在第一音节；作动词读 /dɪˈfekt/，意为「叛逃」
-> **haste** /heɪst/ n. 仓促、匆忙　·　in haste 匆忙地；比 hurry 更书面
+> **haste** /heɪst/ n. 仓促、匆忙　·　act in haste 仓促行事；in haste 匆忙地
 > **detect** /dɪˈtekt/ v. 发现、察觉（不易发现的东西）　·　与 defect / defeat 长得很像，注意区分
 > **defeat** /dɪˈfiːt/ v. 击败、战胜　·　作动词是「击败」，作名词是「失败」；别与 defect（缺陷）混
 > 译文：是的，大家说这很不寻常。不过我的对手们想找一个缺陷——他们的律师仓促出手，希望发现一处错误就把我击败。
@@ -41,7 +41,7 @@ Yes, and people called it **extraordinary**. My rivals, though, went looking for
 **Despite** the **sorrow** of that spring, you **barely** stopped.
 
 > **Despite** /dɪˈspaɪt/ prep. 尽管、虽然　·　介词，后直接跟名词：despite the sorrow（× despite of）
-> **sorrow** /ˈsɒrəʊ/ n. 悲伤、悲痛　·　比 sadness 更重、更文学
+> **sorrow** /ˈsɒrəʊ/ n. 悲伤、悲痛　·　the sorrow of sth …的悲伤；比 sadness 更重、更文学
 > **barely** /ˈbeəli/ adv. 几乎不、勉强　·　≈ hardly；barely stopped 几乎没停下来
 > 译文：尽管那个春天充满悲伤，你几乎没停下来。
 
