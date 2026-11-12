@@ -121,6 +121,64 @@ python <skill目录>/scripts/publish_skill.py
 - 复核台账 `assets/verify-log.json` 要跟着上去：它是复核结论的积累，换机器还能接着用，别当中间文件排除掉。
 - 退出码：`0` 已同步或无变化；`2` 配置缺失或已禁用；`3` 仓库不可用；`4` 不是技能包；`6` 已本地提交但推送失败。
 
+## 主站被挡时的 API 通道
+
+`git push` 走的是 `github.com` 的 git 服务。有些网络环境会放行 `api.github.com` 却挡掉主站，报错长这样：
+
+```
+CONNECT tunnel failed, response 502
+```
+
+这时不要反复盲试，也不要找第三方中转。先判断两件事：
+
+```bash
+curl -sS -m 15 -o /dev/null -w "%{http_code}\n" https://api.github.com   # 200 说明这条路能用
+cd <repo_path> && git ls-remote origin main                              # 通了就照常 git push，别绕路
+```
+
+主站不通、API 通的时候，用官方 Git Data API 把本地提交推上去：
+
+```bash
+python <skill目录>/scripts/push_via_api.py --dry-run    # 先看要传哪些文件
+python <skill目录>/scripts/push_via_api.py              # 真推
+```
+
+| 参数 | 作用 |
+|---|---|
+| `--dry-run` | 只算变更清单，不写远端 |
+| `--repo` | 本地仓库路径，缺省取配置里的 `repo_path` |
+| `--branch` | 目标分支，缺省取配置里的 `branch` |
+| `--base` | 基准提交，缺省用远端同名分支最新提交；可用短 sha |
+| `--message` | 覆盖提交信息 |
+| `--keep-local` | 成功后不改动本地 HEAD |
+| `--timeout` | 单次请求超时秒数，缺省 180 |
+
+**它在做什么**：读取远端分支头 → 用本地未推的提交算出变更文件 → 逐个上传内容（base64 blob）→ 组目录树（删除用 `sha: null`）→ 建提交 → 移动分支指针。全程只与 `api.github.com` 通信，不经过 `git push`，也不经过任何第三方。
+
+**代价说清楚**：本地积压的几个提交会被**压成一个远端提交**，提交信息里列出原来那几条标题。文件内容逐字节一致，但远端历史变成线性的一条。所以它是网络堵死时的应急路，不是日常主路——网络正常一律走 `git push`。
+
+**安全边界**：
+
+- 令牌只发往 `api.github.com`，只加在 `Authorization` 头里，不打印、不写日志。
+- 令牌优先取 `GITHUB_TOKEN` / `GH_TOKEN` 环境变量，其次取 `~/.workbuddy/vocab-recite/.token`。
+- **不用第三方镜像或加速中转**。那类服务要求你交出令牌和目标地址，私有仓库等于把钥匙递出去，且留档不受你控制。
+- 目标仓库不是私有仓库时脚本会打一行警告。
+
+**成功后本地会自动对齐**：`git fetch` + `git reset --mixed origin/<branch>`，只动索引和 HEAD，工作树一个字节都不碰。
+
+**退出码**：
+
+| 码 | 含义 | 处理 |
+|---|---|---|
+| 0 | 成功，或本地无待推内容 | 收工 |
+| 2 | 配置或令牌有问题 | 按提示补配置；交付照常完成 |
+| 3 | `api.github.com` 也不可达 | 这条路也堵死了，保留本地提交，等网络恢复 |
+| 4 | 无待推内容 / 缺基准提交 / 远端还没有该分支 | 先 `git fetch`；首条历史用 `git push` |
+| 5 | 上传文件内容失败 | 看返回的 `file` 定位是哪个文件 |
+| 6 | 建树、建提交或移动分支失败 | 看 `detail`；远端可能已有并发提交，重新跑一次 |
+
+首次用这条路建议先开一条临时分支试：`--branch _api-test`，确认远端文件与本地一致后再删掉该分支，别直接拿 `main` 做试验。
+
 ## 冲突与失败
 
 | 情况 | 处理 |

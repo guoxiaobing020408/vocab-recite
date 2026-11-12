@@ -41,6 +41,7 @@ python <skill>/scripts/pack_player.py SPEC --audio OUT --out OUT
 python <skill>/scripts/merge_audio.py SPEC --out OUT   # 每档拼一整段 MP3
 python <skill>/scripts/publish_github.py OUT --slug <slug>   # 默认执行，失败不影响交付
 python <skill>/scripts/publish_skill.py                      # 改完技能后同步本体到 skill/
+python <skill>/scripts/push_via_api.py                        # 仅当 git push 被挡且 api.github.com 可达时用
 ```
 
 | 脚本 | 产物 | 退出码 |
@@ -54,6 +55,7 @@ python <skill>/scripts/publish_skill.py                      # 改完技能后�
 | merge_audio.py | `<标题>-跟读.mp3` 等四档整段音频 | 0 成功；3 缺分句音频或帧头无法解析 |
 | publish_github.py | 私有仓库内的一次提交 | 见 github-publish.md 的码表 |
 | publish_skill.py | 技能本体同步到仓库 `skill/<name>/` | 0 已同步或无变化；2 配置缺失；3 仓库不可用；4 不是技能包；6 已提交未推送 |
+| push_via_api.py | 走 GitHub 官方 API 提交，绕过 git 协议 | 0 成功或无待推；2 配置/令牌；3 API 不可达；4 无可推内容；5 上传失败；6 建树/提交/移动分支失败 |
 
 - `make_audio.py` 可重跑补齐：句子按「文本+音色+语速」签名缓存到 `.audio_manifest.json`，单词按文件是否存在判断，已成功的一律跳过。
 - 音频并发数默认 8，可用 `--concurrency` 调整；实测并发 10 仍全部成功，再往上没有明显收益。
