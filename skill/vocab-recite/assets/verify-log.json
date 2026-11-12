@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "搭配复核台账。每条记录一个词的一种用法被真实核对过的结论：ok/bad 是用法片段正则，evidence 是词典例句原文，source 是地址或词条名，date 是核对日期。只接受带 evidence 和 source 的结论，没有依据的记不进来。超过 540 天的结论会重新回到待复核。",
+  "entries": [
+    {
+      "word": "substantial",
+      "status": "confirmed",
+      "ok": [
+        "substantial\\s+sum"
+      ],
+      "bad": [],
+      "evidence": "Oxford: \"substantial sums of money\" (also a substantial change / improvement)",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/substantial",
+      "sentence": "That roof had a structural defect. Repairs would cost a substantial sum, and we never had sufficient funds.",
+      "date": "2026-11-11"
+    },
+    {
+      "word": "utter",
+      "status": "confirmed",
+      "ok": [
+        "utter\\s+mess"
+      ],
+      "bad": [],
+      "evidence": "Cambridge: \"I made a complete and utter mess of it!\"; collocations listed: utter confusion/misery/chaos, utter nonsense/rubbish/drivel",
+      "source": "https://dictionary.cambridge.org/dictionary/english/utter",
+      "sentence": "The whole business was an utter mess. We need a competent team, not an apology.",
+      "date": "2026-11-11"
+    }
+  ]
+}

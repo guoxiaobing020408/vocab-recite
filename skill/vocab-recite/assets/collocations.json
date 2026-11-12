@@ -1,0 +1,290 @@
+{
+  "_meta": {
+    "purpose": "目标词的可查证搭配白名单。check_collocations.py 用它判断句子里的搭配是真实英语还是为塞词硬拼。",
+    "verdicts": {
+      "ok 命中": "放行",
+      "bad 命中": "硬伤，必须改写，退出码 3",
+      "都没命中": "进待复核清单，必须逐条查词典判定后才能交付"
+    },
+    "how_to_extend": "遇到白名单里没有的词，先查牛津/剑桥/Collins 的搭配栏，把词典里真实出现过的搭配写进 ok；把容易犯的错写进 bad。不许为了让自己通过而放宽 ok。",
+    "regex": "不区分大小写，匹配的是去掉 [[ ]] 标记后的整句"
+  },
+  "words": {
+    "rain": {
+      "pos": "n.",
+      "slot": "主语用 it / the rain，动词配 came down / fell / poured；形容词配 heavy",
+      "ok": ["\\brain\\b", "rain(s|ing|ed)?\\s+(came|comes|was|is|fell|falls|poured)\\s+down", "heavy\\s+rain", "in\\s+the\\s+rain"],
+      "bad": ["rain\\s+(is|was)\\s+big"]
+    },
+    "lean": {
+      "pos": "v.",
+      "slot": "lean over / against / towards / out over + 参照物；形容建筑用 leaning tower",
+      "ok": ["lean(s|ed|ing)?\\s+(out\\s+)?(over|against|towards?|into|forward|back)\\b", "leaning\\s+tower", "lean(s|ed)?\\s+on\\s+"],
+      "bad": []
+    },
+    "defect": {
+      "pos": "n.",
+      "slot": "a structural / serious / minor defect；a defect in sth。裸说 had a defect 可，但加限定词更地道",
+      "ok": ["(structural|serious|minor|safety|birth|genetic|mechanical|design)\\s+defect", "defect(s)?\\s+in\\s+", "a\\s+defect\\b"],
+      "bad": ["defect\\s+of\\s+the\\s+building"]
+    },
+    "substantial": {
+      "pos": "adj.",
+      "slot": "必须带量词或换名词：a substantial sum / amount / cost / funds / increase；不能裸接 money",
+      "ok": ["substantial\\s+(sum|amount|cost|funds|increase|decrease|number|part|damage|investment|improvement|evidence|share|portion|progress|risk|salary|rise|gain|meal)"],
+      "bad": ["substantial\\s+money", "substantial\\s+(apology|apologies)"]
+    },
+    "sufficient": {
+      "pos": "adj.",
+      "slot": "sufficient funds / evidence / time / reasons；句型 sufficient for sth / to do sth",
+      "ok": ["sufficient\\s+(funds|evidence|time|reasons?|grounds|resources|money|proof|detail|attention|support)", "sufficient\\s+(for|to)\\s+"],
+      "bad": ["sufficient\\s+enough"]
+    },
+    "collapse": {
+      "pos": "v.",
+      "slot": "不及物：the roof / building collapsed；也可 watch sth collapse。不带宾语",
+      "ok": ["\\bcollaps(e|ed|es|ing)\\b"],
+      "bad": ["collaps(e|ed)\\s+(the|a)\\s+(roof|building|house|wall)"]
+    },
+    "disorder": {
+      "pos": "n.",
+      "slot": "in disorder（房间、文件、思绪）；cause / leave sth in disorder；public / civil disorder（骚乱）",
+      "ok": ["(in|into)\\s+(complete\\s+|total\\s+|utter\\s+)?disorder", "(cause[sd]?|left|leaves?|threw)\\s+[^.]*?disorder", "(public|civil|eating|sleep|mental|anxiety|bipolar|blood)\\s+disorder", "disorder\\s+in\\s+"],
+      "bad": ["street(s)?\\s+(was|were)\\s+in\\s+disorder"]
+    },
+    "bribe": {
+      "pos": "v.",
+      "slot": "bribe sb (to do sth)；名词 take a bribe / offer a bribe",
+      "ok": ["bribe(s|d)?\\s+(me|him|her|them|us|you|the|a|an|my|his|her|their|our|some|officials?|police|guard|staff|sb|someone)"],
+      "bad": ["bribe\\s+to\\s+(do|be|keep)"]
+    },
+    "instinct": {
+      "pos": "n.",
+      "slot": "instinct told me / instinct tells you；by instinct；gut instinct；instinct for sth",
+      "ok": ["instinct(s)?\\s+(told|tell|tells|said|says|kicked)", "(by|on)\\s+instinct", "(gut|natural|animal|killer|survival)\\s+instinct", "instinct\\s+(for|to)\\s+"],
+      "bad": []
+    },
+    "shield": {
+      "pos": "v.",
+      "slot": "shield A from B —— from 不能省；shield sb from criticism / harm",
+      "ok": ["shield(s|ed|ing)?\\s+[^.]*?\\bfrom\\b"],
+      "bad": []
+    },
+    "expel": {
+      "pos": "v.",
+      "slot": "expel sb from sth（学校、组织、国家）；expel air from sth",
+      "ok": ["expel(s|led|ling)?\\s+[^.]*?\\bfrom\\b"],
+      "bad": ["expel(s|led)?\\s+(him|her|them|me|us)\\s*(?![^.]{0,25}\\bfrom\\b)"]
+    },
+    "suspend": {
+      "pos": "v.",
+      "slot": "suspend work / talks / trading / payments；suspend sb from sth",
+      "ok": ["suspend(s|ed|ing)?\\s+(the\\s+)?(work|works|operations?|service|payments?|talks?|trading|publication|sentence|study|aid|membership|game|match)", "suspend(s|ed)?\\s+[a-z]+\\s+from\\s+"],
+      "bad": []
+    },
+    "discard": {
+      "pos": "v.",
+      "slot": "discard sth（带限定词的具象物或抽象想法）",
+      "ok": ["discard(s|ed|ing)?\\s+(the|a|an|all|those|these|my|his|her|their|our|old|any|it)\\s+"],
+      "bad": []
+    },
+    "fling": {
+      "pos": "v.",
+      "slot": "fling sth into / at / across / open；flung the door open",
+      "ok": ["(fling|flings|flinging|flung)\\s+[^.]*?\\b(into|at|across|onto|open|aside|away)\\b"],
+      "bad": []
+    },
+    "leap": {
+      "pos": "v.",
+      "slot": "leap onto / into / over / at / up；名词 a leap of faith",
+      "ok": ["leap(s|ed|t|ing)?\\s+(onto|into|over|at|across|up|from|forward|back)"],
+      "bad": []
+    },
+    "confess": {
+      "pos": "v.",
+      "slot": "confess to sth / confess that…；也可以单独用 confess",
+      "ok": ["confess(ed|es|ing)?\\b"],
+      "bad": ["confess\\s+me\\b"]
+    },
+    "presumably": {
+      "pos": "adv.",
+      "slot": "句首或动词前，表示有依据的推测",
+      "ok": ["presumably\\s+[a-z]"],
+      "bad": []
+    },
+    "utter": {
+      "pos": "adj.",
+      "slot": "只修饰表示糟糕状态或程度的抽象名词：utter chaos / nonsense / mess / disaster / silence / fool / lack。不接 apology、excuse 这类具体行为名词",
+      "ok": ["utter\\s+(chaos|nonsense|rubbish|mess|disaster|silence|fool|fools|lack|confusion|devastation|bewilderment|contempt|failure|garbage|bliss|desolation|amazement|disbelief|ruin|shambles|waste|stranger)"],
+      "bad": ["utter\\s+(apology|apologies|sorry|excuse|regret|thank)"]
+    },
+    "competent": {
+      "pos": "adj.",
+      "slot": "competent team / staff / teacher / authority；competent in / at sth；highly competent",
+      "ok": ["competent\\s+(team|staff|teacher|doctor|lawyer|authorit(y|ies)|person|people|workforce|manager|leadership|professional|advice|work|driver|engineer)", "(highly|perfectly|fully|technically)\\s+competent", "competent\\s+(in|at)\\s+"],
+      "bad": []
+    },
+    "desirable": {
+      "pos": "adj.",
+      "slot": "a desirable outcome / option / location；highly desirable；It is desirable that…",
+      "ok": ["(highly|very|most|more|far\\s+more)\\s+desirable", "desirable\\s+(outcome|option|location|place|property|quality|goal|choice|neighbourhood|neighborhood|job|candidate|feature)", "desirable\\s+that"],
+      "bad": ["desirable\\s+than\\s+a\\s+patch"]
+    },
+    "applaud": {
+      "pos": "v.",
+      "slot": "applaud sb for sth；applaud the decision / move；字面义是鼓掌",
+      "ok": ["applaud(s|ed|ing)?\\s+(you|him|her|them|us|me|the\\s+(team|mayor|decision|move|choice|plan|effort|action|government|company))", "applaud(s|ed)?\\s+[a-z]+\\s+for\\s+"],
+      "bad": []
+    },
+    "amuse": {
+      "pos": "v.",
+      "slot": "amuse the children / readers / audience；amuse oneself with sth；be amused by sth",
+      "ok": ["amuse(s|d|ing)?\\s+(the\\s+)?(children|kids|readers|audience|guests|crowd|public|everyone|students|tourists|him|her|them|its)", "amuse\\s+oneself", "(be|is|was|were|are|been)\\s+amused", "amusing\\b"],
+      "bad": ["amuse(s|d)?\\s+(the\\s+)?(press|media)\\s+themselves"]
+    },
+    "crash": {
+      "pos": "v.",
+      "slot": "市场、股价、系统、车辆 crash；公司倒闭用 go under / close down，不说公司 crash",
+      "ok": ["(market|stock\\s+market|shares?|prices?|system|computer|car|plane|truck)\\s+(has\\s+|had\\s+)?crash(ed|es)", "crash(ed|es)?\\s+(into|down|through)"],
+      "bad": ["factory\\s+crash(ed|es)", "company\\s+crash(ed)", "shop\\s+crash(ed)"]
+    },
+    "bare": {
+      "pos": "adj.",
+      "slot": "shelves / walls / trees / feet + were bare；bare shelves；the bare minimum",
+      "ok": ["(shelves|walls|trees|branches|feet|hands|floor|room|cupboard|fridge|counters)\\s+(were|was|went|stood|remained|looked)\\s+bare", "bare\\s+(shelves|walls|trees|feet|hands|floor|room|cupboard|branch|minimum|essentials?|facts?)", "the\\s+bare\\s+"],
+      "bad": []
+    },
+    "stale": {
+      "pos": "adj.",
+      "slot": "go stale；stale bread / air / joke / news / data",
+      "ok": ["(go|went|goes|going|get|got|be|was|were|is|are|smelled|smelt)\\s+stale", "stale\\s+(bread|air|joke|smell|food|news|data|beer|water|cake|biscuit|coffee)"],
+      "bad": []
+    },
+    "politics": {
+      "pos": "n.",
+      "slot": "enter / go into politics；local / national politics；politics of sth",
+      "ok": ["(enter|entered|enter(s|ing)?|get\\s+into|got\\s+into|go\\s+into|went\\s+into|in|into)\\s+politics", "(local|national|party|office|international|identity)\\s+politics", "politics\\s+(of|in)\\s+"],
+      "bad": []
+    },
+    "bore": {
+      "pos": "v.",
+      "slot": "be bored with / by sth（标准）；bored of 是口语，正式材料优先用 with",
+      "ok": ["bored\\s+(with|of|by)\\s+", "(be|was|were|get|got|am|is|are)\\s+bored"],
+      "bad": []
+    },
+    "concrete": {
+      "pos": "adj.",
+      "slot": "concrete policy / plan / proposal / evidence / steps / examples",
+      "ok": ["concrete\\s+(policy|policies|plan|proposal|evidence|examples?|steps?|action|measures?|results?|offer|ideas?|terms|figures?|commitment)"],
+      "bad": []
+    },
+    "policy": {
+      "pos": "n.",
+      "slot": "public / foreign / economic / education policy；policy on sth",
+      "ok": ["(concrete|public|foreign|economic|social|new|government|company|insurance|education|health|fiscal|monetary)\\s+polic(y|ies)", "polic(y|ies)\\s+(on|of|towards?)\\s+"],
+      "bad": []
+    },
+    "donate": {
+      "pos": "v.",
+      "slot": "donate sth to sb / sth；donate money / blood / books / equipment",
+      "ok": ["donate(s|d)?\\s+[^.]*?\\bto\\b", "donate(s|d)?\\s+(money|blood|organs?|books|clothes|food|funds|equipment|time)"],
+      "bad": []
+    },
+    "extraordinary": {
+      "pos": "adj.",
+      "slot": "call / consider / think it extraordinary；extraordinary achievement / effort / story / amount",
+      "ok": ["(call|called|calls|consider|considered|find|found|think|thought|describe[ds]?)\\s+(it|him|her|them)\\s+extraordinary", "extraordinary\\s+(thing|person|man|woman|achievement|effort|amount|success|story|experience|ability|occasion|result|work|circumstances|woman|lengths)"],
+      "bad": []
+    },
+    "haste": {
+      "pos": "n.",
+      "slot": "in haste；act / leave / flee in haste；make haste；in her haste to do sth",
+      "ok": ["(in|with)\\s+(great\\s+|such\\s+|her\\s+|his\\s+|all\\s+|too\\s+much\\s+)?haste", "(acted|act|acts|left|leave|fled|made|make|move[ds]?)\\s+(in\\s+)?haste", "haste\\s+to\\s+"],
+      "bad": ["lawyers?\\s+in\\s+haste"]
+    },
+    "detect": {
+      "pos": "v.",
+      "slot": "detect an error / a change / signs of sth / fraud",
+      "ok": ["detect(s|ed|ing)?\\s+(an?\\s+|the\\s+|any\\s+|one\\s+|single\\s+)?(error|mistake|change|sign|signs|smell|difference|trace|fault|problem|pattern|gas|movement|fraud|lie|flaw)"],
+      "bad": []
+    },
+    "defeat": {
+      "pos": "v.",
+      "slot": "defeat sb / a team / a bill；名词 suffer a defeat",
+      "ok": ["defeat(s|ed|ing)?\\s+(me|him|her|them|us|you|the\\s+(team|army|enemy|government|bill|proposal)|a\\s+bill)", "(suffer|suffered|accept|admit)\\s+(a\\s+)?defeat"],
+      "bad": []
+    },
+    "despite": {
+      "pos": "prep.",
+      "slot": "despite + 名词/动名词，后面不加 of",
+      "ok": ["despite\\s+(the|his|her|their|our|its|this|that|all|a|an|being|having)\\s+"],
+      "bad": ["despite\\s+of"]
+    },
+    "sorrow": {
+      "pos": "n.",
+      "slot": "in / with sorrow；the sorrow of sth；sorrow at / over / for；deep sorrow",
+      "ok": ["(in|with)\\s+sorrow", "sorrow\\s+(at|over|for|of)\\s+", "(deep|great|immense|profound|endless|quiet)\\s+sorrow", "share\\s+[^.]*?sorrow"],
+      "bad": []
+    },
+    "barely": {
+      "pos": "adv.",
+      "slot": "barely + 动词（否定意味）：barely stopped / barely had time / barely audible",
+      "ok": ["barely\\s+(stopped|stop|moved|move|spoke|speak|audible|visible|enough|had|any|a|survived|managed|knew|noticed|there|believe|passed|slept|breathed)"],
+      "bad": []
+    },
+    "process": {
+      "pos": "n.",
+      "slot": "the proper / legal / whole process；the process of doing sth；in the process of",
+      "ok": ["(the|a|this|that|proper|whole|legal|peace|due|same)\\s+process", "process\\s+of\\s+", "in\\s+(the\\s+)?process\\s+of"],
+      "bad": []
+    },
+    "successive": {
+      "pos": "adj.",
+      "slot": "successive governments / years / attempts / committees（一个接一个）",
+      "ok": ["successive\\s+(governments?|committees?|years?|days?|attempts?|wins?|defeats?|generations?|waves?|layers?|budgets?|councils?)"],
+      "bad": []
+    },
+    "corresponding": {
+      "pos": "adj.",
+      "slot": "the corresponding figures / period / increase / section",
+      "ok": ["corresponding\\s+(budgets?|increase|decrease|figures?|period|changes?|levels?|amounts?|numbers?|section|part|rise|fall)"],
+      "bad": []
+    },
+    "condense": {
+      "pos": "v.",
+      "slot": "condense sth into sth；condensed milk / version",
+      "ok": ["condens(e|ed|es|ing)\\s+[^.]*?\\binto\\b", "condensed\\s+(milk|version|form|account|report)"],
+      "bad": []
+    },
+    "honourable": {
+      "pos": "adj.",
+      "slot": "an honourable man / person / course of action / thing to do。不修饰 politics 这类领域名词",
+      "ok": ["honourable\\s+(man|woman|person|thing\\s+to\\s+do|course\\s+of\\s+action|action|behaviour|behavior|deed|intentions?|member|gentleman|agreement|compromise|exit|settlement|defeat|way)", "(the\\s+)?honourable\\s+thing", "(call|called|consider|considered|think|thought)\\s+(that|it|this)\\s+honourable"],
+      "bad": ["honourable\\s+politics"]
+    },
+    "inclusive": {
+      "pos": "adj.",
+      "slot": "inclusive of sth；fully / socially inclusive；inclusive society / culture",
+      "ok": ["inclusive\\b", "(fully|socially|culturally|gender)\\s+inclusive"],
+      "bad": []
+    },
+    "applause": {
+      "pos": "n.",
+      "slot": "不可数；loud / thunderous applause；a round of applause；applause broke out",
+      "ok": ["(loud|thunderous|warm|polite|wild|generous|deafening|sustained)\\s+applause", "applause\\s+(from|for|broke|died|filled|echoed|rang|was|greeted|bounced|rose)", "(round\\s+of|burst\\s+of|ripple\\s+of|wave\\s+of)\\s+applause"],
+      "bad": ["an\\s+applause"]
+    },
+    "bounce": {
+      "pos": "v.",
+      "slot": "bounce off / back / up / around；声音、光 bounce off 墙面",
+      "ok": ["bounce(s|d|ing)?\\s+(off|back|up|around|along|on)", "bounce\\s+(a\\s+)?(cheque|check|email|message|idea)"],
+      "bad": []
+    },
+    "merry": {
+      "pos": "adj.",
+      "slot": "Merry Christmas；a merry crowd / mood / night；be / feel merry。不修饰 ending（那是 happy ending）",
+      "ok": ["merry\\s+christmas", "(merry|merrier)\\s+(crowd|mood|night|voice|faces|song|laugh|band|company|time|party|widow|go)", "(was|were|is|are|be|felt|feels)\\s+(so\\s+|very\\s+)?merry"],
+      "bad": ["merry\\s+ending"]
+    }
+  }
+}

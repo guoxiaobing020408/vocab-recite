@@ -1,0 +1,955 @@
+{
+  "title": "The Morning Interview",
+  "cn_title": "晨间访谈",
+  "subtitle": "男女双声 · 四档语速 · 点词查义",
+  "dict_voice": "en-US-AriaNeural",
+  "target": [
+    "crash",
+    "bare",
+    "stale",
+    "politics",
+    "bore",
+    "concrete",
+    "policy",
+    "donate",
+    "extraordinary",
+    "defect",
+    "haste",
+    "detect",
+    "defeat",
+    "despite",
+    "sorrow",
+    "barely",
+    "process",
+    "successive",
+    "corresponding",
+    "condense",
+    "honourable",
+    "inclusive",
+    "applause",
+    "bounce",
+    "merry"
+  ],
+  "speakers": {
+    "A": {
+      "label": "DANIEL · 主持人（男声）",
+      "voice": "en-US-GuyNeural",
+      "gender": "male"
+    },
+    "B": {
+      "label": "MARIA · 市长（女声）",
+      "voice": "en-US-AriaNeural",
+      "gender": "female"
+    }
+  },
+  "levels": [
+    {
+      "code": "follow",
+      "name": "跟读",
+      "pause_ms": 1200,
+      "ref": "练习速度，不对应考试",
+      "rate": {
+        "male": -21,
+        "female": -18
+      }
+    },
+    {
+      "code": "cet4",
+      "name": "四级",
+      "pause_ms": 700,
+      "ref": "四级听力 120-140",
+      "rate": {
+        "male": -13,
+        "female": -9
+      }
+    },
+    {
+      "code": "cet6",
+      "name": "六级",
+      "pause_ms": 500,
+      "ref": "六级听力 140-160",
+      "rate": {
+        "male": -7,
+        "female": -2
+      }
+    },
+    {
+      "code": "ielts",
+      "name": "雅思",
+      "pause_ms": 350,
+      "ref": "雅思真题 150-170",
+      "rate": {
+        "male": -3,
+        "female": 0
+      }
+    }
+  ],
+  "reading": {
+    "goal_seconds": 45
+  },
+  "words": [
+    {
+      "w": "a",
+      "ph": "/ə/",
+      "pos": "art.",
+      "cn": "一个、一件（不定冠词）",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "and",
+      "ph": "/ænd/",
+      "pos": "conj.",
+      "cn": "和、并且",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "another",
+      "ph": "/əˈnʌðə(r)/",
+      "pos": "det.",
+      "cn": "另一个、又一个",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "applause",
+      "ph": "/əˈplɔːz/",
+      "pos": "n.",
+      "cn": "掌声、喝彩",
+      "form": "",
+      "note": "不可数名词，不说 an applause"
+    },
+    {
+      "w": "approved",
+      "ph": "/əˈpruːvd/",
+      "pos": "v.",
+      "cn": "批准、通过",
+      "form": "approve 的过去式",
+      "note": ""
+    },
+    {
+      "w": "bare",
+      "ph": "/beə(r)/",
+      "pos": "adj.",
+      "cn": "空的、光秃秃的",
+      "form": "",
+      "note": "the shops went bare 店铺空空如也——指货架上什么都没有"
+    },
+    {
+      "w": "barely",
+      "ph": "/ˈbeəli/",
+      "pos": "adv.",
+      "cn": "几乎不、勉强",
+      "form": "",
+      "note": "≈ hardly；barely stopped 几乎没停下来"
+    },
+    {
+      "w": "because",
+      "ph": "/bɪˈkɒz/",
+      "pos": "conj.",
+      "cn": "因为",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "bore",
+      "ph": "/bɔː(r)/",
+      "pos": "v.",
+      "cn": "使厌倦、使无聊",
+      "form": "",
+      "note": "bore sb 使某人厌烦 → be bored of sth 对某事厌倦"
+    },
+    {
+      "w": "bored",
+      "ph": "/bɔːd/",
+      "pos": "adj.",
+      "cn": "厌倦的、觉得无聊的",
+      "form": "bore 的过去分词",
+      "note": "be bored of sth 对某事厌倦"
+    },
+    {
+      "w": "bounce",
+      "ph": "/baʊns/",
+      "pos": "v.",
+      "cn": "弹回、反弹",
+      "form": "",
+      "note": "bounce off the walls 声音在墙上回荡"
+    },
+    {
+      "w": "bounced",
+      "ph": "/baʊnst/",
+      "pos": "v.",
+      "cn": "弹回、回荡",
+      "form": "bounce 的过去式",
+      "note": ""
+    },
+    {
+      "w": "bread",
+      "ph": "/bred/",
+      "pos": "n.",
+      "cn": "面包",
+      "form": "",
+      "note": "不可数名词：a loaf of bread 一条面包"
+    },
+    {
+      "w": "budgets",
+      "ph": "/ˈbʌdʒɪts/",
+      "pos": "n.",
+      "cn": "预算",
+      "form": "budget 的复数",
+      "note": ""
+    },
+    {
+      "w": "call",
+      "ph": "/kɔːl/",
+      "pos": "v.",
+      "cn": "把…叫作、称呼；打电话",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "called",
+      "ph": "/kɔːld/",
+      "pos": "v.",
+      "cn": "叫作、称为",
+      "form": "call 的过去式",
+      "note": "call it extraordinary 称它非同寻常"
+    },
+    {
+      "w": "chose",
+      "ph": "/tʃəʊz/",
+      "pos": "v.",
+      "cn": "选择",
+      "form": "choose 的过去式（原形 choose /tʃuːz/）",
+      "note": ""
+    },
+    {
+      "w": "committees",
+      "ph": "/kəˈmɪtiz/",
+      "pos": "n.",
+      "cn": "委员会",
+      "form": "committee 的复数",
+      "note": ""
+    },
+    {
+      "w": "concrete",
+      "ph": "/ˈkɒŋkriːt/",
+      "pos": "adj.",
+      "cn": "具体的、实在的",
+      "form": "",
+      "note": "作形容词是「具体的」，作名词是「混凝土」"
+    },
+    {
+      "w": "condense",
+      "ph": "/kənˈdens/",
+      "pos": "v.",
+      "cn": "压缩、浓缩（文字、液体）",
+      "form": "",
+      "note": "condensed milk 炼乳；condense a year into ten minutes 把一年浓缩成十分钟"
+    },
+    {
+      "w": "condensed",
+      "ph": "/kənˈdenst/",
+      "pos": "v.",
+      "cn": "压缩、浓缩",
+      "form": "condense 的过去式",
+      "note": ""
+    },
+    {
+      "w": "corresponding",
+      "ph": "/ˌkɒrəˈspɒndɪŋ/",
+      "pos": "adj.",
+      "cn": "相应的、对应的",
+      "form": "动词原形 correspond（相符、通信）",
+      "note": ""
+    },
+    {
+      "w": "crash",
+      "ph": "/kræʃ/",
+      "pos": "v.",
+      "cn": "倒闭、崩盘；撞车",
+      "form": "",
+      "note": "工厂 crash 指「倒闭」，不是撞车"
+    },
+    {
+      "w": "crashed",
+      "ph": "/kræʃt/",
+      "pos": "v.",
+      "cn": "倒闭、崩盘",
+      "form": "crash 的过去式",
+      "note": ""
+    },
+    {
+      "w": "decide",
+      "ph": "/dɪˈsaɪd/",
+      "pos": "v.",
+      "cn": "决定",
+      "form": "",
+      "note": "decide to do sth 决定做某事"
+    },
+    {
+      "w": "defeat",
+      "ph": "/dɪˈfiːt/",
+      "pos": "v.",
+      "cn": "击败、战胜",
+      "form": "",
+      "note": "作动词是「击败」，作名词是「失败」；别与 defect（缺陷）混"
+    },
+    {
+      "w": "defect",
+      "ph": "/ˈdiːfekt/",
+      "pos": "n.",
+      "cn": "缺陷、毛病",
+      "form": "",
+      "note": "作名词重音在第一音节；作动词读 /dɪˈfekt/，意为「叛逃」"
+    },
+    {
+      "w": "despite",
+      "ph": "/dɪˈspaɪt/",
+      "pos": "prep.",
+      "cn": "尽管、虽然",
+      "form": "",
+      "note": "介词，后直接跟名词：despite the sorrow（× despite of）"
+    },
+    {
+      "w": "detect",
+      "ph": "/dɪˈtekt/",
+      "pos": "v.",
+      "cn": "发现、察觉（不易发现的东西）",
+      "form": "",
+      "note": "与 defect / defeat 长得很像，注意区分"
+    },
+    {
+      "w": "did",
+      "ph": "/dɪd/",
+      "pos": "v.",
+      "cn": "（助动词）构成疑问句和否定句",
+      "form": "do 的过去式",
+      "note": ""
+    },
+    {
+      "w": "donate",
+      "ph": "/dəʊˈneɪt/",
+      "pos": "v.",
+      "cn": "捐赠",
+      "form": "",
+      "note": "donate sth to sb 把某物捐给某人"
+    },
+    {
+      "w": "empty",
+      "ph": "/ˈempti/",
+      "pos": "adj.",
+      "cn": "空的、空无一人的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "ending",
+      "ph": "/ˈendɪŋ/",
+      "pos": "n.",
+      "cn": "结局、结尾",
+      "form": "动词原形 end",
+      "note": ""
+    },
+    {
+      "w": "enter",
+      "ph": "/ˈentə(r)/",
+      "pos": "v.",
+      "cn": "进入、参加",
+      "form": "",
+      "note": "enter politics 进入政界"
+    },
+    {
+      "w": "everyone",
+      "ph": "/ˈevriwʌn/",
+      "pos": "pron.",
+      "cn": "每个人、所有人",
+      "form": "",
+      "note": "作主语时谓语用单数：Everyone was invited"
+    },
+    {
+      "w": "everything",
+      "ph": "/ˈevriθɪŋ/",
+      "pos": "pron.",
+      "cn": "一切、所有东西",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "extraordinary",
+      "ph": "/ɪkˈstrɔːdnri/",
+      "pos": "adj.",
+      "cn": "非凡的、不寻常的",
+      "form": "",
+      "note": "extra + ordinary，字面「超出寻常」"
+    },
+    {
+      "w": "factory",
+      "ph": "/ˈfæktri/",
+      "pos": "n.",
+      "cn": "工厂",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "followed",
+      "ph": "/ˈfɒləʊd/",
+      "pos": "v.",
+      "cn": "遵循、照做；跟随",
+      "form": "follow 的过去式",
+      "note": "follow the process 走正规流程"
+    },
+    {
+      "w": "for",
+      "ph": "/fɔː(r)/",
+      "pos": "prep.",
+      "cn": "为了、对于；（持续）达",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "had",
+      "ph": "/hæd/",
+      "pos": "v.",
+      "cn": "有；（构成过去完成时）",
+      "form": "have 的过去式",
+      "note": "had lost 过去完成时：在过去某时之前就已失去"
+    },
+    {
+      "w": "haste",
+      "ph": "/heɪst/",
+      "pos": "n.",
+      "cn": "仓促、匆忙",
+      "form": "",
+      "note": "in haste 匆忙地；比 hurry 更书面"
+    },
+    {
+      "w": "honourable",
+      "ph": "/ˈɒnərəbl/",
+      "pos": "adj.",
+      "cn": "正直的、光荣的",
+      "form": "",
+      "note": "英式拼写 -our，美式 honorable"
+    },
+    {
+      "w": "hope",
+      "ph": "/həʊp/",
+      "pos": "v.",
+      "cn": "希望",
+      "form": "",
+      "note": "hope so 希望如此"
+    },
+    {
+      "w": "hoping",
+      "ph": "/ˈhəʊpɪŋ/",
+      "pos": "v.",
+      "cn": "希望（正在/一直希望）",
+      "form": "hope 的现在分词",
+      "note": ""
+    },
+    {
+      "w": "i",
+      "ph": "/aɪ/",
+      "pos": "pron.",
+      "cn": "我（句中写作 I，永远大写）",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "in",
+      "ph": "/ɪn/",
+      "pos": "prep.",
+      "cn": "在…里；用（方式）",
+      "form": "",
+      "note": "in haste 匆忙地；in ten minutes 在十分钟内"
+    },
+    {
+      "w": "inclusive",
+      "ph": "/ɪnˈkluːsɪv/",
+      "pos": "adj.",
+      "cn": "包容的、把所有人都包括进来的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "into",
+      "ph": "/ˈɪntə/",
+      "pos": "prep.",
+      "cn": "进入、变成",
+      "form": "",
+      "note": "condense A into B 把 A 浓缩成 B"
+    },
+    {
+      "w": "invited",
+      "ph": "/ɪnˈvaɪtɪd/",
+      "pos": "v.",
+      "cn": "邀请",
+      "form": "invite 的过去分词",
+      "note": "was invited 被邀请（被动）"
+    },
+    {
+      "w": "it",
+      "ph": "/ɪt/",
+      "pos": "pron.",
+      "cn": "它；这件事",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "lawyers",
+      "ph": "/ˈlɔːjəz/",
+      "pos": "n.",
+      "cn": "律师",
+      "form": "lawyer 的复数",
+      "note": ""
+    },
+    {
+      "w": "looking",
+      "ph": "/ˈlʊkɪŋ/",
+      "pos": "v.",
+      "cn": "看、找",
+      "form": "look 的现在分词",
+      "note": "went looking for 去搜寻（go looking for 固定搭配）"
+    },
+    {
+      "w": "lost",
+      "ph": "/lɒst/",
+      "pos": "v.",
+      "cn": "失去、丢失",
+      "form": "lose 的过去式/过去分词（原形 lose /luːz/）",
+      "note": ""
+    },
+    {
+      "w": "makers",
+      "ph": "/ˈmeɪkəz/",
+      "pos": "n.",
+      "cn": "制作者、创客",
+      "form": "maker 的复数",
+      "note": "young makers 年轻创客/手艺人"
+    },
+    {
+      "w": "mayor",
+      "ph": "/meə(r)/",
+      "pos": "n.",
+      "cn": "市长",
+      "form": "",
+      "note": "美音读 /ˈmeɪər/"
+    },
+    {
+      "w": "me",
+      "ph": "/miː/",
+      "pos": "pron.",
+      "cn": "我（宾格）",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "merry",
+      "ph": "/ˈmeri/",
+      "pos": "adj.",
+      "cn": "欢乐的、愉快的",
+      "form": "",
+      "note": "Merry Christmas 圣诞快乐"
+    },
+    {
+      "w": "minutes",
+      "ph": "/ˈmɪnɪts/",
+      "pos": "n.",
+      "cn": "分钟",
+      "form": "minute 的复数",
+      "note": "注意与 minute /maɪˈnjuːt/（微小的）读音不同"
+    },
+    {
+      "w": "mistake",
+      "ph": "/mɪˈsteɪk/",
+      "pos": "n.",
+      "cn": "错误",
+      "form": "",
+      "note": "make a mistake 犯错"
+    },
+    {
+      "w": "my",
+      "ph": "/maɪ/",
+      "pos": "det.",
+      "cn": "我的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "not",
+      "ph": "/nɒt/",
+      "pos": "adv.",
+      "cn": "不、没有",
+      "form": "",
+      "note": "not another speech 不是又一场演讲"
+    },
+    {
+      "w": "of",
+      "ph": "/əv/",
+      "pos": "prep.",
+      "cn": "…的；关于",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "off",
+      "ph": "/ɒf/",
+      "pos": "prep./adv.",
+      "cn": "从…离开、脱离",
+      "form": "",
+      "note": "bounce off sth 从某物上弹开"
+    },
+    {
+      "w": "one",
+      "ph": "/wʌn/",
+      "pos": "num./det.",
+      "cn": "一个；（强调）就一个",
+      "form": "",
+      "note": "one concrete policy 一项具体的政策"
+    },
+    {
+      "w": "our",
+      "ph": "/ˈaʊə(r)/",
+      "pos": "det.",
+      "cn": "我们的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "people",
+      "ph": "/ˈpiːpl/",
+      "pos": "n.",
+      "cn": "人们",
+      "form": "",
+      "note": "本身是复数，不加 -s"
+    },
+    {
+      "w": "policy",
+      "ph": "/ˈpɒləsi/",
+      "pos": "n.",
+      "cn": "政策、方针",
+      "form": "",
+      "note": "与 politics（政治）区分：policy 是一项项具体政策"
+    },
+    {
+      "w": "politics",
+      "ph": "/ˈpɒlətɪks/",
+      "pos": "n.",
+      "cn": "政治、政治活动",
+      "form": "",
+      "note": "不可数，作主语时谓语用单数"
+    },
+    {
+      "w": "process",
+      "ph": "/ˈprəʊses/",
+      "pos": "n.",
+      "cn": "流程、程序、过程",
+      "form": "",
+      "note": "美音读 /ˈprɑːses/；the proper process 正规流程"
+    },
+    {
+      "w": "promises",
+      "ph": "/ˈprɒmɪsɪz/",
+      "pos": "n.",
+      "cn": "承诺、诺言",
+      "form": "promise 的复数",
+      "note": ""
+    },
+    {
+      "w": "proper",
+      "ph": "/ˈprɒpə(r)/",
+      "pos": "adj.",
+      "cn": "正规的、恰当的、合适的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "rivals",
+      "ph": "/ˈraɪvlz/",
+      "pos": "n.",
+      "cn": "对手、竞争者",
+      "form": "rival 的复数",
+      "note": ""
+    },
+    {
+      "w": "shops",
+      "ph": "/ʃɒps/",
+      "pos": "n.",
+      "cn": "店铺、商店",
+      "form": "shop 的复数",
+      "note": ""
+    },
+    {
+      "w": "so",
+      "ph": "/səʊ/",
+      "pos": "adv./conj.",
+      "cn": "那么、于是；这么",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "sorrow",
+      "ph": "/ˈsɒrəʊ/",
+      "pos": "n.",
+      "cn": "悲伤、悲痛",
+      "form": "",
+      "note": "比 sadness 更重、更文学"
+    },
+    {
+      "w": "speech",
+      "ph": "/spiːtʃ/",
+      "pos": "n.",
+      "cn": "演讲、讲话",
+      "form": "",
+      "note": "give/make a speech 发表演讲"
+    },
+    {
+      "w": "spring",
+      "ph": "/sprɪŋ/",
+      "pos": "n.",
+      "cn": "春天；泉水",
+      "form": "",
+      "note": "that spring 那年春天"
+    },
+    {
+      "w": "stale",
+      "ph": "/steɪl/",
+      "pos": "adj.",
+      "cn": "不新鲜的、走味的",
+      "form": "",
+      "note": "bread went stale 面包放陈了；stale 也形容「陈旧的」"
+    },
+    {
+      "w": "stopped",
+      "ph": "/stɒpt/",
+      "pos": "v.",
+      "cn": "停止、停下",
+      "form": "stop 的过去式",
+      "note": "barely stopped 几乎没停过"
+    },
+    {
+      "w": "successive",
+      "ph": "/səkˈsesɪv/",
+      "pos": "adj.",
+      "cn": "接连的、连续的",
+      "form": "",
+      "note": "别与 successful（成功的）混：successive 只讲「一个接一个」"
+    },
+    {
+      "w": "ten",
+      "ph": "/ten/",
+      "pos": "num.",
+      "cn": "十",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "that",
+      "ph": "/ðæt/",
+      "pos": "pron./conj.",
+      "cn": "那个；引导从句",
+      "form": "",
+      "note": "a town that had lost everything 引导定语从句"
+    },
+    {
+      "w": "the",
+      "ph": "/ðə/",
+      "pos": "art.",
+      "cn": "这、那（定冠词，指双方都知道的人或物）",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "though",
+      "ph": "/ðəʊ/",
+      "pos": "adv./conj.",
+      "cn": "不过、然而；虽然",
+      "form": "",
+      "note": "放句中作插入语：My rivals, though, … 不过我的对手们…"
+    },
+    {
+      "w": "to",
+      "ph": "/tuː/",
+      "pos": "prep.",
+      "cn": "到、向；也用作不定式符号",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "too",
+      "ph": "/tuː/",
+      "pos": "adv.",
+      "cn": "也；太",
+      "form": "",
+      "note": "句尾的 too 表示「也」，前面要加逗号"
+    },
+    {
+      "w": "town",
+      "ph": "/taʊn/",
+      "pos": "n.",
+      "cn": "小镇、城镇",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "victory",
+      "ph": "/ˈvɪktəri/",
+      "pos": "n.",
+      "cn": "胜利",
+      "form": "",
+      "note": "victory speech 胜选演讲"
+    },
+    {
+      "w": "walls",
+      "ph": "/wɔːlz/",
+      "pos": "n.",
+      "cn": "墙、墙壁",
+      "form": "wall 的复数",
+      "note": ""
+    },
+    {
+      "w": "wanted",
+      "ph": "/ˈwɒntɪd/",
+      "pos": "v.",
+      "cn": "想要、希望",
+      "form": "want 的过去式",
+      "note": ""
+    },
+    {
+      "w": "was",
+      "ph": "/wɒz/",
+      "pos": "v.",
+      "cn": "是（单数过去式）",
+      "form": "be 的过去式（I/he/she/it 用 was）",
+      "note": ""
+    },
+    {
+      "w": "went",
+      "ph": "/went/",
+      "pos": "v.",
+      "cn": "去、变得",
+      "form": "go 的过去式",
+      "note": "went bare 变空了；went looking for 去搜寻"
+    },
+    {
+      "w": "when",
+      "ph": "/wen/",
+      "pos": "conj./adv.",
+      "cn": "当…的时候；什么时候",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "whole",
+      "ph": "/həʊl/",
+      "pos": "adj.",
+      "cn": "整个的、全部的",
+      "form": "",
+      "note": "a whole year 整整一年"
+    },
+    {
+      "w": "why",
+      "ph": "/waɪ/",
+      "pos": "adv.",
+      "cn": "为什么",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "would",
+      "ph": "/wʊd/",
+      "pos": "v.",
+      "cn": "会；（委婉提问）您会…吗",
+      "form": "",
+      "note": "Would you call that…? 你会把那称为…吗？（礼貌提问）"
+    },
+    {
+      "w": "year",
+      "ph": "/jɪə(r)/",
+      "pos": "n.",
+      "cn": "年",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "yes",
+      "ph": "/jes/",
+      "pos": "adv.",
+      "cn": "是的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "you",
+      "ph": "/juː/",
+      "pos": "pron.",
+      "cn": "你、你们",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "young",
+      "ph": "/jʌŋ/",
+      "pos": "adj.",
+      "cn": "年轻的",
+      "form": "",
+      "note": ""
+    },
+    {
+      "w": "your",
+      "ph": "/jɔː(r)/",
+      "pos": "det.",
+      "cn": "你的、你们的",
+      "form": "",
+      "note": ""
+    }
+  ],
+  "lines": [
+    {
+      "who": "A",
+      "en": "Mayor, when our factory [[crashed]], the shops went [[bare]] and the bread went [[stale]]. Why did you decide to enter [[politics]]?",
+      "cn": "市长，我们的工厂倒闭时，店铺都空了，面包也放得不新鲜了。你为什么决定进入政界？"
+    },
+    {
+      "who": "B",
+      "en": "Because the town was [[bored]] of promises. I wanted one [[concrete]] [[policy]], not another speech.",
+      "cn": "因为这座小镇已经厌倦了空头承诺。我想要一项具体的政策，而不是又一场演讲。"
+    },
+    {
+      "who": "A",
+      "en": "So you chose to [[donate]] the empty factory to young makers.",
+      "cn": "于是你选择把那座空工厂捐给年轻创客。"
+    },
+    {
+      "who": "B",
+      "en": "Yes, and people called it [[extraordinary]]. My rivals, though, went looking for a [[defect]] — lawyers in [[haste]], hoping to [[detect]] one mistake and [[defeat]] me.",
+      "cn": "是的，大家说这很不寻常。不过我的对手们想找一个缺陷——律师们匆匆赶来，希望发现一处错误就把我击败。"
+    },
+    {
+      "who": "A",
+      "en": "[[Despite]] the [[sorrow]] of that spring, you [[barely]] stopped.",
+      "cn": "尽管那个春天充满悲伤，你几乎没停下来。"
+    },
+    {
+      "who": "B",
+      "en": "I followed the proper [[process]]. [[Successive]] committees approved the [[corresponding]] budgets.",
+      "cn": "我走的是正规流程。接连几届委员会都批准了相应的预算。"
+    },
+    {
+      "who": "A",
+      "en": "And in your victory speech you [[condensed]] a whole year into ten minutes. Would you call that [[honourable]] politics?",
+      "cn": "在你的胜选演讲里，你把整整一年浓缩成了十分钟。你会说这是正直的政治吗？"
+    },
+    {
+      "who": "B",
+      "en": "I hope so — and [[inclusive]], too. Everyone was invited, and the [[applause]] [[bounced]] off the walls.",
+      "cn": "我希望是——而且也是包容的。所有人都被邀请了，掌声在大厅的墙壁间回荡。"
+    },
+    {
+      "who": "A",
+      "en": "A [[merry]] ending for a town that had lost everything.",
+      "cn": "对一个失去了一切的小镇来说，这是个欢乐的结局。"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "schema_version": "1",
+  "capabilities": [
+    "materials-text",
+    "materials-pdf",
+    "sentence-audio",
+    "word-audio",
+    "interactive-player",
+    "github-publish"
+  ],
+  "dependencies": [
+    {
+      "id": "python-runtime",
+      "type": "runtime",
+      "auth_type": "none",
+      "required": true,
+      "capabilities": [
+        "materials-text",
+        "materials-pdf",
+        "sentence-audio",
+        "word-audio",
+        "interactive-player"
+      ],
+      "checks": [
+        {
+          "id": "python-version",
+          "type": "python",
+          "required": true,
+          "min_version": "3.10"
+        }
+      ],
+      "setup": {
+        "official_home_url": "https://www.python.org/",
+        "official_docs_url": "https://docs.python.org/3/",
+        "steps": [
+          "访问 https://www.python.org/downloads/ 下载当前稳定版",
+          "Windows 安装时勾选 Add python.exe to PATH",
+          "运行 python --version 确认为 3.10 及以上"
+        ],
+        "verify": "python --version 输出 3.10 及以上",
+        "security": "无凭据；仅使用官方安装包",
+        "verified_at": "2026-11-11",
+        "applies_to_version": "Python 3.10 至 3.13"
+      },
+      "degradation": [
+        {
+          "capability": "materials-text",
+          "trigger": "Python 低于 3.10 或不可用",
+          "fallback": "无替代运行时",
+          "user_input": "无需",
+          "limitations": "全部脚本无法运行",
+          "evidence_label": "已验证",
+          "recovery": "按 setup-guide 安装 Python 3.10+",
+          "stop_condition": "用户拒绝安装 Python 时停止整个 Skill"
+        },
+        {
+          "capability": "materials-pdf",
+          "trigger": "Python 不可用",
+          "fallback": "无替代运行时",
+          "user_input": "无需",
+          "limitations": "PDF 导出脚本无法运行",
+          "evidence_label": "已验证",
+          "recovery": "安装 Python 3.10+ 后重跑",
+          "stop_condition": "用户拒绝安装 Python 时停止"
+        },
+        {
+          "capability": "sentence-audio",
+          "trigger": "Python 不可用",
+          "fallback": "无替代运行时",
+          "user_input": "无需",
+          "limitations": "音频生成脚本无法运行",
+          "evidence_label": "已验证",
+          "recovery": "安装 Python 3.10+ 后重跑",
+          "stop_condition": "用户拒绝安装 Python 时停止"
+        },
+        {
+          "capability": "word-audio",
+          "trigger": "Python 不可用",
+          "fallback": "无替代运行时",
+          "user_input": "无需",
+          "limitations": "单词音频脚本无法运行",
+          "evidence_label": "已验证",
+          "recovery": "安装 Python 3.10+ 后重跑",
+          "stop_condition": "用户拒绝安装 Python 时停止"
+        },
+        {
+          "capability": "interactive-player",
+          "trigger": "Python 不可用",
+          "fallback": "无替代运行时",
+          "user_input": "无需",
+          "limitations": "打包脚本无法运行",
+          "evidence_label": "已验证",
+          "recovery": "安装 Python 3.10+ 后重跑",
+          "stop_condition": "用户拒绝安装 Python 时停止"
+        }
+      ]
+    },
+    {
+      "id": "edge-browser",
+      "type": "local-tool",
+      "auth_type": "none",
+      "required": false,
+      "capabilities": [
+        "materials-pdf"
+      ],
+      "checks": [
+        {
+          "id": "browser-present",
+          "type": "file",
+          "required": true,
+          "path": "msedge.exe"
+        }
+      ],
+      "setup": {
+        "official_home_url": "https://www.microsoft.com/edge/download",
+        "official_docs_url": "https://learn.microsoft.com/microsoft-edge/",
+        "steps": [
+          "访问 https://www.microsoft.com/edge/download 下载安装 Edge",
+          "无需登录与配置；脚本自动在常见路径与 PATH 中查找",
+          "也兼容 Chrome：https://www.google.com/chrome/"
+        ],
+        "verify": "确认 msedge.exe 存在，或运行 check_environment.py 查看浏览器检查项",
+        "security": "无凭据；无头模式仅读取本地 HTML 并写出 PDF",
+        "verified_at": "2026-11-11",
+        "applies_to_version": "Edge 与 Chrome 近期任意版本"
+      },
+      "degradation": [
+        {
+          "capability": "materials-pdf",
+          "trigger": "未找到浏览器或无头打印失败",
+          "fallback": "交付背诵页 HTML 与文字版，提示用户用浏览器打开后手动打印为 PDF",
+          "user_input": "无",
+          "limitations": "不产出 PDF 文件，交付标注 PDF 未生成",
+          "evidence_label": "部分验证",
+          "recovery": "安装 Edge 或 Chrome 后重跑 build_material.py --pdf",
+          "stop_condition": "用户也拒绝使用 HTML 打印时，PDF 环节停止"
+        }
+      ]
+    },
+    {
+      "id": "edge-tts",
+      "type": "api",
+      "auth_type": "none",
+      "required": false,
+      "capabilities": [
+        "sentence-audio",
+        "word-audio",
+        "interactive-player"
+      ],
+      "checks": [
+        {
+          "id": "tts-endpoint",
+          "type": "url",
+          "required": true,
+          "url": "https://speech.platform.bing.com"
+        }
+      ],
+      "setup": {
+        "official_home_url": "https://github.com/rany2/edge-tts",
+        "official_docs_url": "https://github.com/rany2/edge-tts",
+        "download_url": "https://pypi.org/project/edge-tts/",
+        "steps": [
+          "运行 python -m pip install edge-tts",
+          "国内镜像加速：python -m pip install edge-tts -i https://pypi.tuna.tsinghua.edu.cn/simple",
+          "验证 python -c \"import edge_tts; print('ok')\"",
+          "需要网络可连通 speech.platform.bing.com:443"
+        ],
+        "verify": "python -c \"import edge_tts; print('ok')\"",
+        "security": "无账号、无 API Key、无注册；库联网调用微软公开语音接口，不发送个人数据",
+        "verified_at": "2026-11-11",
+        "applies_to_version": "edge-tts 7.x"
+      },
+      "degradation": [
+        {
+          "capability": "sentence-audio",
+          "trigger": "edge-tts 未安装、网络不通或服务持续失败",
+          "fallback": "听读页回退浏览器自带 speechSynthesis 播报",
+          "user_input": "无",
+          "limitations": "音质机械、无四档语速与男女双声",
+          "evidence_label": "已验证",
+          "recovery": "按 setup-guide 安装 edge-tts 并恢复网络后重跑 make_audio.py",
+          "stop_condition": "用户拒绝降级且拒绝安装时，音频环节停止"
+        },
+        {
+          "capability": "word-audio",
+          "trigger": "单词音频文件缺失或生成失败",
+          "fallback": "点词弹卡内的发音按钮回退 speechSynthesis",
+          "user_input": "无",
+          "limitations": "个别单词发音为机械音",
+          "evidence_label": "已验证",
+          "recovery": "重跑 make_audio.py --mode words，已成功的自动跳过",
+          "stop_condition": "无"
+        },
+        {
+          "capability": "interactive-player",
+          "trigger": "部分句子音频缺失",
+          "fallback": "以 --allow-missing 生成网页，缺失句子点击时提示无音频",
+          "user_input": "无",
+          "limitations": "部分句子不可播放，页面标注缺失数量",
+          "evidence_label": "部分验证",
+          "recovery": "重跑 make_audio.py 自动补齐后重新打包",
+          "stop_condition": "句子音频全部缺失时提示用户先解决网络或安装问题"
+        }
+      ]
+    },
+    {
+      "id": "github-private-repo",
+      "type": "api",
+      "auth_type": "token",
+      "required": false,
+      "capabilities": [
+        "github-publish"
+      ],
+      "checks": [
+        {
+          "id": "git-present",
+          "type": "cli",
+          "required": true,
+          "command": "git"
+        },
+        {
+          "id": "github-token",
+          "type": "auth_probe",
+          "required": true,
+          "target": "https://api.github.com/user"
+        }
+      ],
+      "setup": {
+        "official_home_url": "https://github.com/settings/tokens?type=beta",
+        "official_docs_url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
+        "login_url": "https://github.com/login",
+        "credential_url": "https://github.com/settings/tokens?type=beta",
+        "console_path": [
+          "GitHub 头像 → Settings",
+          "Developer settings（左侧最底部）",
+          "Personal access tokens → Fine-grained tokens",
+          "生成后只显示一次，务必当场保存"
+        ],
+        "scopes": [
+          "Repository permissions → Contents: Read and write",
+          "Repository permissions → 其余全部 No access",
+          "Repository access → Only select repositories（仅目标仓库）"
+        ],
+        "credential_storage": "写入 ~/.workbuddy/vocab-recite/.git-credentials，文件权限只留当前用户；git 通过全局 credential helper 读取，脚本不读取不打印",
+        "steps": [
+          "先在 GitHub 网页手动创建一个空私有仓库（细粒度令牌没有建仓库权限）",
+          "打开令牌页面 Generate new token，Expiration 选 90 days",
+          "Repository access 选 Only select repositories，仅勾目标仓库",
+          "Repository permissions 只给 Contents: Read and write，其余保持 No access",
+          "把仓库地址写入 ~/.workbuddy/vocab-recite/github.json 的 repo_url",
+          "把 https://<用户名>:<令牌>@github.com 写入 ~/.workbuddy/vocab-recite/.git-credentials",
+          "运行 publish_github.py --check 确认 ok=true"
+        ],
+        "verify": "python <skill目录>/scripts/publish_github.py --check 输出 ok=true",
+        "rotate_or_revoke": "在 https://github.com/settings/tokens?type=beta 对应条目点 Regenerate 或 Delete；换值后更新 .git-credentials 再跑 --check。曾以明文出现过的令牌一律按已泄露处理，直接重新生成",
+        "security": "细粒度令牌只能访问指定仓库，仅 Contents 读写；凭据存于仓库外的受保护文件；脚本不读取、不打印、不传递令牌",
+        "verified_at": "2026-11-11",
+        "applies_to_version": "Git 2.40+，GitHub 细粒度 PAT"
+      },
+      "degradation": [
+        {
+          "capability": "github-publish",
+          "trigger": "未配置仓库、未安装 git、令牌过期或无权限、网络不可达",
+          "fallback": "跳过推送，三件套照常交付到本地目录",
+          "user_input": "无（配置完成后不再询问）",
+          "limitations": "无云端备份与版本历史，文件仅存本地",
+          "evidence_label": "已验证",
+          "recovery": "配置 repo_url 与凭据后重跑 publish_github.py",
+          "stop_condition": "不因推送失败中断交付"
+        }
+      ]
+    }
+  ],
+  "functional_degradations": [
+    {
+      "capability": "materials-text",
+      "trigger": "spec 缺词条、字段缺失或渲染失败",
+      "fallback": "在聊天中直接输出 Markdown 全文",
+      "user_input": "按提示补齐缺失词条或字段",
+      "limitations": "不产出文件，仅聊天文本",
+      "evidence_label": "已验证",
+      "recovery": "修正 spec 后重跑 build_material.py",
+      "stop_condition": "词表本身无法解析时停止并询问用户"
+    },
+    {
+      "capability": "materials-pdf",
+      "trigger": "未找到浏览器或无头打印失败",
+      "fallback": "交付背诵页 HTML 与文字版，提示手动打印",
+      "user_input": "无",
+      "limitations": "不产出 PDF 文件，交付标注 PDF 未生成",
+      "evidence_label": "部分验证",
+      "recovery": "安装 Edge 或 Chrome 后重跑 build_material.py --pdf",
+      "stop_condition": "用户拒绝使用 HTML 打印时，PDF 环节停止"
+    },
+    {
+      "capability": "sentence-audio",
+      "trigger": "edge-tts 未安装、网络不通或服务持续失败",
+      "fallback": "听读页回退浏览器自带 speechSynthesis 播报",
+      "user_input": "无",
+      "limitations": "音质机械、无四档语速与男女双声",
+      "evidence_label": "已验证",
+      "recovery": "安装 edge-tts 并恢复网络后重跑 make_audio.py",
+      "stop_condition": "用户拒绝降级且拒绝安装时，音频环节停止"
+    },
+    {
+      "capability": "word-audio",
+      "trigger": "单词音频生成失败或文件缺失",
+      "fallback": "点词弹卡发音回退 speechSynthesis",
+      "user_input": "无",
+      "limitations": "个别单词发音为机械音",
+      "evidence_label": "已验证",
+      "recovery": "重跑 make_audio.py --mode words",
+      "stop_condition": "无"
+    },
+    {
+      "capability": "interactive-player",
+      "trigger": "句子音频不完整",
+      "fallback": "以 --allow-missing 生成网页，缺失句子点击时提示无音频",
+      "user_input": "无",
+      "limitations": "部分句子不可播放，页面标注缺失数量",
+      "evidence_label": "部分验证",
+      "recovery": "重跑 make_audio.py 自动补齐后重新打包",
+      "stop_condition": "句子音频全部缺失时先解决网络或安装问题"
+    },
+    {
+      "capability": "github-publish",
+      "trigger": "推送失败（网络、权限、令牌过期或远端冲突）",
+      "fallback": "保留本地提交，交付时一句话说明未推送及原因",
+      "user_input": "无",
+      "limitations": "本次成品不在仓库内，其余产物不受影响",
+      "evidence_label": "已验证",
+      "recovery": "排除原因后重跑 publish_github.py，或用 --no-push 先提交到本地",
+      "stop_condition": "不因推送失败中断交付"
+    }
+  ]
+}

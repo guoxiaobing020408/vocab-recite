@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""按 spec 生成两类音频：整句（多档语速、按角色分音色）和单词（供网页点词发音）。
+
+句子音频只做减速或原速，不做加速；快慢差异主要由播放器的句间停顿承担。
+实测语速写入 wpm.json，供网页显示真实数字。
+
+合成走并发（默认 8 路），已合成的音频按「文本+音色+语速」签名缓存，
+改一句重跑时只补那一句。
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+try:
+    import edge_tts
+except ImportError:  # 环境检查会先报出来
+    edge_tts = None
+
+RETRIES = 3
+CONCURRENCY = 8
+MANIFEST = ".audio_manifest.json"
+DEFAULT_LEVELS = [
+    {"code": "follow", "name": "跟读", "pause_ms": 1200, "ref": "练习速度", "rate": {"male": -21, "female": -18}},
+    {"code": "cet4", "name": "四级", "pause_ms": 700, "ref": "四级听力 120-140", "rate": {"male": -13, "female": -9}},
+    {"code": "cet6", "name": "六级", "pause_ms": 500, "ref": "六级听力 140-160", "rate": {"male": -7, "female": -2}},
+    {"code": "ielts", "name": "雅思", "pause_ms": 350, "ref": "雅思真题 150-170", "rate": {"male": -3, "female": 0}},
+]
+
+
+def pct(value: int) -> str:
+    return f"{value:+d}%"
+
+
+def plain(text: str) -> str:
+    return text.replace("[[", "").replace("]]", "")
+
+
+def sig_of(text: str, voice: str, rate: str) -> str:
+    """文本、音色、语速任一变化都要重合成，用签名判断而不是时间戳。"""
+    return hashlib.sha1(f"{text}\x00{voice}\x00{rate}".encode("utf-8")).hexdigest()[:16]
+
+
+def load_manifest(out: Path) -> dict:
+    path = out / MANIFEST
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except (OSError, ValueError):
+            pass
+    return {}
+
+
+def save_manifest(out: Path, data: dict) -> None:
+    (out / MANIFEST).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def cached(target: Path, manifest: dict, sig: str) -> float | None:
+    entry = manifest.get(target.name)
+    if not entry or entry.get("sig") != sig:
+        return None
+    if not target.exists() or target.stat().st_size <= 1000:
+        return None
+    seconds = entry.get("sec")
+    return float(seconds) if isinstance(seconds, (int, float)) and seconds > 0 else None
+
+
+async def render(text: str, voice: str, rate: str, path: Path) -> float:
+    """返回该段语音时长（秒），失败返回 0。"""
+    for attempt in range(RETRIES):
+        try:
+            end, chunks = 0.0, []
+            async for chunk in edge_tts.Communicate(text, voice, rate=rate).stream():
+                if chunk["type"] == "audio":
+                    chunks.append(chunk["data"])
+                elif chunk["type"] == "SentenceBoundary":
+                    end = max(end, (chunk["offset"] + chunk["duration"]) / 1e7)
+            if chunks and end > 0:
+                path.write_bytes(b"".join(chunks))
+                return end
+        except Exception:
+            await asyncio.sleep(1.5)
+    return 0.0
+
+
+async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int) -> tuple[dict, list]:
+    manifest = load_manifest(out)
+    semaphore = asyncio.Semaphore(concurrency)
+    failed: list[str] = []
+    jobs = []
+
+    for level in levels:
+        for index, line in enumerate(spec["lines"], start=1):
+            speaker = spec["speakers"][line["who"]]
+            gender = speaker.get("gender", "male")
+            rate = pct(level["rate"].get(gender, level["rate"].get("male", 0)))
+            text = plain(line["en"])
+            target = out / f"l{index:02d}_{line['who']}_{level['code']}.mp3"
+            jobs.append({
+                "code": level["code"], "target": target, "text": text,
+                "voice": speaker["voice"], "rate": rate,
+                "words": len(text.split()), "sig": sig_of(text, speaker["voice"], rate),
+            })
+
+    async def worker(job: dict) -> None:
+        target = job["target"]
+        async with semaphore:
+            seconds = cached(target, manifest, job["sig"])
+            if seconds is None:
+                seconds = await render(job["text"], job["voice"], job["rate"], target)
+                if seconds > 0:
+                    manifest[target.name] = {"sig": job["sig"], "sec": round(seconds, 3)}
+                else:
+                    failed.append(target.name)
+                    return
+        job["seconds"] = seconds
+
+    await asyncio.gather(*(worker(job) for job in jobs))
+
+    wpm: dict[str, float] = {}
+    for level in levels:
+        group = [j for j in jobs if j["code"] == level["code"] and j.get("seconds")]
+        words = sum(j["words"] for j in group)
+        seconds = sum(j["seconds"] for j in group)
+        wpm[level["code"]] = round(words / seconds * 60, 1) if seconds else 0
+
+    save_manifest(out, manifest)
+    return wpm, failed
+
+
+async def run_words(spec: dict, out: Path, concurrency: int) -> list:
+    words_dir = out / "words"
+    words_dir.mkdir(parents=True, exist_ok=True)
+    voice = spec.get("dict_voice") or "en-US-AriaNeural"
+    rate = "-8%"
+    semaphore = asyncio.Semaphore(concurrency)
+    failed: list[str] = []
+
+    async def worker(word: str) -> None:
+        target = words_dir / (word.replace("'", "_") + ".mp3")
+        async with semaphore:
+            if target.exists() and target.stat().st_size > 1000:
+                return
+            if await render(word, voice, rate, target) <= 0:
+                failed.append(word)
+
+    await asyncio.gather(*(worker(item["w"]) for item in spec["words"]))
+    return failed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="生成句子与单词音频")
+    parser.add_argument("spec", type=Path)
+    parser.add_argument("--out", type=Path, required=True, help="音频输出目录")
+    parser.add_argument("--mode", choices=("all", "sentences", "words"), default="all")
+    parser.add_argument("--concurrency", type=int, default=CONCURRENCY, help="并发请求数，默认 8")
+    parser.add_argument("--no-words", action="store_true", help="跳过单词音频")
+    args = parser.parse_args()
+
+    if edge_tts is None:
+        print(json.dumps({"ok": False, "error": "未安装 edge-tts，请先运行环境检查并按提示安装"}, ensure_ascii=False))
+        return 2
+
+    concurrency = args.concurrency if args.concurrency > 0 else CONCURRENCY
+
+    spec = json.loads(args.spec.read_text(encoding="utf-8"))
+    levels = spec.get("levels") or DEFAULT_LEVELS
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    result = {"ok": True, "levels": [l["code"] for l in levels]}
+    failed: list[str] = []
+
+    if args.mode in ("all", "sentences"):
+        wpm, bad = asyncio.run(run_sentences(spec, levels, args.out, concurrency))
+        (args.out / "wpm.json").write_text(json.dumps(wpm, ensure_ascii=False, indent=2), encoding="utf-8")
+        result["wpm"] = wpm
+        failed += bad
+
+    if args.mode in ("all", "words") and not args.no_words:
+        failed += [f"word:{w}" for w in asyncio.run(run_words(spec, args.out, concurrency))]
+
+    if failed:
+        result["ok"] = False
+        result["failed"] = failed
+        result["error"] = "部分音频生成失败，联网后重跑即可补齐（已成功的会跳过）"
+
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["ok"] else 5
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    raise SystemExit(main())
