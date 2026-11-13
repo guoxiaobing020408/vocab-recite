@@ -1,0 +1,415 @@
+{
+  "spec": "spec.json",
+  "generated": "2026-11-13T19:46:37",
+  "how_to": "逐条联网核对：先看 queries 里的词典条目，找这个词与句中搭配的例句；确认可用填 confirm=ok，把词典例句原文填进 evidence、地址或词条名填进 source；不行就填 confirm=bad 并改写句子。填完用 --record 回写台账。",
+  "items": [
+    {
+      "word": "portrait",
+      "sentence": "That portrait hanging in the hall — who is he? He looks too young to be a director.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/portrait",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/portrait",
+        "longman": "https://www.ldoceonline.com/dictionary/portrait",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/portrait",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=portrait+hanging+in&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=portrait+hanging+in&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "portrait\\s+hanging\\s+in"
+      ],
+      "confirm": "ok",
+      "evidence": "Oxford collocations: portrait + verb: hang. — 'portrait of somebody: a portrait of his wife / a portrait of the Queen by Annigoni'",
+      "source": "Oxford Advanced Learner's Dictionary: portrait (portrait + verb: hang)",
+      "ok": [
+        "portrait\\s+hanging"
+      ],
+      "bad": []
+    },
+    {
+      "word": "facility",
+      "sentence": "Dr Lang. He ran a small medical facility on the east side when the flu epidemic broke out.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/facility",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/facility",
+        "longman": "https://www.ldoceonline.com/dictionary/facility",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/facility",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=facility+on+the&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=facility+on+the&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "facility\\s+on\\s+the"
+      ],
+      "confirm": "ok",
+      "evidence": "medical/recreational/educational facilities; a new healthcare facility; a mental health facility",
+      "source": "Oxford Advanced Learner's Dictionary: facility (countable, 'a place used for a particular purpose')",
+      "ok": [
+        "medical\\s+facility"
+      ],
+      "bad": []
+    },
+    {
+      "word": "epidemic",
+      "sentence": "Dr Lang. He ran a small medical facility on the east side when the flu epidemic broke out.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/epidemic",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/epidemic",
+        "longman": "https://www.ldoceonline.com/dictionary/epidemic",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/epidemic",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=epidemic+broke+out&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=epidemic+broke+out&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "epidemic\\s+broke\\s+out"
+      ],
+      "confirm": "ok",
+      "evidence": "a flu epidemic — Cambridge; plague + verb: break out — Oxford collocations",
+      "source": "Cambridge Dictionary: epidemic ('a flu epidemic')",
+      "ok": [
+        "epidemic\\s+broke\\s+out"
+      ],
+      "bad": []
+    },
+    {
+      "word": "presumably",
+      "sentence": "Presumably the town was still weak from the plague a generation before.",
+      "slot": "句首或动词前，表示有依据的推测",
+      "why": "白名单命中可查证搭配，尚未做本人复核",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/presumably",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/presumably",
+        "longman": "https://www.ldoceonline.com/dictionary/presumably",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/presumably",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=presumably+the+town&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=presumably+the+town&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "Presumably\\s+the\\s+town"
+      ],
+      "confirm": "ok",
+      "evidence": "Presumably he just forgot to send the letter.",
+      "source": "Cambridge Dictionary: presumably",
+      "ok": [
+        "Presumably\\s+the"
+      ],
+      "bad": []
+    },
+    {
+      "word": "plague",
+      "sentence": "Presumably the town was still weak from the plague a generation before.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/plague",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/plague",
+        "longman": "https://www.ldoceonline.com/dictionary/plague",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/plague",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=plague+a+generation&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=plague+a+generation&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "plague\\s+a\\s+generation"
+      ],
+      "confirm": "ok",
+      "evidence": "Nearly a third of the population died in the Great Plague.",
+      "source": "Oxford Advanced Learner's Dictionary: plague (1. also the plague)",
+      "ok": [
+        "the\\s+plague"
+      ],
+      "bad": []
+    },
+    {
+      "word": "essential",
+      "sentence": "It was. Clean water was essential, and there was never a surplus of beds.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/essential",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/essential",
+        "longman": "https://www.ldoceonline.com/dictionary/essential",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/essential",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=was+essential&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=was+essential&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "was\\s+essential"
+      ],
+      "confirm": "ok",
+      "evidence": "All events are free, but booking is essential. / Money is not essential to happiness.",
+      "source": "Oxford Advanced Learner's Dictionary: essential",
+      "ok": [
+        "was\\s+essential"
+      ],
+      "bad": []
+    },
+    {
+      "word": "surplus",
+      "sentence": "It was. Clean water was essential, and there was never a surplus of beds.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/surplus",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/surplus",
+        "longman": "https://www.ldoceonline.com/dictionary/surplus",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/surplus",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=surplus+of+beds&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=surplus+of+beds&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "surplus\\s+of\\s+beds"
+      ],
+      "confirm": "ok",
+      "evidence": "This surplus of food led to an unusual increase in the bird population. / a surplus of £400 million",
+      "source": "Oxford Advanced Learner's Dictionary: surplus (a surplus of + noun)",
+      "ok": [
+        "a\\s+surplus\\s+of\\s+beds"
+      ],
+      "bad": []
+    },
+    {
+      "word": "commit",
+      "sentence": "So he gave up his practice and committed himself to that ward.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/commit",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/commit",
+        "longman": "https://www.ldoceonline.com/dictionary/commit",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/commit",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=committed+himself+to&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=committed+himself+to&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "committed\\s+himself\\s+to"
+      ],
+      "confirm": "ok",
+      "evidence": "We need people to commit themselves to regular voluntary work. (commit yourself to something)",
+      "source": "Oxford Advanced Learner's Dictionary: commit",
+      "ok": [
+        "committed\\s+himself\\s+to"
+      ],
+      "bad": []
+    },
+    {
+      "word": "retain",
+      "sentence": "For two winters. And he retained every patient's file, written by hand.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/retain",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/retain",
+        "longman": "https://www.ldoceonline.com/dictionary/retain",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/retain",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=retained+every+patient%27s&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=retained+every+patient%27s&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "retained\\s+every\\s+patient's"
+      ],
+      "confirm": "ok",
+      "evidence": "Please retain your ticket stub during the event. (retain something = keep a document)",
+      "source": "Oxford Advanced Learner's Dictionary: retain",
+      "ok": [
+        "retained\\s+every\\s+patient's"
+      ],
+      "bad": []
+    },
+    {
+      "word": "cultivate",
+      "sentence": "Later, yes. He had cultivated the habit of writing everything down — extensive notes, page after page.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/cultivate",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/cultivate",
+        "longman": "https://www.ldoceonline.com/dictionary/cultivate",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/cultivate",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=cultivated+the+habit&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=cultivated+the+habit&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "cultivated\\s+the\\s+habit"
+      ],
+      "confirm": "ok",
+      "evidence": "We're trying to help these kids cultivate an interest in science. / She has cultivated an image as a tough negotiator.",
+      "source": "Cambridge Dictionary: cultivate (develop a habit/attitude/interest)",
+      "ok": [
+        "cultivated\\s+the\\s+habit"
+      ],
+      "bad": []
+    },
+    {
+      "word": "extensive",
+      "sentence": "Later, yes. He had cultivated the habit of writing everything down — extensive notes, page after page.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/extensive",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/extensive",
+        "longman": "https://www.ldoceonline.com/dictionary/extensive",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/extensive",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=extensive+notes&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=extensive+notes&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "extensive\\s+notes"
+      ],
+      "confirm": "ok",
+      "evidence": "Ben was a good student and always took extensive notes in class. (extensive: notes, information - thorough, copious)",
+      "source": "WordReference: extensive (notes, information: thorough, copious)",
+      "ok": [
+        "extensive\\s+notes"
+      ],
+      "bad": []
+    },
+    {
+      "word": "sufficient",
+      "sentence": "Is there sufficient evidence they are his? People associate his name with all sorts of stories.",
+      "slot": "sufficient funds / evidence / time / reasons；句型 sufficient for sth / to do sth",
+      "why": "白名单命中可查证搭配，尚未做本人复核",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/sufficient",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/sufficient",
+        "longman": "https://www.ldoceonline.com/dictionary/sufficient",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/sufficient",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=sufficient+evidence+they&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=sufficient+evidence+they&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "sufficient\\s+evidence\\s+they"
+      ],
+      "confirm": "ok",
+      "evidence": "there wasn't sufficient evidence to convict him (pattern listed: sufficient evidence/time/funds to do sth)",
+      "source": "Cambridge Dictionary: sufficient",
+      "ok": [
+        "sufficient\\s+evidence"
+      ],
+      "bad": []
+    },
+    {
+      "word": "associate",
+      "sentence": "Is there sufficient evidence they are his? People associate his name with all sorts of stories.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/associate",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/associate",
+        "longman": "https://www.ldoceonline.com/dictionary/associate",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/associate",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=associate+his+name&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=associate+his+name&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "associate\\s+his\\s+name"
+      ],
+      "confirm": "ok",
+      "evidence": "I always associate the smell of baking with my childhood. (associate somebody/something with somebody/something)",
+      "source": "Oxford Advanced Learner's Dictionary: associate",
+      "ok": [
+        "associate\\s+his\\s+name"
+      ],
+      "bad": []
+    },
+    {
+      "word": "utter",
+      "sentence": "His handwriting and a letter. Without them the archive would be in utter chaos.",
+      "slot": "只修饰表示糟糕状态或程度的抽象名词：utter chaos / nonsense / mess / disaster / silence / fool / lack。不接 apology、excuse 这类具体行为名词",
+      "why": "白名单命中可查证搭配，尚未做本人复核",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/utter",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/utter",
+        "longman": "https://www.ldoceonline.com/dictionary/utter",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/utter",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=utter+chaos&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=utter+chaos&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "utter\\s+chaos"
+      ],
+      "confirm": "ok",
+      "evidence": "utter confusion/misery/chaos — listed verbatim as adjective collocations",
+      "source": "Cambridge Dictionary: utter (adjective, 'complete or extreme')",
+      "ok": [
+        "utter\\s+chaos"
+      ],
+      "bad": []
+    },
+    {
+      "word": "prominent",
+      "sentence": "And that winter made him a prominent citizen.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/prominent",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/prominent",
+        "longman": "https://www.ldoceonline.com/dictionary/prominent",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/prominent",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=prominent+citizen&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=prominent+citizen&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "prominent\\s+citizen"
+      ],
+      "confirm": "ok",
+      "evidence": "Last month a group of prominent citizens of the town formed themselves into a committee to deal with the issue.",
+      "source": "Oxford Advanced Learner's Dictionary: prominent",
+      "ok": [
+        "prominent\\s+citizen"
+      ],
+      "bad": []
+    },
+    {
+      "word": "retire",
+      "sentence": "It did. He never retired, though — he died in that ward two years later.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/retire",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/retire",
+        "longman": "https://www.ldoceonline.com/dictionary/retire",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/retire",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=never+retired&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=never+retired&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "never\\s+retired"
+      ],
+      "confirm": "ok",
+      "evidence": "As for me, I am quite ready to retire. / Most employees retire at 60. (intransitive)",
+      "source": "Oxford Advanced Learner's Dictionary: retire",
+      "ok": [
+        "never\\s+retired"
+      ],
+      "bad": []
+    },
+    {
+      "word": "rotate",
+      "sentence": "It was. We rotate the pictures every spring, and his always comes back to this wall.",
+      "slot": "",
+      "why": "白名单未收录这种用法，需联网核对",
+      "queries": {
+        "cambridge": "https://dictionary.cambridge.org/dictionary/english/rotate",
+        "oxford": "https://www.oxfordlearnersdictionaries.com/definition/english/rotate",
+        "longman": "https://www.ldoceonline.com/dictionary/rotate",
+        "collins": "https://www.collinsdictionary.com/dictionary/english/rotate",
+        "skell": "https://skell.sketchengine.eu/#result?f=conc&q=rotate+the+pictures&l=en",
+        "ngram": "https://books.google.com/ngrams/graph?content=rotate+the+pictures&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"
+      },
+      "auto_ok": [
+        "rotate\\s+the\\s+pictures"
+      ],
+      "confirm": "ok",
+      "evidence": "Every 30 days we rotate shifts. (to cause things to happen in turns, in a particular order)",
+      "source": "Cambridge Dictionary: rotate (TAKE TURNS)",
+      "ok": [
+        "rotate\\s+the\\s+pictures"
+      ],
+      "bad": []
+    }
+  ]
+}
