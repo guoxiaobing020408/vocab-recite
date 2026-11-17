@@ -104,6 +104,27 @@ def main() -> int:
         if reviews:
             report["collocation_review"] = reviews
 
+    # 目标词分布：全堆在一方等于一半没学，先卡住
+    balance = subprocess.run(
+        [sys.executable, str(SCRIPTS / "check_balance.py"), str(spec), "--strict", "--json"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if balance.returncode != 0:
+        try:
+            info = json.loads(balance.stdout)
+        except json.JSONDecodeError:
+            info = {}
+        print(json.dumps({
+            "ok": False,
+            "stopped_at": "balance",
+            "message": "目标词在说话人之间分布失衡，未生成任何产物。让双方都是亲历者、各自讲自己那部分，提问方的台词里也能放目标词。",
+            "problems": info.get("problems") or [balance.stdout[-500:], balance.stderr[-300:]],
+        }, ensure_ascii=False, indent=2))
+        return 6
+    if balance.stdout.strip().startswith("{"):
+        info = json.loads(balance.stdout)
+        report["balance"] = {k: info.get(k) for k in ("total", "counts", "shares", "balanced", "ideal")}
+
     build_args = [str(spec), "--out", str(out)]
     if args.pdf:
         build_args.append("--pdf")

@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义。"
-version: 1.9.0
+version: 2.0.0
 agent_created: true
 ---
 
@@ -58,6 +58,14 @@ python <skill目录>/scripts/check_environment.py
 ## 第 2 步：写故事或对话
 
 加载 `@references/content-rules.md`，按其中硬规则创作：篇幅、因果链、词义直标、易混词对比、双人对话条件。同时通读 `@references/collocation-rules.md`：**每个目标词都必须用它真实的句型出场**，不许为了塞词硬拼搭配。写完后检查：每个目标词都有因果作用、每词只出现一次、无编造释义。
+
+**对话还要查目标词分布**（硬闸口，见 content-rules 规则 3b）：
+
+```bash
+python <skill>/scripts/check_balance.py SPEC --strict
+```
+
+任一方占 35%–65% 之外就退出码 3。用户反馈过的典型错误：**问答写成“老师考学生”，词全在答方，问方只有 And then?** —— 那等于一半学习价值报废。改法：换结构让双方都是亲历者，各自讲自己那一段；或把目标词放进问句里（"So our status changed fast?"）。
 
 ## 第 3 步：写 spec.json
 
@@ -121,6 +129,7 @@ python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路�
 - 退出码 3（缺词条）：为缺失词补词条后重跑，**不得**用 --allow-missing 交差。
 - 退出码 4（搭配复核没过）：`run_all.py` 生成前自己先跑 `--strict` 复核，命中假搭配或有词没复核过，直接停在这一步，不会产出半成品。
 - 退出码 5（音频部分失败）：重跑一次自动补齐；仍失败按 pipeline.md 处理。
+- 退出码 6（目标词分布失衡）：run_all 在生成前会跑 `check_balance.py --strict`，一方独吞超过 65% 直接停，不产出半成品。改完再跑。
 - 一口气跑完再交付，不要让用户盯着进度等。
 
 
