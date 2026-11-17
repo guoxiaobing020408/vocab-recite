@@ -68,6 +68,9 @@ def main() -> int:
     parser.add_argument("--browser", default="", help="浏览器可执行文件，留空自动探测")
     parser.add_argument("--no-words", action="store_true", help="跳过单词发音音频")
     parser.add_argument("--concurrency", type=int, default=32, help="音频并发数，默认 32（实测吞吐拐点）")
+    parser.add_argument("--no-library", action="store_true", help="不重建跨篇生词库与复习页")
+    parser.add_argument("--library-root", type=Path, default=None,
+                        help="生词库根目录（含多篇成品），默认取 spec 的上级目录")
     args = parser.parse_args()
 
     spec = args.spec.resolve()
@@ -170,6 +173,14 @@ def main() -> int:
     for worker in waiters:
         worker.join()
     report["steps"] += [collected["pack"], collected["merge"]]
+
+    # 跨篇生词库：单篇学完就散，词库负责把词叫回来复习
+    if not args.no_library:
+        root = args.library_root or spec.parent.parent
+        mark = time.time()
+        library = launch("build_library.py", "--root", str(root))
+        report["steps"].append(finish(library, "library", mark))
+        report["library_dir"] = str((root / "library").resolve())
 
     for step in report["steps"]:
         if step["returncode"] != 0:
