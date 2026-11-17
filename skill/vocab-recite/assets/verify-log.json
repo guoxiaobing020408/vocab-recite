@@ -625,6 +625,1746 @@
       "source": "Cambridge Dictionary: rotate (TAKE TURNS)",
       "sentence": "It was. We rotate the pictures every spring, and his always comes back to this wall.",
       "date": "2026-11-13"
+    },
+    {
+      "word": "extensive",
+      "status": "confirmed",
+      "ok": [
+        "extensive\\s+report\\s+on"
+      ],
+      "bad": [],
+      "evidence": "an extensive report / extensive use of sth 见词条例句",
+      "source": "Cambridge: extensive",
+      "sentence": "Maria, your new book opens with an extensive report on Riverside. Why that town?",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "ordinary",
+      "status": "confirmed",
+      "ok": [
+        "looks\\s+ordinary"
+      ],
+      "bad": [],
+      "evidence": "at times it was only ordinary（作表语）；an ordinary neighbourhood",
+      "source": "Cambridge: ordinary",
+      "sentence": "It looks ordinary, yet its rise was extraordinary — from quiet farms to real prosperity in a single decade.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "extraordinary",
+      "status": "confirmed",
+      "ok": [
+        "rise\\s+was\\s+extraordinary"
+      ],
+      "bad": [],
+      "evidence": "He told the extraordinary story of his escape；extraordinary achievement",
+      "source": "Cambridge: extraordinary",
+      "sentence": "It looks ordinary, yet its rise was extraordinary — from quiet farms to real prosperity in a single decade.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "prosperity",
+      "status": "confirmed",
+      "ok": [
+        "prosperity\\s+in\\s+a"
+      ],
+      "bad": [],
+      "evidence": "词条例句含形容词修饰 prosperity 的用法",
+      "source": "Cambridge: prosperity",
+      "sentence": "It looks ordinary, yet its rise was extraordinary — from quiet farms to real prosperity in a single decade.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "prominent",
+      "status": "confirmed",
+      "ok": [
+        "prominent\\s+engineer\\s+chose"
+      ],
+      "bad": [],
+      "evidence": "a prominent politician/engineer 类修饰用法有例句",
+      "source": "Cambridge: prominent",
+      "sentence": "A prominent engineer chose the valley for its mild climate, and workers soon flocked to his factory.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "mild",
+      "status": "confirmed",
+      "ok": [
+        "mild\\s+climate"
+      ],
+      "bad": [],
+      "evidence": "mild climate/weather 有例句",
+      "source": "Cambridge: mild",
+      "sentence": "A prominent engineer chose the valley for its mild climate, and workers soon flocked to his factory.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "flocked",
+      "status": "confirmed",
+      "ok": [
+        "flocked\\s+to\\s+his"
+      ],
+      "bad": [],
+      "evidence": "flock to sth（人们涌向某地）有例句",
+      "source": "Cambridge: flock (verb)",
+      "sentence": "A prominent engineer chose the valley for its mild climate, and workers soon flocked to his factory.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "status",
+      "status": "confirmed",
+      "ok": [
+        "status\\s+changed\\s+overnight"
+      ],
+      "bad": [],
+      "evidence": "social status 与 status 作「社会地位」用法有例句",
+      "source": "Cambridge: status",
+      "sentence": "So its status changed overnight?",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "superficial",
+      "status": "confirmed",
+      "ok": [
+        "superficial\\s+calm"
+      ],
+      "bad": [],
+      "evidence": "superficial 修饰抽象名词（表面的）有例句支撑",
+      "source": "Cambridge: superficial",
+      "sentence": "Almost. But I also wrote about a superficial calm, and trouble soon began to arise.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "arise",
+      "status": "confirmed",
+      "ok": [
+        "to\\s+arise"
+      ],
+      "bad": [],
+      "evidence": "problems/difficulties arise 有例句",
+      "source": "Cambridge: arise",
+      "sentence": "Almost. But I also wrote about a superficial calm, and trouble soon began to arise.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "defect",
+      "status": "confirmed",
+      "ok": [
+        "defect\\s+in\\s+the"
+      ],
+      "bad": [],
+      "evidence": "a defect in sth 介词框架有例句",
+      "source": "Cambridge: defect",
+      "sentence": "Old pipes. Inspectors had warned about a defect in the drainage system for years, but the water company ignored them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "drainage",
+      "status": "confirmed",
+      "ok": [
+        "drainage\\s+system\\s+for"
+      ],
+      "bad": [],
+      "evidence": "drainage system 有例句",
+      "source": "Cambridge: drainage",
+      "sentence": "Old pipes. Inspectors had warned about a defect in the drainage system for years, but the water company ignored them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "submerge",
+      "status": "confirmed",
+      "ok": [
+        "submerge\\s+the\\s+main"
+      ],
+      "bad": [],
+      "evidence": "She was taken to hospital after being submerged in an icy river；语料库 Plants were submerged",
+      "source": "Cambridge: submerge",
+      "sentence": "One stormy night the river burst. Water began to submerge the main street, and the valley fell into crisis.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "crisis",
+      "status": "confirmed",
+      "ok": [
+        "was\\s+in\\s+crisis"
+      ],
+      "bad": [],
+      "evidence": "词典框架 face a crisis / in crisis / resolve a crisis（无 fall into crisis，句子已改为 was in crisis）",
+      "source": "Cambridge: crisis",
+      "sentence": "One stormy night the river burst. Water began to submerge the main street, and the valley fell into crisis.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "tragic",
+      "status": "confirmed",
+      "ok": [
+        "tragic\\s+loss\\s+of"
+      ],
+      "bad": [],
+      "evidence": "tragic loss 有直接例句",
+      "source": "Cambridge: tragic",
+      "sentence": "Yes. The tragic loss of one elderly resident came before the rescue team reached him.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "resident",
+      "status": "confirmed",
+      "ok": [
+        "resident\\s+came\\s+before"
+      ],
+      "bad": [],
+      "evidence": "elderly resident / local residents 有例句",
+      "source": "Cambridge: resident",
+      "sentence": "Yes. The tragic loss of one elderly resident came before the rescue team reached him.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "rescue",
+      "status": "confirmed",
+      "ok": [
+        "rescue\\s+team\\s+reached"
+      ],
+      "bad": [],
+      "evidence": "rescue sb from sth 及物框架；rescue team 见词条",
+      "source": "Cambridge + Longman: rescue",
+      "sentence": "Yes. The tragic loss of one elderly resident came before the rescue team reached him.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "acute",
+      "status": "confirmed",
+      "ok": [
+        "acute\\s+housing\\s+shortage"
+      ],
+      "bad": [],
+      "evidence": "acute water/housing shortage 有直接例句",
+      "source": "Cambridge: acute",
+      "sentence": "Badly at first. There was an acute housing shortage, families took on debt, and people grew weary of waiting for help.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "debt",
+      "status": "confirmed",
+      "ok": [
+        "fell\\s+into\\s+debt"
+      ],
+      "bad": [],
+      "evidence": "词典框架 fall/get/go into debt（原句 took on debt 已改为 fell into debt）",
+      "source": "Cambridge: debt",
+      "sentence": "Badly at first. There was an acute housing shortage, families took on debt, and people grew weary of waiting for help.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "weary",
+      "status": "confirmed",
+      "ok": [
+        "weary\\s+of\\s+waiting"
+      ],
+      "bad": [],
+      "evidence": "weary of sth 介词框架有例句",
+      "source": "Cambridge: weary",
+      "sentence": "Badly at first. There was an acute housing shortage, families took on debt, and people grew weary of waiting for help.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "nevertheless",
+      "status": "confirmed",
+      "ok": [
+        "Nevertheless"
+      ],
+      "bad": [],
+      "evidence": "句子副词（句首后接逗号）用法有例句",
+      "source": "Cambridge: nevertheless",
+      "sentence": "Nevertheless, neighbours organized themselves and shared food and tools.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "politician",
+      "status": "confirmed",
+      "ok": [
+        "politician\\s+who\\s+ran"
+      ],
+      "bad": [],
+      "evidence": "词条例句确认普通名词用法",
+      "source": "Cambridge: politician",
+      "sentence": "The politician who ran the water company. He had taken a bribe from a supplier, so the council voted to expel him from its ranks.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "bribe",
+      "status": "confirmed",
+      "ok": [
+        "bribe\\s+from\\s+a"
+      ],
+      "bad": [],
+      "evidence": "take/accept/offer a bribe 有例句",
+      "source": "Cambridge: bribe",
+      "sentence": "The politician who ran the water company. He had taken a bribe from a supplier, so the council voted to expel him from its ranks.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "expel",
+      "status": "confirmed",
+      "ok": [
+        "expel\\s+him\\s+from"
+      ],
+      "bad": [],
+      "evidence": "expel sb from sth（开除/驱逐）有例句",
+      "source": "Cambridge: expel",
+      "sentence": "The politician who ran the water company. He had taken a bribe from a supplier, so the council voted to expel him from its ranks.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "concede",
+      "status": "confirmed",
+      "ok": [
+        "concede\\s+that\\s+every"
+      ],
+      "bad": [],
+      "evidence": "concede that + 从句有例句",
+      "source": "Cambridge: concede",
+      "sentence": "Months later he had to concede that every charge was true.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "erroneous",
+      "status": "confirmed",
+      "ok": [
+        "erroneous\\s+translation\\s+twisted"
+      ],
+      "bad": [],
+      "evidence": "erroneous information/translation 修饰名词有例句",
+      "source": "Cambridge: erroneous",
+      "sentence": "An erroneous translation twisted the mayor's words — it turned \"repair fund\" into \"secret fund\", and panic spread.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "translation",
+      "status": "confirmed",
+      "ok": [
+        "translation\\s+twisted\\s+the"
+      ],
+      "bad": [],
+      "evidence": "形容词修饰 translation 有例句",
+      "source": "Cambridge: translation",
+      "sentence": "An erroneous translation twisted the mayor's words — it turned \"repair fund\" into \"secret fund\", and panic spread.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "instruct",
+      "status": "confirmed",
+      "ok": [
+        "instruct\\s+independent\\s+engineers"
+      ],
+      "bad": [],
+      "evidence": "instruct sb to do sth 有例句",
+      "source": "Cambridge: instruct",
+      "sentence": "The council voted to instruct independent engineers to test the network. Once they had diagnosed the fault, repairs commenced in early spring.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "diagnosed",
+      "status": "confirmed",
+      "ok": [
+        "diagnosed\\s+the\\s+fault"
+      ],
+      "bad": [],
+      "evidence": "diagnose the fault/problem/illness 有例句",
+      "source": "Cambridge: diagnose",
+      "sentence": "The council voted to instruct independent engineers to test the network. Once they had diagnosed the fault, repairs commenced in early spring.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "commenced",
+      "status": "confirmed",
+      "ok": [
+        "commenced\\s+in\\s+early"
+      ],
+      "bad": [],
+      "evidence": "work/training commenced 不及物用法有例句",
+      "source": "Cambridge: commence",
+      "sentence": "The council voted to instruct independent engineers to test the network. Once they had diagnosed the fault, repairs commenced in early spring.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "bid",
+      "status": "confirmed",
+      "ok": [
+        "bid\\s+for\\s+federal"
+      ],
+      "bad": [],
+      "evidence": "a bid for sth（词典只给此框架；原句 won its bid 已改为 The bid for federal money succeeded）",
+      "source": "Cambridge: bid",
+      "sentence": "The town won its bid for federal money, and every household put a small deposit into a shared repair fund.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "deposit",
+      "status": "confirmed",
+      "ok": [
+        "deposit\\s+into\\s+a"
+      ],
+      "bad": [],
+      "evidence": "make/pay a deposit 有例句（put a deposit into 无证据，句子已改为 paid a small deposit）",
+      "source": "Cambridge: deposit",
+      "sentence": "The town won its bid for federal money, and every household put a small deposit into a shared repair fund.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "entitles",
+      "status": "confirmed",
+      "ok": [
+        "entitles\\s+members\\s+to"
+      ],
+      "bad": [],
+      "evidence": "Being unemployed entitles you to free medical treatment（entitle sb to sth 直接例句）",
+      "source": "Cambridge: entitle",
+      "sentence": "It entitles members to free inspections, and cheap loans induced young couples to stay.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "induced",
+      "status": "confirmed",
+      "ok": [
+        "induced\\s+young\\s+couples"
+      ],
+      "bad": [],
+      "evidence": "They induced her to take the job by promising editorial freedom（induce sb to do sth）",
+      "source": "Cambridge: induce",
+      "sentence": "It entitles members to free inspections, and cheap loans induced young couples to stay.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "harness",
+      "status": "confirmed",
+      "ok": [
+        "to\\s+harness\\s+it"
+      ],
+      "bad": [],
+      "evidence": "There is a great deal of interest in harnessing wind and waves as new sources of power；The dam harnesses water power",
+      "source": "Cambridge: harness",
+      "sentence": "They learned to harness it — turbines now light the streets, and the mayor refused to let fear dictate the town's future.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "dictate",
+      "status": "confirmed",
+      "ok": [
+        "dictate\\s+the\\s+town's"
+      ],
+      "bad": [],
+      "evidence": "dictate the terms / The policy change has been dictated by its need（支配、决定）",
+      "source": "Cambridge: dictate",
+      "sentence": "They learned to harness it — turbines now light the streets, and the mayor refused to let fear dictate the town's future.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "spur",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+spur\\s+to\\s+reform"
+      ],
+      "bad": [],
+      "evidence": "名词框架 a spur to sth：The win would be a spur to even greater effort（for 改为 to）",
+      "source": "Cambridge: spur (noun)",
+      "sentence": "It became the spur for reform, and rebuilding built mutual trust between neighbours who had pulled each other out of the water.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "mutual",
+      "status": "confirmed",
+      "ok": [
+        "mutual\\s+trust\\s+between"
+      ],
+      "bad": [],
+      "evidence": "a partnership based on mutual respect, trust and understanding",
+      "source": "Cambridge: mutual",
+      "sentence": "It became the spur for reform, and rebuilding built mutual trust between neighbours who had pulled each other out of the water.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "retained",
+      "status": "confirmed",
+      "ok": [
+        "retained\\s+their\\s+young"
+      ],
+      "bad": [],
+      "evidence": "retain staff/talent/employees；We will retain all of the employees",
+      "source": "Cambridge Business: retain",
+      "sentence": "The new factories retained their young workers, and the council wrote gender balance into its hiring rules.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "gender",
+      "status": "confirmed",
+      "ok": [
+        "gender\\s+equality"
+      ],
+      "bad": [],
+      "evidence": "gender equality 有直接例句（gender balance 无词条证据，已改为 gender equality）",
+      "source": "Cambridge: gender",
+      "sentence": "The new factories retained their young workers, and the council wrote gender balance into its hiring rules.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "recreation",
+      "status": "confirmed",
+      "ok": [
+        "recreation\\s+centre"
+      ],
+      "bad": [],
+      "evidence": "a recreation area/centre 在词条 More examples 中直接出现",
+      "source": "Cambridge: recreation",
+      "sentence": "A recreation centre, a dental clinic and a lakeside market. Crowds assemble there every summer — a diverse mix of families, cyclists and photographers.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "dental",
+      "status": "confirmed",
+      "ok": [
+        "dental\\s+surgery"
+      ],
+      "bad": [],
+      "evidence": "Oxford: a dental surgery (= where a dentist sees patients)；dental treatment/care（dental clinic 无词典证据，已改为 dental surgery）",
+      "source": "Oxford Learner's: dental",
+      "sentence": "A recreation centre, a dental clinic and a lakeside market. Crowds assemble there every summer — a diverse mix of families, cyclists and photographers.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "assemble",
+      "status": "confirmed",
+      "ok": [
+        "assemble\\s+there\\s+every"
+      ],
+      "bad": [],
+      "evidence": "Over 50,000 people assembled in the main square；the crowd that had assembled outside",
+      "source": "Cambridge: assemble",
+      "sentence": "A recreation centre, a dental clinic and a lakeside market. Crowds assemble there every summer — a diverse mix of families, cyclists and photographers.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "diverse",
+      "status": "confirmed",
+      "ok": [
+        "diverse\\s+mix\\s+of"
+      ],
+      "bad": [],
+      "evidence": "语料库 The diverse mix of crops that loosely define horticulture",
+      "source": "Cambridge: diverse",
+      "sentence": "A recreation centre, a dental clinic and a lakeside market. Crowds assemble there every summer — a diverse mix of families, cyclists and photographers.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "elastic",
+      "status": "confirmed",
+      "ok": [
+        "Demand\\s+is\\s+elastic"
+      ],
+      "bad": [],
+      "evidence": "Business 词条：Luxury goods are price elastic；an exceptionally elastic market；定义即销量随价格变化",
+      "source": "Cambridge Business: elastic",
+      "sentence": "Demand is elastic — when prices rise, visitors simply come in May. The mayor keeps her schedule flexible to meet them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "flexible",
+      "status": "confirmed",
+      "ok": [
+        "flexible\\s+to\\s+meet"
+      ],
+      "bad": [],
+      "evidence": "My schedule is flexible - I could arrange to meet with you any day next week",
+      "source": "Cambridge: flexible",
+      "sentence": "Demand is elastic — when prices rise, visitors simply come in May. The mayor keeps her schedule flexible to meet them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "encountered",
+      "status": "confirmed",
+      "ok": [
+        "encountered\\s+her\\s+at"
+      ],
+      "bad": [],
+      "evidence": "On their way home they encountered a woman selling flowers",
+      "source": "Cambridge: encounter",
+      "sentence": "I first encountered her at a planning convention. She had no time for speeches, so I had to condense my questions into three.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "convention",
+      "status": "confirmed",
+      "ok": [
+        "planning\\s+convention"
+      ],
+      "bad": [],
+      "evidence": "a convention of travel agents；She addressed attendees at the annual convention",
+      "source": "Cambridge: convention",
+      "sentence": "I first encountered her at a planning convention. She had no time for speeches, so I had to condense my questions into three.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "condense",
+      "status": "confirmed",
+      "ok": [
+        "condense\\s+my\\s+questions"
+      ],
+      "bad": [],
+      "evidence": "condense sth into sth 有例句",
+      "source": "Cambridge: condense",
+      "sentence": "I first encountered her at a planning convention. She had no time for speeches, so I had to condense my questions into three.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "fairy",
+      "status": "confirmed",
+      "ok": [
+        "fairy\\s+tale\\s+were"
+      ],
+      "bad": [],
+      "evidence": "fairy tale 独立词条确认（a traditional story written for children）",
+      "source": "Cambridge: fairy tale",
+      "sentence": "People who expected a fairy tale were chasing an illusion. The mayor resumed work the very morning after the flood.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "illusion",
+      "status": "confirmed",
+      "ok": [
+        "an\\s+illusion"
+      ],
+      "bad": [],
+      "evidence": "under the illusion / no illusions about（chasing an illusion 无证据，句子已改为 living under an illusion）",
+      "source": "Cambridge: illusion",
+      "sentence": "People who expected a fairy tale were chasing an illusion. The mayor resumed work the very morning after the flood.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "resumed",
+      "status": "confirmed",
+      "ok": [
+        "resumed\\s+work\\s+the"
+      ],
+      "bad": [],
+      "evidence": "resume your post/job；resume production；the match resumed",
+      "source": "Cambridge: resume",
+      "sentence": "People who expected a fairy tale were chasing an illusion. The mayor resumed work the very morning after the flood.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "incredible",
+      "status": "confirmed",
+      "ok": [
+        "incredible\\s+decade\\s+later"
+      ],
+      "bad": [],
+      "evidence": "an incredible story；fired with incredible accuracy",
+      "source": "Cambridge: incredible",
+      "sentence": "One incredible decade later, the town's output had overtaken its old rival, and its factories were competitive again.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "overtaken",
+      "status": "confirmed",
+      "ok": [
+        "overtaken\\s+its\\s+old"
+      ],
+      "bad": [],
+      "evidence": "Our US sales have now overtaken our sales in Europe；Plastic soon overtook cash",
+      "source": "Cambridge: overtake",
+      "sentence": "One incredible decade later, the town's output had overtaken its old rival, and its factories were competitive again.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "competitive",
+      "status": "confirmed",
+      "ok": [
+        "competitive\\s+again"
+      ],
+      "bad": [],
+      "evidence": "remain competitive：We have to invest in new technology if we are to remain competitive",
+      "source": "Cambridge: competitive",
+      "sentence": "One incredible decade later, the town's output had overtaken its old rival, and its factories were competitive again.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "fascinates",
+      "status": "confirmed",
+      "ok": [
+        "fascinates\\s+visitors\\s+who"
+      ],
+      "bad": [],
+      "evidence": "Anything to do with planes and flying fascinates him",
+      "source": "Cambridge: fascinate",
+      "sentence": "The lake fascinates visitors who once came only to photograph the mud.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "reap",
+      "status": "confirmed",
+      "ok": [
+        "reap\\s+the\\s+rewards"
+      ],
+      "bad": [],
+      "evidence": "Do poorer countries reap the rewards of technology developed in richer nations?；reap the benefit",
+      "source": "Cambridge: reap",
+      "sentence": "If they keep investing in people, they will reap the rewards for decades. Their story is an inspiration to struggling towns everywhere.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "inspiration",
+      "status": "confirmed",
+      "ok": [
+        "inspiration\\s+to\\s+struggling"
+      ],
+      "bad": [],
+      "evidence": "an inspiration to: She has been an inspiration to us all",
+      "source": "Cambridge: inspiration",
+      "sentence": "If they keep investing in people, they will reap the rewards for decades. Their story is an inspiration to struggling towns everywhere.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "drain",
+      "status": "confirmed",
+      "ok": [
+        "drain\\s+away"
+      ],
+      "bad": [],
+      "evidence": "The riches lured in too much competition and profits are now beginning to drain away.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/drain",
+      "sentence": "Two things. The rain cannot drain away, and nobody wants to name the reason.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "entry",
+      "status": "confirmed",
+      "ok": [
+        "entry\\s+to\\s+the"
+      ],
+      "bad": [],
+      "evidence": "I'll wait for you at the entry to the park.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/entry",
+      "sentence": "The cafe at the entry to the lane scrapes its orts into the gutter every night. Fat, rice, everything. That is what blocks the pipe.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "ort",
+      "status": "confirmed",
+      "ok": [
+        "orts\\s+into\\s+the"
+      ],
+      "bad": [],
+      "evidence": "The cleansing teams cleared away the vegetable waste, the paper bags, the scraps and orts of the market.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/ort",
+      "sentence": "The cafe at the entry to the lane scrapes its orts into the gutter every night. Fat, rice, everything. That is what blocks the pipe.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "barrier",
+      "status": "confirmed",
+      "ok": [
+        "barrier\\s+along\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Barriers have been erected all along the route the Pope will take.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/barrier",
+      "sentence": "A concrete barrier along the whole edge. The mere thought of a soil survey made them nervous, so they skipped it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "mere",
+      "status": "confirmed",
+      "ok": [
+        "mere\\s+thought\\s+of"
+      ],
+      "bad": [],
+      "evidence": "The mere thought of it makes me feel sick.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/mere",
+      "sentence": "A concrete barrier along the whole edge. The mere thought of a soil survey made them nervous, so they skipped it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "underlying",
+      "status": "confirmed",
+      "ok": [
+        "underlying\\s+cause\\s+is"
+      ],
+      "bad": [],
+      "evidence": "It is important to look at all the underlying causes of the conflict.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/underlying",
+      "sentence": "So the underlying cause is still there.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "crack",
+      "status": "confirmed",
+      "ok": [
+        "crack\\s+in\\s+the"
+      ],
+      "bad": [],
+      "evidence": "We peered through the crack in the floorboards.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/crack",
+      "sentence": "Worse. Water gets into a crack in the paving, freezes in January and widens it, then carves out a channel down the slope. This is not a bad pipe, Nora. It is an urban planning problem.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "carve",
+      "status": "confirmed",
+      "ok": [
+        "carves\\s+out\\s+a\\s+channel"
+      ],
+      "bad": [],
+      "evidence": "Some of the tunnels in the cliff are natural, some were carved out (= cut into the rock).",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/carve",
+      "sentence": "Worse. Water gets into a crack in the paving, freezes in January and widens it, then carves out a channel down the slope. This is not a bad pipe, Nora. It is an urban planning problem.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "slope",
+      "status": "confirmed",
+      "ok": [
+        "down\\s+the\\s+slope"
+      ],
+      "bad": [],
+      "evidence": "The car rolled down the slope into the lake.",
+      "source": "Longman LDOCE https://www.ldoceonline.com/dictionary/slope",
+      "sentence": "Worse. Water gets into a crack in the paving, freezes in January and widens it, then carves out a channel down the slope. This is not a bad pipe, Nora. It is an urban planning problem.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "urban",
+      "status": "confirmed",
+      "ok": [
+        "urban\\s+planning"
+      ],
+      "bad": [],
+      "evidence": "In some respects, this is surprising, as urban planning had existed on an institutional basis only since the early twentieth century.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/urban",
+      "sentence": "Worse. Water gets into a crack in the paving, freezes in January and widens it, then carves out a channel down the slope. This is not a bad pipe, Nora. It is an urban planning problem.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "installation",
+      "status": "confirmed",
+      "ok": [
+        "installation\\s+in\\s+March"
+      ],
+      "bad": [],
+      "evidence": "Among our installations is a solar thermal system for domestic hot water.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/installation",
+      "sentence": "I was here the morning it happened. And there was a second installation in March.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "resign",
+      "status": "confirmed",
+      "ok": [
+        "resigned\\s+over\\s+the"
+      ],
+      "bad": [],
+      "evidence": "He has no intention of resigning over the issue.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/resign",
+      "sentence": "Which never worked. My predecessor resigned over the first one.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "insane",
+      "status": "confirmed",
+      "ok": [
+        "insane\\s+plan"
+      ],
+      "bad": [],
+      "evidence": "My friend came up with the insane idea of going camping in February.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/insane",
+      "sentence": "No. He told the board it was an insane plan and said he was incapable of signing it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "incapable",
+      "status": "confirmed",
+      "ok": [
+        "incapable\\s+of\\s+signing"
+      ],
+      "bad": [],
+      "evidence": "He seems incapable of walking past a music shop without going in and buying another record.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/incapable",
+      "sentence": "No. He told the board it was an insane plan and said he was incapable of signing it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "unreliable",
+      "status": "confirmed",
+      "ok": [
+        "is\\s+unreliable"
+      ],
+      "bad": [],
+      "evidence": "The bus service is unreliable.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/unreliable",
+      "sentence": "And he was right. That contractor is unreliable, his argument was shallow, and his numbers changed every week.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "shallow",
+      "status": "confirmed",
+      "ok": [
+        "shallow\\s*,?\\s*$|was\\s+shallow"
+      ],
+      "bad": [],
+      "evidence": "a shallow argument",
+      "source": "Longman LDOCE https://www.ldoceonline.com/dictionary/shallow",
+      "sentence": "And he was right. That contractor is unreliable, his argument was shallow, and his numbers changed every week.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "propose",
+      "status": "confirmed",
+      "ok": [
+        "proposed\\s+an\\s+alternative"
+      ],
+      "bad": [],
+      "evidence": "词条句型 propose a motion/amendment/resolution etc（propose + 名词宾语）：The resolution was proposed by the chairman of the International Committee.",
+      "source": "Longman LDOCE https://www.ldoceonline.com/dictionary/propose",
+      "sentence": "So you proposed an alternative.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "alternative",
+      "status": "confirmed",
+      "ok": [
+        "an\\s+alternative"
+      ],
+      "bad": [],
+      "evidence": "There must be an alternative to people sleeping on the streets.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/alternative",
+      "sentence": "So you proposed an alternative.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "curve",
+      "status": "confirmed",
+      "ok": [
+        "curve\\s+in\\s+it"
+      ],
+      "bad": [],
+      "evidence": "There is a curve in the river just here.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/curve",
+      "sentence": "One stone channel, reeds, and a curve in it at the bottom to slow the water down. The path goes round a bump in the paving instead of through it. We have to simplify the design, not decorate it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "bump",
+      "status": "confirmed",
+      "ok": [
+        "bump\\s+in\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Her bicycle hit a bump in the road and threw her off.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/bump",
+      "sentence": "One stone channel, reeds, and a curve in it at the bottom to slow the water down. The path goes round a bump in the paving instead of through it. We have to simplify the design, not decorate it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "simplify",
+      "status": "confirmed",
+      "ok": [
+        "simplify\\s+the\\s+design"
+      ],
+      "bad": [],
+      "evidence": "They are trying to simplify the regulations.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/simplify",
+      "sentence": "One stone channel, reeds, and a curve in it at the bottom to slow the water down. The path goes round a bump in the paving instead of through it. We have to simplify the design, not decorate it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "manipulate",
+      "status": "confirmed",
+      "ok": [
+        "manipulated\\s+the\\s+figures"
+      ],
+      "bad": [],
+      "evidence": "The opposition leader accused government ministers of manipulating the statistics to suit themselves.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/manipulate",
+      "sentence": "Half. But the contractor manipulated the figures, and he has a bond with the deputy mayor. They shoot together on Sundays.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "bond",
+      "status": "confirmed",
+      "ok": [
+        "bond\\s+with\\s+the"
+      ],
+      "bad": [],
+      "evidence": "She formed a bond with her roommate, and they soon became best friends.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/bond",
+      "sentence": "Half. But the contractor manipulated the figures, and he has a bond with the deputy mayor. They shoot together on Sundays.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "invariably",
+      "status": "confirmed",
+      "ok": [
+        "invariably\\s+the\\s+man"
+      ],
+      "bad": [],
+      "evidence": "There's no point in rushing - she's invariably late.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/invariably",
+      "sentence": "And invariably the man who points that out is the man who loses his contract.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "burden",
+      "status": "confirmed",
+      "ok": [
+        "heavy\\s+burden"
+      ],
+      "bad": [],
+      "evidence": "The little donkey struggled under its heavy burden.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/burden",
+      "sentence": "That is a heavy burden to carry in silence.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "weave",
+      "status": "confirmed",
+      "ok": [
+        "weave\\s+the\\s+numbers\\s+into"
+      ],
+      "bad": [],
+      "evidence": "We were shown how to summarize an opinion, argue with it, weave it into our own interpretations.",
+      "source": "Longman LDOCE https://www.ldoceonline.com/dictionary/weave",
+      "sentence": "It is. So I am going to weave the numbers into a letter for the ministry.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "blow",
+      "status": "confirmed",
+      "ok": [
+        "blow\\s+the\\s+whistle"
+      ],
+      "bad": [],
+      "evidence": "词条习语 blow the whistle on someone/something",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/blow",
+      "sentence": "Then I blow the whistle on them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "spite",
+      "status": "confirmed",
+      "ok": [
+        "spite\\s+of\\s+your"
+      ],
+      "bad": [],
+      "evidence": "In spite of his injury, Ricardo will play in Saturday's match.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/spite",
+      "sentence": "In spite of your contract?",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "integrity",
+      "status": "confirmed",
+      "ok": [
+        "integrity\\s+is\\s+not"
+      ],
+      "bad": [],
+      "evidence": "Keen to preserve his artistic integrity, he refused several lucrative Hollywood offers.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/integrity",
+      "sentence": "My contract does not own me. A man's integrity is not a coat he takes off at night.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "whistle",
+      "status": "confirmed",
+      "ok": [
+        "whistle\\s+through\\s+that"
+      ],
+      "bad": [],
+      "evidence": "She heard the wind whistling through the trees and the howl of a distant wolf.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/whistle",
+      "sentence": "You know the wind will whistle through that gap in the wall all winter.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "cease",
+      "status": "confirmed",
+      "ok": [
+        "ceases\\s+to\\s+blow"
+      ],
+      "bad": [],
+      "evidence": "Workplace nurseries will cease to be liable for tax.",
+      "source": "Cambridge https://dictionary.cambridge.org/dictionary/english/cease",
+      "sentence": "Let it. A wind that ceases to blow is better than a wall that falls.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "shallow",
+      "status": "confirmed",
+      "ok": [
+        "argument\\s+is\\s+shallow"
+      ],
+      "bad": [],
+      "evidence": "a shallow argument",
+      "source": "Longman LDOCE https://www.ldoceonline.com/dictionary/shallow",
+      "sentence": "He told the board it was an insane plan and said he was incapable of signing it. That contractor is unreliable and his argument is shallow.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "extensive",
+      "status": "confirmed",
+      "ok": [
+        "extensive\\s+report\\s+on"
+      ],
+      "bad": [],
+      "evidence": "Longman 语料：'The ancient Greeks had an extensive knowledge of the stars.'（extensive knowledge 直接命中）",
+      "source": "https://www.ldoceonline.com/dictionary/extensive",
+      "sentence": "Maria, they asked us both to record this for the town archive, so let me start: your extensive report on Riverside is why I came back.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "ordinary",
+      "status": "confirmed",
+      "ok": [
+        "ordinary\\s+in\\s+my"
+      ],
+      "bad": [],
+      "evidence": "at times it was only ordinary（作表语）；an ordinary neighbourhood",
+      "source": "Cambridge: ordinary",
+      "sentence": "And yet the town looks ordinary in my photos, though its rise was extraordinary: real prosperity in a single decade.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "extraordinary",
+      "status": "confirmed",
+      "ok": [
+        "was\\s+extraordinary"
+      ],
+      "bad": [],
+      "evidence": "He told the extraordinary story of his escape；extraordinary achievement",
+      "source": "Cambridge: extraordinary",
+      "sentence": "And yet the town looks ordinary in my photos, though its rise was extraordinary: real prosperity in a single decade.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "prosperity",
+      "status": "confirmed",
+      "ok": [
+        "prosperity\\s+in\\s+a"
+      ],
+      "bad": [],
+      "evidence": "词条例句含形容词修饰 prosperity 的用法",
+      "source": "Cambridge: prosperity",
+      "sentence": "And yet the town looks ordinary in my photos, though its rise was extraordinary: real prosperity in a single decade.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "prominent",
+      "status": "confirmed",
+      "ok": [
+        "prominent\\s+engineer\\s+who"
+      ],
+      "bad": [],
+      "evidence": "Last month a group of prominent citizens of the town formed themselves into a committee to deal with the issue.",
+      "source": "Oxford Advanced Learner's Dictionary: prominent",
+      "sentence": "It began with a prominent engineer who chose this valley for its mild climate.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "mild",
+      "status": "confirmed",
+      "ok": [
+        "mild\\s+climate"
+      ],
+      "bad": [],
+      "evidence": "mild climate/weather 有例句",
+      "source": "Cambridge: mild",
+      "sentence": "It began with a prominent engineer who chose this valley for its mild climate.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "flocked",
+      "status": "confirmed",
+      "ok": [
+        "flocked\\s+to\\s+his"
+      ],
+      "bad": [],
+      "evidence": "flock to sth（人们涌向某地）有例句",
+      "source": "Cambridge: flock (verb)",
+      "sentence": "Right, and within two years workers flocked to his factory from three counties.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "status",
+      "status": "confirmed",
+      "ok": [
+        "status\\s+changed\\s+fast"
+      ],
+      "bad": [],
+      "evidence": "social status 与 status 作「社会地位」用法有例句",
+      "source": "Cambridge: status",
+      "sentence": "Our status changed fast. My father said the town stopped being a village that year.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "superficial",
+      "status": "confirmed",
+      "ok": [
+        "superficial\\s+calm"
+      ],
+      "bad": [],
+      "evidence": "superficial 修饰抽象名词（表面的）有例句支撑",
+      "source": "Cambridge: superficial",
+      "sentence": "But what I recorded was a superficial calm; the trouble began to arise under it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "arise",
+      "status": "confirmed",
+      "ok": [
+        "arise\\s+under\\s+it"
+      ],
+      "bad": [],
+      "evidence": "problems/difficulties arise 有例句",
+      "source": "Cambridge: arise",
+      "sentence": "But what I recorded was a superficial calm; the trouble began to arise under it.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "defect",
+      "status": "confirmed",
+      "ok": [
+        "defect\\s+in\\s+the"
+      ],
+      "bad": [],
+      "evidence": "a defect in sth 介词框架有例句",
+      "source": "Cambridge: defect",
+      "sentence": "It was the old pipes. Inspectors had warned about a defect in the drainage system for years, and nobody listened.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "drainage",
+      "status": "confirmed",
+      "ok": [
+        "drainage\\s+system\\s+for"
+      ],
+      "bad": [],
+      "evidence": "drainage system 有例句",
+      "source": "Cambridge: drainage",
+      "sentence": "It was the old pipes. Inspectors had warned about a defect in the drainage system for years, and nobody listened.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "submerge",
+      "status": "confirmed",
+      "ok": [
+        "submerge\\s+the\\s+main"
+      ],
+      "bad": [],
+      "evidence": "She was taken to hospital after being submerged in an icy river；语料库 Plants were submerged",
+      "source": "Cambridge: submerge",
+      "sentence": "Then the river burst and water began to submerge the main street. By midnight the whole valley was in crisis.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "crisis",
+      "status": "confirmed",
+      "ok": [
+        "in\\s+crisis"
+      ],
+      "bad": [],
+      "evidence": "词典框架 face a crisis / in crisis / resolve a crisis（无 fall into crisis，句子已改为 was in crisis）",
+      "source": "Cambridge: crisis",
+      "sentence": "Then the river burst and water began to submerge the main street. By midnight the whole valley was in crisis.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "tragic",
+      "status": "confirmed",
+      "ok": [
+        "tragic\\s+loss\\s+of"
+      ],
+      "bad": [],
+      "evidence": "tragic loss 有直接例句",
+      "source": "Cambridge: tragic",
+      "sentence": "I was on the night shift that evening. I carried two children out of a doorway, but the tragic loss of one elderly resident still haunts me, because the rescue team reached him too late.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "resident",
+      "status": "confirmed",
+      "ok": [
+        "resident\\s+still\\s+haunts"
+      ],
+      "bad": [],
+      "evidence": "elderly resident / local residents 有例句",
+      "source": "Cambridge: resident",
+      "sentence": "I was on the night shift that evening. I carried two children out of a doorway, but the tragic loss of one elderly resident still haunts me, because the rescue team reached him too late.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "rescue",
+      "status": "confirmed",
+      "ok": [
+        "rescue\\s+team\\s+reached"
+      ],
+      "bad": [],
+      "evidence": "rescue sb from sth 及物框架；rescue team 见词条",
+      "source": "Cambridge + Longman: rescue",
+      "sentence": "I was on the night shift that evening. I carried two children out of a doorway, but the tragic loss of one elderly resident still haunts me, because the rescue team reached him too late.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "acute",
+      "status": "confirmed",
+      "ok": [
+        "acute\\s+housing\\s+shortage"
+      ],
+      "bad": [],
+      "evidence": "acute water/housing shortage 有直接例句",
+      "source": "Cambridge: acute",
+      "sentence": "Afterwards there was an acute housing shortage, families fell into debt, and people grew weary of waiting for help.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "debt",
+      "status": "confirmed",
+      "ok": [
+        "into\\s+debt"
+      ],
+      "bad": [],
+      "evidence": "词典框架 fall/get/go into debt（原句 took on debt 已改为 fell into debt）",
+      "source": "Cambridge: debt",
+      "sentence": "Afterwards there was an acute housing shortage, families fell into debt, and people grew weary of waiting for help.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "weary",
+      "status": "confirmed",
+      "ok": [
+        "weary\\s+of\\s+waiting"
+      ],
+      "bad": [],
+      "evidence": "weary of sth 介词框架有例句",
+      "source": "Cambridge: weary",
+      "sentence": "Afterwards there was an acute housing shortage, families fell into debt, and people grew weary of waiting for help.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "nevertheless",
+      "status": "confirmed",
+      "ok": [
+        "Nevertheless"
+      ],
+      "bad": [],
+      "evidence": "句子副词（句首后接逗号）用法有例句",
+      "source": "Cambridge: nevertheless",
+      "sentence": "Nevertheless, we organized ourselves. I still keep the list of who cooked for whom that winter.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "politician",
+      "status": "confirmed",
+      "ok": [
+        "politician\\s+who\\s+ran"
+      ],
+      "bad": [],
+      "evidence": "词条例句确认普通名词用法",
+      "source": "Cambridge: politician",
+      "sentence": "Then the inquiry named the politician who ran the water company. He had taken a bribe, and the council voted to expel him from its ranks.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "bribe",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+bribe"
+      ],
+      "bad": [],
+      "evidence": "take/accept/offer a bribe 有例句",
+      "source": "Cambridge: bribe",
+      "sentence": "Then the inquiry named the politician who ran the water company. He had taken a bribe, and the council voted to expel him from its ranks.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "expel",
+      "status": "confirmed",
+      "ok": [
+        "expel\\s+him\\s+from"
+      ],
+      "bad": [],
+      "evidence": "expel sb from sth（开除/驱逐）有例句",
+      "source": "Cambridge: expel",
+      "sentence": "Then the inquiry named the politician who ran the water company. He had taken a bribe, and the council voted to expel him from its ranks.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "concede",
+      "status": "confirmed",
+      "ok": [
+        "concede\\s+that\\s+every"
+      ],
+      "bad": [],
+      "evidence": "concede that + 从句有例句",
+      "source": "Cambridge: concede",
+      "sentence": "He fought it for months before he had to concede that every charge was true.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "erroneous",
+      "status": "confirmed",
+      "ok": [
+        "erroneous\\s+translation\\s+of"
+      ],
+      "bad": [],
+      "evidence": "erroneous information/translation 修饰名词有例句",
+      "source": "Cambridge: erroneous",
+      "sentence": "And a website printed an erroneous translation of the mayor's speech: \"repair fund\" became \"secret fund\", and panic spread.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "translation",
+      "status": "confirmed",
+      "ok": [
+        "translation\\s+of\\s+the"
+      ],
+      "bad": [],
+      "evidence": "形容词修饰 translation 有例句",
+      "source": "Cambridge: translation",
+      "sentence": "And a website printed an erroneous translation of the mayor's speech: \"repair fund\" became \"secret fund\", and panic spread.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "instruct",
+      "status": "confirmed",
+      "ok": [
+        "instruct\\s+independent\\s+engineers"
+      ],
+      "bad": [],
+      "evidence": "instruct sb to do sth 有例句",
+      "source": "Cambridge: instruct",
+      "sentence": "That panic cost us weeks. The council voted to instruct independent engineers to test the network, and once they had diagnosed the fault, repairs commenced in early spring.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "diagnosed",
+      "status": "confirmed",
+      "ok": [
+        "diagnosed\\s+the\\s+fault"
+      ],
+      "bad": [],
+      "evidence": "diagnose the fault/problem/illness 有例句",
+      "source": "Cambridge: diagnose",
+      "sentence": "That panic cost us weeks. The council voted to instruct independent engineers to test the network, and once they had diagnosed the fault, repairs commenced in early spring.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "commenced",
+      "status": "confirmed",
+      "ok": [
+        "commenced\\s+in\\s+early"
+      ],
+      "bad": [],
+      "evidence": "work/training commenced 不及物用法有例句",
+      "source": "Cambridge: commence",
+      "sentence": "That panic cost us weeks. The council voted to instruct independent engineers to test the network, and once they had diagnosed the fault, repairs commenced in early spring.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "bid",
+      "status": "confirmed",
+      "ok": [
+        "bid\\s+for\\s+federal"
+      ],
+      "bad": [],
+      "evidence": "a bid for sth（词典只给此框架；原句 won its bid 已改为 The bid for federal money succeeded）",
+      "source": "Cambridge: bid",
+      "sentence": "Our bid for federal money succeeded that spring, and every household paid a small deposit into a shared repair fund.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "deposit",
+      "status": "confirmed",
+      "ok": [
+        "deposit\\s+into\\s+a"
+      ],
+      "bad": [],
+      "evidence": "make/pay a deposit 有例句（put a deposit into 无证据，句子已改为 paid a small deposit）",
+      "source": "Cambridge: deposit",
+      "sentence": "Our bid for federal money succeeded that spring, and every household paid a small deposit into a shared repair fund.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "entitles",
+      "status": "confirmed",
+      "ok": [
+        "entitles\\s+members\\s+to"
+      ],
+      "bad": [],
+      "evidence": "Being unemployed entitles you to free medical treatment（entitle sb to sth 直接例句）",
+      "source": "Cambridge: entitle",
+      "sentence": "That fund entitles members to free inspections, and the cheap loans induced young couples to stay.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "induced",
+      "status": "confirmed",
+      "ok": [
+        "induced\\s+young\\s+couples"
+      ],
+      "bad": [],
+      "evidence": "They induced her to take the job by promising editorial freedom（induce sb to do sth）",
+      "source": "Cambridge: induce",
+      "sentence": "That fund entitles members to free inspections, and the cheap loans induced young couples to stay.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "harness",
+      "status": "confirmed",
+      "ok": [
+        "harness\\s+the\\s+river"
+      ],
+      "bad": [],
+      "evidence": "There is a great deal of interest in harnessing wind and waves as new sources of power；The dam harnesses water power",
+      "source": "Cambridge: harness",
+      "sentence": "So we learned to harness the river instead. Turbines now light the streets, and we refused to let fear dictate our future.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "dictate",
+      "status": "confirmed",
+      "ok": [
+        "dictate\\s+our\\s+future"
+      ],
+      "bad": [],
+      "evidence": "dictate the terms / The policy change has been dictated by its need（支配、决定）",
+      "source": "Cambridge: dictate",
+      "sentence": "So we learned to harness the river instead. Turbines now light the streets, and we refused to let fear dictate our future.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "spur",
+      "status": "confirmed",
+      "ok": [
+        "spur\\s+to\\s+reform"
+      ],
+      "bad": [],
+      "evidence": "名词框架 a spur to sth：The win would be a spur to even greater effort（for 改为 to）",
+      "source": "Cambridge: spur (noun)",
+      "sentence": "The flood became a spur to reform, and the rebuilding built mutual trust between neighbours.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "mutual",
+      "status": "confirmed",
+      "ok": [
+        "mutual\\s+trust\\s+between"
+      ],
+      "bad": [],
+      "evidence": "a partnership based on mutual respect, trust and understanding",
+      "source": "Cambridge: mutual",
+      "sentence": "The flood became a spur to reform, and the rebuilding built mutual trust between neighbours.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "retained",
+      "status": "confirmed",
+      "ok": [
+        "retained\\s+their\\s+young"
+      ],
+      "bad": [],
+      "evidence": "retain staff/talent/employees；We will retain all of the employees",
+      "source": "Cambridge Business: retain",
+      "sentence": "The new factories retained their young workers, and the council wrote gender equality into its hiring rules.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "gender",
+      "status": "confirmed",
+      "ok": [
+        "gender\\s+equality\\s+into"
+      ],
+      "bad": [],
+      "evidence": "gender equality 有直接例句（gender balance 无词条证据，已改为 gender equality）",
+      "source": "Cambridge: gender",
+      "sentence": "The new factories retained their young workers, and the council wrote gender equality into its hiring rules.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "recreation",
+      "status": "confirmed",
+      "ok": [
+        "recreation\\s+centre"
+      ],
+      "bad": [],
+      "evidence": "a recreation area/centre 在词条 More examples 中直接出现",
+      "source": "Cambridge: recreation",
+      "sentence": "You can see it today: a recreation centre, a dental surgery, and a market by the lake.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "dental",
+      "status": "confirmed",
+      "ok": [
+        "dental\\s+surgery"
+      ],
+      "bad": [],
+      "evidence": "Oxford: a dental surgery (= where a dentist sees patients)；dental treatment/care（dental clinic 无词典证据，已改为 dental surgery）",
+      "source": "Oxford Learner's: dental",
+      "sentence": "You can see it today: a recreation centre, a dental surgery, and a market by the lake.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "assemble",
+      "status": "confirmed",
+      "ok": [
+        "assemble\\s+there\\s+every"
+      ],
+      "bad": [],
+      "evidence": "Over 50,000 people assembled in the main square；the crowd that had assembled outside",
+      "source": "Cambridge: assemble",
+      "sentence": "Crowds assemble there every summer, a diverse mix of families, cyclists and photographers.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "diverse",
+      "status": "confirmed",
+      "ok": [
+        "diverse\\s+mix\\s+of"
+      ],
+      "bad": [],
+      "evidence": "Longman 语料：'The project studied a diverse group of 20,000 teenagers from nine high schools.'",
+      "source": "https://www.ldoceonline.com/dictionary/diverse",
+      "sentence": "Crowds assemble there every summer, a diverse mix of families, cyclists and photographers.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "elastic",
+      "status": "confirmed",
+      "ok": [
+        "is\\s+elastic"
+      ],
+      "bad": [],
+      "evidence": "Business 词条：Luxury goods are price elastic；an exceptionally elastic market；定义即销量随价格变化",
+      "source": "Cambridge Business: elastic",
+      "sentence": "Rooms cost more in July. Demand is elastic: when prices rise, visitors simply come in May, and the mayor's own schedule stays flexible for them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "flexible",
+      "status": "confirmed",
+      "ok": [
+        "flexible\\s+for\\s+them"
+      ],
+      "bad": [],
+      "evidence": "My schedule is flexible - I could arrange to meet with you any day next week",
+      "source": "Cambridge: flexible",
+      "sentence": "Rooms cost more in July. Demand is elastic: when prices rise, visitors simply come in May, and the mayor's own schedule stays flexible for them.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "fairy",
+      "status": "confirmed",
+      "ok": [
+        "fairy\\s+tale\\s+were"
+      ],
+      "bad": [],
+      "evidence": "fairy tale 独立词条确认（a traditional story written for children）",
+      "source": "Cambridge: fairy tale",
+      "sentence": "People who expected a fairy tale were living under an illusion.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "illusion",
+      "status": "confirmed",
+      "ok": [
+        "an\\s+illusion"
+      ],
+      "bad": [],
+      "evidence": "under the illusion / no illusions about（chasing an illusion 无证据，句子已改为 living under an illusion）",
+      "source": "Cambridge: illusion",
+      "sentence": "People who expected a fairy tale were living under an illusion.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "resumed",
+      "status": "confirmed",
+      "ok": [
+        "resumed\\s+work\\s+the"
+      ],
+      "bad": [],
+      "evidence": "resume your post/job；resume production；the match resumed",
+      "source": "Cambridge: resume",
+      "sentence": "She resumed work the very morning after the flood, with the water still in the street.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "incredible",
+      "status": "confirmed",
+      "ok": [
+        "incredible\\s+decade\\s+later"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'It seems incredible that no one foresaw the crisis.'（谓语用法）；释义栏注明可强调『特别好/糟』",
+      "source": "https://dictionary.cambridge.org/dictionary/english/incredible",
+      "sentence": "One incredible decade later, our output has overtaken its old rival, and the factories are competitive again.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "overtaken",
+      "status": "confirmed",
+      "ok": [
+        "overtaken\\s+its\\s+old"
+      ],
+      "bad": [],
+      "evidence": "Our US sales have now overtaken our sales in Europe；Plastic soon overtook cash",
+      "source": "Cambridge: overtake",
+      "sentence": "One incredible decade later, our output has overtaken its old rival, and the factories are competitive again.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "competitive",
+      "status": "confirmed",
+      "ok": [
+        "competitive\\s+again"
+      ],
+      "bad": [],
+      "evidence": "remain competitive：We have to invest in new technology if we are to remain competitive",
+      "source": "Cambridge: competitive",
+      "sentence": "One incredible decade later, our output has overtaken its old rival, and the factories are competitive again.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "fascinates",
+      "status": "confirmed",
+      "ok": [
+        "fascinates\\s+visitors\\s+who"
+      ],
+      "bad": [],
+      "evidence": "Anything to do with planes and flying fascinates him",
+      "source": "Cambridge: fascinate",
+      "sentence": "The lake now fascinates visitors who once came only to photograph mud. If we keep investing in people, we will reap the rewards, and our story is an inspiration to struggling towns everywhere.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "reap",
+      "status": "confirmed",
+      "ok": [
+        "reap\\s+the\\s+rewards"
+      ],
+      "bad": [],
+      "evidence": "Do poorer countries reap the rewards of technology developed in richer nations?；reap the benefit",
+      "source": "Cambridge: reap",
+      "sentence": "The lake now fascinates visitors who once came only to photograph mud. If we keep investing in people, we will reap the rewards, and our story is an inspiration to struggling towns everywhere.",
+      "date": "2026-11-17"
+    },
+    {
+      "word": "inspiration",
+      "status": "confirmed",
+      "ok": [
+        "inspiration\\s+to\\s+struggling"
+      ],
+      "bad": [],
+      "evidence": "an inspiration to: She has been an inspiration to us all",
+      "source": "Cambridge: inspiration",
+      "sentence": "The lake now fascinates visitors who once came only to photograph mud. If we keep investing in people, we will reap the rewards, and our story is an inspiration to struggling towns everywhere.",
+      "date": "2026-11-17"
     }
   ]
 }

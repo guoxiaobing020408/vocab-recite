@@ -67,7 +67,7 @@ def main() -> int:
     parser.add_argument("--pdf", action="store_true", help="同时生成 A4 背诵页 PDF")
     parser.add_argument("--browser", default="", help="浏览器可执行文件，留空自动探测")
     parser.add_argument("--no-words", action="store_true", help="跳过单词发音音频")
-    parser.add_argument("--concurrency", type=int, default=8, help="音频并发数，默认 8")
+    parser.add_argument("--concurrency", type=int, default=32, help="音频并发数，默认 32（实测吞吐拐点）")
     args = parser.parse_args()
 
     spec = args.spec.resolve()
@@ -135,12 +135,20 @@ def main() -> int:
 
     mark = time.time()
     pack = launch("pack_player.py", str(spec), "--audio", str(out), "--out", str(out))
-    report["steps"].append(finish(pack, "pack", mark))
-
-    # 每档拼一整段 MP3，给不支持脚本的环境（iPad、车机、U 盘）兜底
-    mark = time.time()
+    # 每档拼一整段 MP3，给不支持脚本的环境（iPad、车机、U 盘）兜底。
+    # 打包网页与拼接音频互不依赖，并行跑省掉一半等待。
     merge = launch("merge_audio.py", str(spec), "--out", str(out))
-    report["steps"].append(finish(merge, "merge", mark))
+
+    collected = {}
+    waiters = [
+        threading.Thread(target=lambda: collected.__setitem__("pack", finish(pack, "pack", mark))),
+        threading.Thread(target=lambda: collected.__setitem__("merge", finish(merge, "merge", mark))),
+    ]
+    for worker in waiters:
+        worker.start()
+    for worker in waiters:
+        worker.join()
+    report["steps"] += [collected["pack"], collected["merge"]]
 
     for step in report["steps"]:
         if step["returncode"] != 0:

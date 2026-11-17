@@ -24,7 +24,9 @@ except ImportError:  # 环境检查会先报出来
     edge_tts = None
 
 RETRIES = 3
-CONCURRENCY = 8
+# 实测：8→2.7 段/秒、16→6.2、24→8.8、32→13.7、48→12.9、64→5.4（限流）
+# 32 是吞吐拐点，再往上反而变慢，所以定在这里。
+CONCURRENCY = 32
 MANIFEST = ".audio_manifest.json"
 DEFAULT_LEVELS = [
     {"code": "follow", "name": "跟读", "pause_ms": 1200, "ref": "练习速度", "rate": {"male": -21, "female": -18}},
@@ -63,8 +65,8 @@ def save_manifest(out: Path, data: dict) -> None:
     (out / MANIFEST).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def cached(target: Path, manifest: dict, sig: str) -> float | None:
-    entry = manifest.get(target.name)
+def cached(target: Path, manifest: dict, sig: str, key: str | None = None) -> float | None:
+    entry = manifest.get(key or target.name)
     if not entry or entry.get("sig") != sig:
         return None
     if not target.exists() or target.stat().st_size <= 1000:
@@ -125,6 +127,12 @@ async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int) -
 
     await asyncio.gather(*(worker(job) for job in jobs))
 
+    # 失败的多数是瞬时抖动，整批跑完再补一轮，省得让人再手动跑一次
+    if failed:
+        names = set(failed)
+        failed.clear()
+        await asyncio.gather(*(worker(job) for job in jobs if job["target"].name in names))
+
     wpm: dict[str, float] = {}
     for level in levels:
         group = [j for j in jobs if j["code"] == level["code"] and j.get("seconds")]
@@ -139,20 +147,32 @@ async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int) -
 async def run_words(spec: dict, out: Path, concurrency: int) -> list:
     words_dir = out / "words"
     words_dir.mkdir(parents=True, exist_ok=True)
-    voice = spec.get("dict_voice") or "en-US-AriaNeural"
+    voice = spec.get("dict_voice") or "en-US-AvaMultilingualNeural"
     rate = "-8%"
     semaphore = asyncio.Semaphore(concurrency)
+    manifest = load_manifest(out)
     failed: list[str] = []
 
     async def worker(word: str) -> None:
         target = words_dir / (word.replace("'", "_") + ".mp3")
+        key = "words/" + target.name
+        sig = sig_of(word, voice, rate)
         async with semaphore:
-            if target.exists() and target.stat().st_size > 1000:
+            if cached(target, manifest, sig, key) is not None:
                 return
-            if await render(word, voice, rate, target) <= 0:
+            seconds = await render(word, voice, rate, target)
+            if seconds > 0:
+                manifest[key] = {"sig": sig, "sec": round(seconds, 3)}
+            else:
                 failed.append(word)
 
     await asyncio.gather(*(worker(item["w"]) for item in spec["words"]))
+
+    if failed:
+        words = list(failed)
+        failed.clear()
+        await asyncio.gather(*(worker(w) for w in words))
+    save_manifest(out, manifest)
     return failed
 
 
@@ -161,7 +181,7 @@ def main() -> int:
     parser.add_argument("spec", type=Path)
     parser.add_argument("--out", type=Path, required=True, help="音频输出目录")
     parser.add_argument("--mode", choices=("all", "sentences", "words"), default="all")
-    parser.add_argument("--concurrency", type=int, default=CONCURRENCY, help="并发请求数，默认 8")
+    parser.add_argument("--concurrency", type=int, default=CONCURRENCY, help=f"并发请求数，默认 {CONCURRENCY}")
     parser.add_argument("--no-words", action="store_true", help="跳过单词音频")
     args = parser.parse_args()
 

@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义。"
-version: 1.8.0
+version: 1.9.0
 agent_created: true
 ---
 
@@ -66,6 +66,7 @@ python <skill目录>/scripts/check_environment.py
 - `lines[].en` 用 `[[word]]` 标目标词（每词一次）；
 - `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）；
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
+- **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
 
 ## 第 4 步：搭配复核（硬闸口，必须联网核对）
@@ -111,10 +112,12 @@ python <skill>/scripts/check_collocations.py SPEC --strict
 python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路径>
 ```
 
-内部把出 PDF 和生成音频**并行执行**（Edge 冷启动的十几秒被音频时间吸收），之后自动打包听读页、拼出四档整段 MP3。整篇约 45 秒；原样重跑约 7 秒；改一句重跑约 21 秒。
+内部把出 PDF 和生成音频**并行执行**（Edge 冷启动的十几秒被音频时间吸收），音频合成完再**并行**打包听读页与拼接四档 MP3。一篇 48 句、约 520 段音频的整篇约 30 秒；原样重跑约 7 秒；改一句重跑约 10 秒。
+
+- 音频并发默认 **32**：实测 8→2.7 段/秒、16→6.2、24→8.8、32→13.7、48→12.9、64→5.4（被服务端限流），32 是吞吐拐点，**不要再往下调**。
 
 - 单步重跑用各自脚本：`build_material.py` / `make_audio.py` / `pack_player.py` / `merge_audio.py`，用法见 `@references/pipeline.md`。
-- `make_audio.py` 按「文本+音色+语速」签名缓存，改一句重跑只重合成那几句，约 6 秒。
+- `make_audio.py` 按「文本+音色+语速」签名缓存（整句和单词都算），改一句、换音色都只重合成受影响的部分，约 6 秒；失败片段会在整批跑完后自动补一轮，不必手动重跑。
 - 退出码 3（缺词条）：为缺失词补词条后重跑，**不得**用 --allow-missing 交差。
 - 退出码 4（搭配复核没过）：`run_all.py` 生成前自己先跑 `--strict` 复核，命中假搭配或有词没复核过，直接停在这一步，不会产出半成品。
 - 退出码 5（音频部分失败）：重跑一次自动补齐；仍失败按 pipeline.md 处理。

@@ -80,16 +80,32 @@ def gloss_text(item: dict) -> str:
 
 
 def enrich(line: str, table: dict) -> str:
-    """把 [[word]] 换成带释义的记号，供 HTML 使用。"""
-    def rep(match: re.Match) -> str:
-        word = match.group(1)
-        item = gloss_of(word, table)
-        if not item:
-            return f'<span class="t"><span class="w">{html.escape(word)}</span></span>'
-        return (f'<span class="t"><span class="w">{html.escape(word)}</span>'
-                f'<span class="g">{html.escape(gloss_text(item))}</span></span>')
+    """把 [[word]] 换成黄色高亮，释义另起一行放在句下（见 gloss_row）。"""
+    return MARK_RE.sub(
+        lambda m: f'<b class="w">{html.escape(m.group(1))}</b>',
+        html.escape(line),
+    )
 
-    return MARK_RE.sub(rep, html.escape(line))
+
+def gloss_row(line: str, table: dict) -> str:
+    """句下那行浅橙注释：单词 + 音标 + 词性释义（+ 搭配提示）。"""
+    cells = []
+    seen = set()
+    for word in MARK_RE.findall(line):
+        item = gloss_of(word, table)
+        if not item or word.lower() in seen:
+            continue
+        seen.add(word.lower())
+        bits = [f'<b>{html.escape(word)}</b>']
+        if item.get("ph"):
+            bits.append(f'<span class="ph">{html.escape(item["ph"])}</span>')
+        bits.append(f'<span class="cn">{html.escape(gloss_text(item))}</span>')
+        if item.get("form"):
+            bits.append(f'<span class="note">（{html.escape(item["form"])}）</span>')
+        if item.get("note"):
+            bits.append(f'<span class="note">· {html.escape(item["note"])}</span>')
+        cells.append(" ".join(bits))
+    return "　".join(cells)
 
 
 def to_markdown(spec: dict, table: dict) -> str:
@@ -143,8 +159,8 @@ def to_html(spec: dict, table: dict) -> str:
     lines = spec["lines"]
     dialogue = len({item["who"] for item in lines}) > 1
     goal = (spec.get("reading") or {}).get("goal_seconds")
-    howto = ("<b>背诵法</b>：① 先读英文，卡住的地方看灰底中文译文；② 第二遍遮住译文，只看黄色词下的小注；"
-             "③ 第三遍小注也遮住，靠回忆说出词义，整段读到顺"
+    howto = ("<b>背诵法</b>：① 先读英文，卡住的地方看橙色注释行和灰底译文；② 第二遍遮住译文，只看橙色注释行；"
+             "③ 第三遍注释也遮住，靠回忆说出词义，整段读到顺"
              + (f"，目标 <b>{goal} 秒</b>" if goal else "")
              + "；④ 最后只看页尾词链，把内容复述出来。<br><b>原则</b>：译文是扶手，读懂一次就撤——每读一遍，遮掉的中文就多一点。")
 
@@ -155,11 +171,17 @@ def to_html(spec: dict, table: dict) -> str:
             tone = "a" if speaker.get("gender") == "female" else "b"
             body.append(f'  <div class="turn"><div class="who {tone}">{html.escape(speaker.get("label") or line["who"])}</div>')
             body.append(f'    <p class="en">{enrich(line["en"], table)}</p>')
+            row = gloss_row(line["en"], table)
+            if row:
+                body.append(f'    <p class="gl">{row}</p>')
             if line.get("cn"):
                 body.append(f'    <p class="tr">{html.escape(line["cn"])}</p>')
             body.append("  </div>")
         else:
             body.append(f'  <p class="en">{enrich(line["en"], table)}</p>')
+            row = gloss_row(line["en"], table)
+            if row:
+                body.append(f'  <p class="gl">{row}</p>')
             if line.get("cn"):
                 body.append(f'  <p class="tr">{html.escape(line["cn"])}</p>')
 
@@ -176,24 +198,26 @@ def to_html(spec: dict, table: dict) -> str:
   @page {{ size: A4; margin: 15mm 15mm 13mm 15mm; }}
   * {{ box-sizing: border-box; }}
   body {{ font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; color: #2b2b2b; margin: 0; font-size: 12pt; }}
-  .band {{ border-radius: 10px; background: #1d3a5f; color: #fff; padding: 13px 18px; margin-bottom: 12px; }}
+  .band {{ border-radius: 10px; background: #1d3a5f; color: #fff; padding: 10px 16px; margin-bottom: 9px; }}
   .band h1 {{ margin: 0 0 3px 0; font-size: 15.5pt; }}
   .band .sub {{ font-size: 8.8pt; opacity: .9; }}
-  .howto {{ background: #f2f6fb; border: 1px solid #d7e3f2; border-radius: 7px; padding: 8px 12px; font-size: 9pt; color: #3c5577; margin-bottom: 12px; line-height: 1.6; }}
-  .en {{ line-height: 2.35; font-size: 12.5pt; margin: 0 0 2px 0; text-align: justify; }}
-  .turn {{ border-left: 3px solid #dbe4ee; padding-left: 10px; margin-bottom: 6px; }}
-  .who {{ display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .4px; border-radius: 8px; padding: 1px 8px; margin: 4px 0 2px 0; }}
+  .howto {{ background: #f2f6fb; border: 1px solid #d7e3f2; border-radius: 7px; padding: 8px 12px; font-size: 8.6pt; color: #3c5577; margin-bottom: 9px; line-height: 1.5; }}
+  .en {{ line-height: 1.72; font-size: 12pt; margin: 0 0 3px 0; text-align: justify; }}
+  .en .w {{ background: #ffe27a; border-radius: 3px; padding: 0 4px; font-weight: 700; color: #4a3400; }}
+  .turn {{ border-left: 3px solid #dbe4ee; padding-left: 10px; margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }}
+  .who {{ display: inline-block; font-size: 7.9pt; font-weight: 700; letter-spacing: .4px; border-radius: 8px; padding: 0 8px; margin: 2px 0 1px 0; }}
   .who.a {{ background: #fbeee2; color: #a2521f; }}
   .who.b {{ background: #e6eff9; color: #1d3a5f; }}
-  .t {{ display: inline-block; text-align: center; vertical-align: bottom; margin: 0 2px; }}
-  .t .w {{ display: inline-block; background: #ffe27a; border-radius: 3px; padding: 0 5px; font-weight: 700; color: #4a3400; }}
-  .t .g {{ display: block; font-size: 7.8pt; color: #c96a5a; font-weight: 400; line-height: 1.2; margin-top: 1px; }}
-  .tr {{ font-size: 9.3pt; color: #5b6470; background: #fafbfc; border-left: 3px solid #dbe4ee; border-radius: 4px; padding: 6px 10px; margin: 0 0 12px 0; line-height: 1.75; }}
-  h2 {{ font-size: 11pt; color: #1d3a5f; margin: 12px 0 5px 0; border-left: 5px solid #1d3a5f; padding-left: 9px; }}
-  ol.plan {{ margin: 4px 0 0 0; padding-left: 20px; font-size: 9.5pt; line-height: 1.6; }}
-  ol.plan li {{ margin-bottom: 3px; }}
-  .chain {{ background: #1d3a5f; color: #ffd9b8; border-radius: 8px; padding: 8px 12px; font-size: 8.2pt; text-align: center; line-height: 1.7; margin-top: 9px; }}
-  footer {{ margin-top: 10px; font-size: 7.8pt; color: #9ca3af; text-align: center; }}
+  .gl {{ background: #fff8ef; border-left: 3px solid #f0c48d; border-radius: 4px; padding: 2px 8px; margin: 0 0 3px 0; font-size: 8.2pt; color: #7b5a3a; line-height: 1.55; }}
+  .gl b {{ color: #a8501c; }}
+  .gl .ph {{ color: #b98a5e; }}
+  .gl .note {{ color: #9c8a78; }}
+  .tr {{ font-size: 9.1pt; color: #5b6470; background: #fafbfc; border-left: 3px solid #dbe4ee; border-radius: 4px; padding: 4px 9px; margin: 0 0 6px 0; line-height: 1.55; }}
+  h2 {{ font-size: 10.6pt; color: #1d3a5f; margin: 8px 0 4px 0; border-left: 5px solid #1d3a5f; padding-left: 9px; }}
+  ol.plan {{ margin: 3px 0 0 0; padding-left: 19px; font-size: 9pt; line-height: 1.5; }}
+  ol.plan li {{ margin-bottom: 2px; }}
+  .chain {{ background: #1d3a5f; color: #ffd9b8; border-radius: 8px; padding: 6px 11px; font-size: 8pt; text-align: center; line-height: 1.6; margin-top: 7px; }}
+  footer {{ margin-top: 6px; font-size: 7.8pt; color: #9ca3af; text-align: center; }}
 </style>
 </head>
 <body>
@@ -210,7 +234,7 @@ def to_html(spec: dict, table: dict) -> str:
 <h2>读三遍，就记住了</h2>
 <ol class="plan">
   <li><b>第 1 遍（读顺）</b>：看小注把每句读顺，不打断节奏。</li>
-  <li><b>第 2 遍（遮注）</b>：卡片挡住词下小注，看黄色词回忆词义。</li>
+  <li><b>第 2 遍（遮注）</b>：卡片挡住橙色注释行，看黄色词回忆词义。</li>
   <li><b>第 3 遍（纯英文）</b>：全部遮住，整段朗读到流畅。</li>
   <li><b>复述</b>：只看下面词链，把内容讲一遍。</li>
 </ol>
