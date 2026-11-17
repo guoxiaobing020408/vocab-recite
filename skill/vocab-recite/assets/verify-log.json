@@ -25,6 +25,606 @@
       "source": "https://dictionary.cambridge.org/dictionary/english/utter",
       "sentence": "The whole business was an utter mess. We need a competent team, not an apology.",
       "date": "2026-11-11"
+    },
+    {
+      "word": "exhausted",
+      "status": "confirmed",
+      "ok": [
+        "completely\\s+exhausted"
+      ],
+      "bad": [],
+      "evidence": "Longman 搭配栏：totally/completely/utterly exhausted — 'Looking after a baby on my own left me feeling totally exhausted.'；例句 'You look absolutely exhausted.'",
+      "source": "https://www.ldoceonline.com/dictionary/exhausted",
+      "sentence": "Lisa, you look completely exhausted. What happened last night?",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "postpone",
+      "status": "confirmed",
+      "ok": [
+        "postpone\\s+today's\\s+meeting"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：postpone something until something — 'They decided to postpone their holiday until next year.'；Business English 'The meeting was postponed for another week.'",
+      "source": "https://dictionary.cambridge.org/dictionary/english/postpone",
+      "sentence": "Well, the client asked us to postpone today's meeting — and then brought the deadline forward to this morning.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "deadline",
+      "status": "confirmed",
+      "ok": [
+        "deadline\\s+forward\\s+to"
+      ],
+      "bad": [],
+      "evidence": "Cambridge bring forward 词条：'He agreed to bring forward deadlines for reducing phosphates in the lake.'；'I'd like to bring the meeting forward to next week.'（bring forward = 把某事提前到更早时间）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/bring-forward",
+      "sentence": "Well, the client asked us to postpone today's meeting — and then brought the deadline forward to this morning.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "urgent",
+      "status": "confirmed",
+      "ok": [
+        "really\\s+urgent"
+      ],
+      "bad": [],
+      "evidence": "Longman 语料例句：'If anything appears urgent from an operations standpoint, put it through to him.'（something/anything + urgent 后置）；'I've got some urgent tasks to finish before I leave tonight.'",
+      "source": "https://www.ldoceonline.com/dictionary/urgent",
+      "sentence": "So you spent the whole night on something really urgent?",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "concentrate",
+      "status": "confirmed",
+      "ok": [
+        "concentrate\\s+on\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Oxford：concentrate on something — 'I struggled to concentrate on my job because I was worried about my son.'",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/concentrate",
+      "sentence": "Exactly. I was so tired that I couldn't concentrate on the report.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "apologize",
+      "status": "confirmed",
+      "ok": [
+        "apologize\\s+to\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Oxford：apologize to somebody for something — 'We apologize to our customers for the inconvenience caused.'",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/apologize",
+      "sentence": "Did you apologize to the client for the delay?",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "available",
+      "status": "confirmed",
+      "ok": [
+        "available\\s+to\\s+help"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：[+ to infinitive] 'I'm afraid I'm not available to help with the show on the 19th.'；Business English 'I'm busy all this week but I'd be available to meet with you next Monday.'",
+      "source": "https://dictionary.cambridge.org/dictionary/english/available",
+      "sentence": "Yes, and my boss was available to help me adjust the whole schedule.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "schedule",
+      "status": "confirmed",
+      "ok": [
+        "whole\\s+schedule"
+      ],
+      "bad": [],
+      "evidence": "Collins：'He has been forced to adjust his schedule.'（adjust + schedule 直接命中；whole 作限定修饰）",
+      "source": "https://www.collinsdictionary.com/dictionary/english/schedule",
+      "sentence": "Yes, and my boss was available to help me adjust the whole schedule.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "manage",
+      "status": "confirmed",
+      "ok": [
+        "manage\\s+to\\s+finish"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：[+ to infinitive] 'Did you manage to get any bread?'；'I only just managed to finish on time.'",
+      "source": "https://dictionary.cambridge.org/dictionary/english/manage",
+      "sentence": "Did you manage to finish everything on time?",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "accomplished",
+      "status": "confirmed",
+      "ok": [
+        "accomplished\\s+the\\s+task"
+      ],
+      "bad": [],
+      "evidence": "Longman 语料例句：'As you accomplish tasks, cross them off your list.'；'We have accomplished all we set out to do.'",
+      "source": "https://www.ldoceonline.com/dictionary/accomplish",
+      "sentence": "We accomplished the task just before midnight. I felt so relieved — please remind me never to accept two deadlines in one week.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "relieved",
+      "status": "confirmed",
+      "ok": [
+        "felt so relieved"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'I'm so relieved to find you - I thought you'd already gone.'（feel/be so relieved 直接命中）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/relieved",
+      "sentence": "We accomplished the task just before midnight. I felt so relieved — please remind me never to accept two deadlines in one week.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "remind",
+      "status": "confirmed",
+      "ok": [
+        "remind\\s+me\\s+never"
+      ],
+      "bad": [],
+      "evidence": "Oxford：remind somebody/yourself to do something — 'Remind me to phone Alan before I go out.'（never to do 为该句型的否定不定式）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/remind",
+      "sentence": "We accomplished the task just before midnight. I felt so relieved — please remind me never to accept two deadlines in one week.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "retired",
+      "status": "confirmed",
+      "ok": [
+        "retired\\s+this\\s+spring"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'He is retiring next year after 30 years with the company.'；'Mr McNeil is due to retire later this month.'（retire + 时间状语）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/retire",
+      "sentence": "Professor Hale, you retired this spring — and then rescued the town library. How did that happen?",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "rescued",
+      "status": "confirmed",
+      "ok": [
+        "rescued\\s+the\\s+town"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'The lifeboat rescued the sailors from the sinking boat.'；'...to rescue the company from bankruptcy.'（rescue + 宾语）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/rescue",
+      "sentence": "Professor Hale, you retired this spring — and then rescued the town library. How did that happen?",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "scarce",
+      "status": "confirmed",
+      "ok": [
+        "were\\s+scarce"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'Food and clean water were becoming scarce.'；'Jobs are scarce.'（主语 + be scarce）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/scarce",
+      "sentence": "The council ran out of money. Funds were scarce, and the shelves held rare books on local history. I couldn't watch it close.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "rare",
+      "status": "confirmed",
+      "ok": [
+        "rare\\s+books\\s+on"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'a rare book'；'The library has a collection of rare books and manuscripts.'（与本文语境完全一致）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/rare",
+      "sentence": "The council ran out of money. Funds were scarce, and the shelves held rare books on local history. I couldn't watch it close.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "consensus",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+consensus"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'an attempt to reach a consensus'；'It is difficult to reach a consensus about electoral reform.'",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/consensus",
+      "sentence": "Eight council meetings couldn't reach a consensus, so I assigned clear jobs to my former students — a diverse group of teachers and engineers.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "assigned",
+      "status": "confirmed",
+      "ok": [
+        "assigned\\s+clear\\s+jobs"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'The teacher assigned a different task to each of the children.'（assign sth to sb）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/assign",
+      "sentence": "Eight council meetings couldn't reach a consensus, so I assigned clear jobs to my former students — a diverse group of teachers and engineers.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "diverse",
+      "status": "confirmed",
+      "ok": [
+        "diverse\\s+group\\s+of"
+      ],
+      "bad": [],
+      "evidence": "Longman 语料：'The project studied a diverse group of 20,000 teenagers from nine high schools.'",
+      "source": "https://www.ldoceonline.com/dictionary/diverse",
+      "sentence": "Eight council meetings couldn't reach a consensus, so I assigned clear jobs to my former students — a diverse group of teachers and engineers.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "objective",
+      "status": "confirmed",
+      "ok": [
+        "One\\s+objective"
+      ],
+      "bad": [],
+      "evidence": "名词目标义：词典搭配栏 objective 为常规名词（Oxford/Longman objective n. = a goal/aim）；'one objective: reopen within a year' 为同位式引出目标，属常规用法",
+      "source": "https://www.ldoceonline.com/dictionary/objective",
+      "sentence": "One objective: reopen within a year. The hotel lent us its upstairs suite for book sales — a courtesy from the owner.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "suite",
+      "status": "confirmed",
+      "ok": [
+        "suite\\s+for\\s+book"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'The singer was interviewed in his hotel suite.'（酒店套房）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/suite",
+      "sentence": "One objective: reopen within a year. The hotel lent us its upstairs suite for book sales — a courtesy from the owner.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "courtesy",
+      "status": "confirmed",
+      "ok": [
+        "courtesy\\s+from\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Cambridge Business English：'As a courtesy, we will email you if there is any change to these arrangements.'（as a courtesy 直接命中）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/courtesy",
+      "sentence": "One objective: reopen within a year. The hotel lent us its upstairs suite for book sales — a courtesy from the owner.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "subtracted",
+      "status": "confirmed",
+      "ok": [
+        "subtracted\\s+every\\s+extra"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'If you subtract 6 from 9, you get 3.'（subtract A from B 句型）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/subtract",
+      "sentence": "A developer wanted the land, and some readers resented the changes. I showed real restraint, we subtracted every extra cost from the plan, and I scraped together the last dollars by selling my own books.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "scraped",
+      "status": "confirmed",
+      "ok": [
+        "scraped\\s+together\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：短语动词 scrape something together/up；语料例句 'Having scraped together some kind of business...'",
+      "source": "https://dictionary.cambridge.org/dictionary/english/scrape",
+      "sentence": "A developer wanted the land, and some readers resented the changes. I showed real restraint, we subtracted every extra cost from the plan, and I scraped together the last dollars by selling my own books.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "resented",
+      "status": "confirmed",
+      "ok": [
+        "resented\\s+the\\s+changes"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'The children resented the new woman in their father's life.'（resent sth/sb）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/resent",
+      "sentence": "A developer wanted the land, and some readers resented the changes. I showed real restraint, we subtracted every extra cost from the plan, and I scraped together the last dollars by selling my own books.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "restraint",
+      "status": "confirmed",
+      "ok": [
+        "real\\s+restraint"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'He showed admirable restraint, and refused to be provoked.'（show restraint 直接命中）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/restraint",
+      "sentence": "A developer wanted the land, and some readers resented the changes. I showed real restraint, we subtracted every extra cost from the plan, and I scraped together the last dollars by selling my own books.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "incredible",
+      "status": "confirmed",
+      "ok": [
+        "was\\s+incredible"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'It seems incredible that no one foresaw the crisis.'（谓语用法）；释义栏注明可强调『特别好/糟』",
+      "source": "https://dictionary.cambridge.org/dictionary/english/incredible",
+      "sentence": "The reopening was incredible. The collection now comprises eight thousand volumes — an approximate count — and volunteers were essential to the plan. Their extensive knowledge still runs the reading room.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "comprises",
+      "status": "confirmed",
+      "ok": [
+        "comprises\\s+eight\\s+thousand"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'The collection comprises 327 paintings.'（与本文 'The collection now comprises eight thousand volumes' 句式一致）",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/comprise",
+      "sentence": "The reopening was incredible. The collection now comprises eight thousand volumes — an approximate count — and volunteers were essential to the plan. Their extensive knowledge still runs the reading room.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "approximate",
+      "status": "confirmed",
+      "ok": [
+        "an approximate count"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'The approximate cost will be about $600.'；'an approximate idea of the numbers involved'；Business English 'the approximate amount/cost/number'（approximate + 数量名词）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/approximate",
+      "sentence": "The reopening was incredible. The collection now comprises eight thousand volumes — an approximate count — and volunteers were essential to the plan. Their extensive knowledge still runs the reading room.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "essential",
+      "status": "confirmed",
+      "ok": [
+        "essential\\s+to\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Oxford：'essential to something Money is not essential to happiness.'；'Effective communication skills are essential.'",
+      "source": "https://www.oxfordlearnersdictionaries.com/definition/english/essential",
+      "sentence": "The reopening was incredible. The collection now comprises eight thousand volumes — an approximate count — and volunteers were essential to the plan. Their extensive knowledge still runs the reading room.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "extensive",
+      "status": "confirmed",
+      "ok": [
+        "extensive\\s+knowledge\\s+still"
+      ],
+      "bad": [],
+      "evidence": "Longman 语料：'The ancient Greeks had an extensive knowledge of the stars.'（extensive knowledge 直接命中）",
+      "source": "https://www.ldoceonline.com/dictionary/extensive",
+      "sentence": "The reopening was incredible. The collection now comprises eight thousand volumes — an approximate count — and volunteers were essential to the plan. Their extensive knowledge still runs the reading room.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "fascinated",
+      "status": "confirmed",
+      "ok": [
+        "fascinated\\s+by\\s+every"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'They were absolutely fascinated by the game.'（be fascinated by 直接命中）",
+      "source": "https://dictionary.cambridge.org/dictionary/english/fascinated",
+      "sentence": "Still fascinated by every old map we find. Generally I'm a quiet man, but on reopening day I gave three speeches.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "generally",
+      "status": "confirmed",
+      "ok": [
+        "Generally\\s+I'm\\s+a"
+      ],
+      "bad": [],
+      "evidence": "Cambridge：'The baby generally wakes up three times during the night.'（= usually）；语料句首 'Generally, construction labor is proportional to...'",
+      "source": "https://dictionary.cambridge.org/dictionary/english/generally",
+      "sentence": "Still fascinated by every old map we find. Generally I'm a quiet man, but on reopening day I gave three speeches.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "portrait",
+      "status": "confirmed",
+      "ok": [
+        "portrait\\s+hanging"
+      ],
+      "bad": [],
+      "evidence": "Oxford collocations: portrait + verb: hang. — 'portrait of somebody: a portrait of his wife / a portrait of the Queen by Annigoni'",
+      "source": "Oxford Advanced Learner's Dictionary: portrait (portrait + verb: hang)",
+      "sentence": "That portrait hanging in the hall — who is he? He looks too young to be a director.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "facility",
+      "status": "confirmed",
+      "ok": [
+        "medical\\s+facility"
+      ],
+      "bad": [],
+      "evidence": "medical/recreational/educational facilities; a new healthcare facility; a mental health facility",
+      "source": "Oxford Advanced Learner's Dictionary: facility (countable, 'a place used for a particular purpose')",
+      "sentence": "Dr Lang. He ran a small medical facility on the east side when the flu epidemic broke out.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "epidemic",
+      "status": "confirmed",
+      "ok": [
+        "epidemic\\s+broke\\s+out"
+      ],
+      "bad": [],
+      "evidence": "a flu epidemic — Cambridge; plague + verb: break out — Oxford collocations",
+      "source": "Cambridge Dictionary: epidemic ('a flu epidemic')",
+      "sentence": "Dr Lang. He ran a small medical facility on the east side when the flu epidemic broke out.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "presumably",
+      "status": "confirmed",
+      "ok": [
+        "Presumably\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Presumably he just forgot to send the letter.",
+      "source": "Cambridge Dictionary: presumably",
+      "sentence": "Presumably the town was still weak from the plague a generation before.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "plague",
+      "status": "confirmed",
+      "ok": [
+        "the\\s+plague"
+      ],
+      "bad": [],
+      "evidence": "Nearly a third of the population died in the Great Plague.",
+      "source": "Oxford Advanced Learner's Dictionary: plague (1. also the plague)",
+      "sentence": "Presumably the town was still weak from the plague a generation before.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "essential",
+      "status": "confirmed",
+      "ok": [
+        "was\\s+essential"
+      ],
+      "bad": [],
+      "evidence": "All events are free, but booking is essential. / Money is not essential to happiness.",
+      "source": "Oxford Advanced Learner's Dictionary: essential",
+      "sentence": "It was. Clean water was essential, and there was never a surplus of beds.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "surplus",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+surplus\\s+of\\s+beds"
+      ],
+      "bad": [],
+      "evidence": "This surplus of food led to an unusual increase in the bird population. / a surplus of £400 million",
+      "source": "Oxford Advanced Learner's Dictionary: surplus (a surplus of + noun)",
+      "sentence": "It was. Clean water was essential, and there was never a surplus of beds.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "commit",
+      "status": "confirmed",
+      "ok": [
+        "committed\\s+himself\\s+to"
+      ],
+      "bad": [],
+      "evidence": "We need people to commit themselves to regular voluntary work. (commit yourself to something)",
+      "source": "Oxford Advanced Learner's Dictionary: commit",
+      "sentence": "So he gave up his practice and committed himself to that ward.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "retain",
+      "status": "confirmed",
+      "ok": [
+        "retained\\s+every\\s+patient's"
+      ],
+      "bad": [],
+      "evidence": "Please retain your ticket stub during the event. (retain something = keep a document)",
+      "source": "Oxford Advanced Learner's Dictionary: retain",
+      "sentence": "For two winters. And he retained every patient's file, written by hand.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "cultivate",
+      "status": "confirmed",
+      "ok": [
+        "cultivated\\s+the\\s+habit"
+      ],
+      "bad": [],
+      "evidence": "We're trying to help these kids cultivate an interest in science. / She has cultivated an image as a tough negotiator.",
+      "source": "Cambridge Dictionary: cultivate (develop a habit/attitude/interest)",
+      "sentence": "Later, yes. He had cultivated the habit of writing everything down — extensive notes, page after page.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "extensive",
+      "status": "confirmed",
+      "ok": [
+        "extensive\\s+notes"
+      ],
+      "bad": [],
+      "evidence": "Ben was a good student and always took extensive notes in class. (extensive: notes, information - thorough, copious)",
+      "source": "WordReference: extensive (notes, information: thorough, copious)",
+      "sentence": "Later, yes. He had cultivated the habit of writing everything down — extensive notes, page after page.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "sufficient",
+      "status": "confirmed",
+      "ok": [
+        "sufficient\\s+evidence"
+      ],
+      "bad": [],
+      "evidence": "there wasn't sufficient evidence to convict him (pattern listed: sufficient evidence/time/funds to do sth)",
+      "source": "Cambridge Dictionary: sufficient",
+      "sentence": "Is there sufficient evidence they are his? People associate his name with all sorts of stories.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "associate",
+      "status": "confirmed",
+      "ok": [
+        "associate\\s+his\\s+name"
+      ],
+      "bad": [],
+      "evidence": "I always associate the smell of baking with my childhood. (associate somebody/something with somebody/something)",
+      "source": "Oxford Advanced Learner's Dictionary: associate",
+      "sentence": "Is there sufficient evidence they are his? People associate his name with all sorts of stories.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "utter",
+      "status": "confirmed",
+      "ok": [
+        "utter\\s+chaos"
+      ],
+      "bad": [],
+      "evidence": "utter confusion/misery/chaos — listed verbatim as adjective collocations",
+      "source": "Cambridge Dictionary: utter (adjective, 'complete or extreme')",
+      "sentence": "His handwriting and a letter. Without them the archive would be in utter chaos.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "prominent",
+      "status": "confirmed",
+      "ok": [
+        "prominent\\s+citizen"
+      ],
+      "bad": [],
+      "evidence": "Last month a group of prominent citizens of the town formed themselves into a committee to deal with the issue.",
+      "source": "Oxford Advanced Learner's Dictionary: prominent",
+      "sentence": "And that winter made him a prominent citizen.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "retire",
+      "status": "confirmed",
+      "ok": [
+        "never\\s+retired"
+      ],
+      "bad": [],
+      "evidence": "As for me, I am quite ready to retire. / Most employees retire at 60. (intransitive)",
+      "source": "Oxford Advanced Learner's Dictionary: retire",
+      "sentence": "It did. He never retired, though — he died in that ward two years later.",
+      "date": "2026-11-13"
+    },
+    {
+      "word": "rotate",
+      "status": "confirmed",
+      "ok": [
+        "rotate\\s+the\\s+pictures"
+      ],
+      "bad": [],
+      "evidence": "Every 30 days we rotate shifts. (to cause things to happen in turns, in a particular order)",
+      "source": "Cambridge Dictionary: rotate (TAKE TURNS)",
+      "sentence": "It was. We rotate the pictures every spring, and his always comes back to this wall.",
+      "date": "2026-11-13"
     }
   ]
 }
