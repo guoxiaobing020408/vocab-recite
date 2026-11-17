@@ -18,6 +18,10 @@ from pathlib import Path
 CONFIG_PATH = Path.home() / ".workbuddy" / "vocab-recite" / "github.json"
 
 INTERMEDIATE_SUFFIXES = {".pyc", ".wav", ".mp3", ".m4a", ".flac", ".aac"}
+# 产出过程中用到的临时脚本与日志，一律不进仓库
+INTERMEDIATE_SUFFIXES_EXTRA = {".py", ".json", ".log", ".txt"}
+# 目录名：临时试听、试听对比、分词音频等
+IGNORED_DIR_PREFIXES = ("audio", "wordaudio", "voice-demo", "tmp", "temp", ".git")
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -134,13 +138,16 @@ def _is_merged_audio(name: str) -> bool:
 
 
 def _ignore_intermediates(dirpath: str, names: list[str]) -> set[str]:
-    """跳过中间产物：spec/wpm、分句分词音频、缓存。只让成品进仓库。"""
+    """跳过中间产物：spec/wpm、分句分词音频、临时脚本、缓存。只让成品进仓库。"""
     ignored: set[str] = set()
     for name in names:
         full = Path(dirpath) / name
         if name in {"spec.json", "wpm.json", ".audio_manifest.json", "__pycache__"}:
             ignored.add(name)
-        elif full.is_dir() and (name.startswith("audio") or name.startswith("wordaudio") or name == "words"):
+        elif full.is_dir() and any(name.startswith(p) or name == p for p in IGNORED_DIR_PREFIXES):
+            ignored.add(name)
+        elif name.endswith(".py") or (full.suffix.lower() in INTERMEDIATE_SUFFIXES_EXTRA and not name.startswith("readme")):
+            # 目录里除了成品不该出现脚本和 json 台账；spec.json 已在上面的白名单里另行处理
             ignored.add(name)
         elif full.suffix.lower() in INTERMEDIATE_SUFFIXES and not _is_merged_audio(name):
             ignored.add(name)
