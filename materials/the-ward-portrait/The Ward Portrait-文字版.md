@@ -31,7 +31,7 @@ It was, and he knew it. So he **committed** himself to that ward, **retained** e
 
 > **committed** /kəˈmɪtɪd/ v. 投入、献身（commit 的过去式）　·　committed himself to that ward 把自己全部投进了那个病房
 > **retained** /rɪˈteɪnd/ v. 保留、留存（retain 的过去式）
-> **cultivated** /ˈkʌltɪveɪtɪd/ v. 培养、养成（cultivate 的过去分词）　·　had cultivated 过去完成时：在更早的时候就养成了
+> **cultivated** /ˈkʌltɪveɪtɪd/ v. 培养、养成（cultivate 的过去分词）　·　cultivated the habit of taking notes 养成了记笔记的习惯
 > **extensive** /ɪkˈstensɪv/ adj. 大量的、广泛的、详尽的　·　extensive notes / damage / research 大量笔记、大面积损坏、广泛研究
 > 译文：确实，他也清楚这一点。于是他把全部心血投进那个病房，把每个病人的档案都留着，全是手写；他养成了记详尽笔记的习惯。
 
