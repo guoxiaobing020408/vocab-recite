@@ -98,7 +98,7 @@ So we **proposed** a plan to **reverse** the decline within six months.
 
 > **proposed** /prəˈpəʊzd/ v. 提议、提出（propose 的过去式）
 > **reverse** /rɪˈvɜːs/ v. 扭转、反转　·　reverse the losses/decline 扭转亏损、颓势
-> 译文：于是我们打算在六个月内扭转颓势。
+> 译文：于是我们提出了一个计划，要在六个月内扭转颓势。
 
 **MAYA · 合伙人（女声）**
 We began with an **intensive** review: every unnecessary **expense** had to go.
@@ -182,7 +182,7 @@ That was the real **insight** — no single person can carry it all alone.
 **DANIEL · 合伙人（男声）**
 We even set up a small **recreation** area for the staff.
 
-> **recreation** /ˌrekriˈeɪʃn/ n. 娱乐、消遣　·　重音在第三个音节；recreation fund 娱乐基金
+> **recreation** /ˌrekriˈeɪʃn/ n. 娱乐、消遣　·　重音在第三个音节；recreation area 活动区、休闲区
 > 译文：我们甚至给员工弄了一个小小的活动区。
 
 **MAYA · 合伙人（女声）**
