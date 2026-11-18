@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）。"
-version: 2.6.0
+version: 2.7.0
 agent_created: true
 ---
 
@@ -91,6 +91,8 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 ```
 
 - 每张命中/下载/生成的图都会**自动存进 `.cache/image-library/`**（按词名命名）。下一篇遇到同一个词直接命中，不再重复下载或生成——这就是"图片只做一次"的机制，别绕过它去反复生图。
+- **取图并行、写盘串行**：网络下载按词多线程并行（30 多词串行约 40 秒、并行后约 4 秒）；写盘回主线程串行，因为这个环境的删除走回收站、多线程同时写会锁冲突。
+- **同词已有图就跳过重写**：`save_to_library` 发现库里已有同词同大小直接返回——回收站删除每次约 1 秒，反复「删旧再复制」会把几十个词从 2 秒拖成 40 秒，别改回去。
 - `--alias alias.json` 指定借代（目标词缺图时借用近义词的图）；`--icon-map icon-map.json` 指定图标名（如 `{"drain":"uix:storm-drain"}`）；`--no-iconify` 关闭图标补漏。
 - **不处理水印**：AI 生成的图直接入库使用，不裁剪、不后处理（裁剪既费时又损画面）。
 - `run_all.py` 打包听读页时自动把 `spec.images` 的图 base64 内嵌（支持 webp/png/jpg/svg/gif），点词弹卡中显示；`spec` 没有 `images` 字段时行为不变（纯文字释义）。
@@ -112,7 +114,7 @@ python <skill目录>/scripts/check_collocations.py SPEC --pending pending.json
 
 **第 2 关 · 逐个联网复核**
 
-按 `@references/collocation-verify.md` 打开清单里的地址逐条判定：词典例句里出现过同样的词对 → 通过，把例句原文抄进 `evidence`、地址写进 `source`；Ngram 平线、SKELL 也查不到 → 判定为假，改写句子。词的释义对、搭配错，一样是错。
+批量抓取一律用 `python <skill>/scripts/dict_cache.py fetch <词...>`（并发 8，几十个词约半分钟抓完），**不要逐词 curl**——那是这一步最容易被拖成十几分钟的地方。抓完再按 `@references/collocation-verify.md` 逐条判定：词典例句里出现过同样的词对 → 通过，把例句原文抄进 `evidence`、地址写进 `source`；Ngram 平线、SKELL 也查不到 → 判定为假，改写句子。词的释义对、搭配错，一样是错。
 
 **第 3 关 · 回写台账，strict 定稿**
 

@@ -21,6 +21,7 @@ import shutil
 import sys
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ATLAS_JSON = "https://raw.githubusercontent.com/designfuchen/word-atlas/main/data/word-atlas.json"
@@ -61,14 +62,23 @@ def find_in_library(library: Path, word: str) -> Path | None:
 
 
 def save_to_library(library: Path, word: str, src: Path) -> Path:
-    """把图按词名复制进库（同词不同扩展名先清掉旧的，保证一图一词）。"""
+    """把图按词名收进库。已在库且大小一致就直接跳过。
+
+    这个环境的删除走回收站（safe-delete shim），每次 unlink 约 1 秒；
+    反复「删旧再复制」会把几十个词的入库拖成几十秒，所以能跳就跳。"""
+    ext = src.suffix.lower()
+    dst = library / f"{word}{ext}"
+    if dst.exists() and dst.stat().st_size == src.stat().st_size:
+        return dst
     library.mkdir(parents=True, exist_ok=True)
-    for ext in IMG_EXT:
-        old = library / f"{word}{ext}"
+    for other in IMG_EXT:  # 同词只保留一个扩展名
+        if other == ext:
+            continue
+        old = library / f"{word}{other}"
         if old.exists():
             old.unlink()
-    dst = library / f"{word}{src.suffix.lower()}"
-    shutil.copy2(src, dst)
+    if src.resolve() != dst.resolve():
+        shutil.copy2(src, dst)
     return dst
 
 
@@ -129,34 +139,23 @@ def main() -> int:
     img_dir.mkdir(parents=True, exist_ok=True)
     library = args.library
 
-    index: dict[str, str] | None = None
     by_source = {"existing": [], "library": [], "atlas": [], "iconify": [], "miss": []}
+    # word-atlas 索引主线程加载一次（首次可能要下 8MB），各词共享只读
+    index = load_index(args.cache)
 
-    def use(word: str, src: Path, source: str) -> None:
-        dst = img_dir / src.name
-        if src.resolve() != dst.resolve():
-            shutil.copy2(src, dst)
-        images[word] = dst.name
-        save_to_library(library, word, dst)
-        by_source[source].append(word)
+    def prepare(w: str) -> tuple[str, str, object]:
+        """只取数据、不碰文件系统：返回 (词, 来源, 数据)。
 
-    for w in target:
-        # 0. spec 里已经指定过、文件也在：直接复用并入库，不浪费已有图
+        existing/library 返回已有文件名或路径；atlas 返回 webp 字节；iconify 返回 svg 文本；
+        miss 返回 None。并发只做网络 IO，写盘回主线程串行——
+        这个环境的安全删除 shim 用文件锁，多线程同时删/写会 lock timeout。
+        """
         fname = images.get(w)
         if fname and (img_dir / fname).exists() and (img_dir / fname).stat().st_size > 0:
-            save_to_library(library, w, img_dir / fname)
-            by_source["existing"].append(w)
-            continue
-
-        # 1. 本地图片库
+            return w, "existing", fname
         lib = find_in_library(library, w)
         if lib:
-            use(w, lib, "library")
-            continue
-
-        # 2. 词光 Word Atlas（含借代）
-        if index is None:
-            index = load_index(args.cache)
+            return w, "library", lib
         wid = index.get(alias.get(w, w))
         if wid:
             try:
@@ -164,26 +163,42 @@ def main() -> int:
             except Exception:  # noqa: BLE001
                 raw = b""
             if raw:
-                tmp = library / f"{w}.webp"
-                library.mkdir(parents=True, exist_ok=True)
-                tmp.write_bytes(raw)
-                use(w, tmp, "atlas")
-                continue
-
-        # 3. Iconify 免费图标
+                return w, "atlas", raw
         if not args.no_iconify:
             icon = icon_map.get(w) or iconify_search(w)
             if icon:
                 svg = iconify_svg(icon, args.color)
                 if svg:
-                    tmp = library / f"{w}.svg"
-                    library.mkdir(parents=True, exist_ok=True)
-                    tmp.write_text(svg, encoding="utf-8")
-                    use(w, tmp, "iconify")
-                    continue
+                    return w, "iconify", svg
+        return w, "miss", None
 
-        # 4. 都没有
-        by_source["miss"].append(w)
+    # 取数（联网）并行，三十多个词串行要几十秒、并行后几秒；写盘与入库回主线程串行
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        results = list(pool.map(prepare, target))
+
+    for w, source, data in results:
+        by_source[source].append(w)
+        if source == "existing":
+            save_to_library(library, w, img_dir / str(data))
+            images[w] = str(data)
+        elif source == "library":
+            dst = img_dir / Path(data).name
+            if not dst.exists():
+                shutil.copy2(data, dst)
+            save_to_library(library, w, dst)
+            images[w] = dst.name
+        elif source == "atlas":
+            library.mkdir(parents=True, exist_ok=True)
+            tmp = library / f"{w}.webp"
+            tmp.write_bytes(data)
+            shutil.copy2(tmp, img_dir / tmp.name)
+            images[w] = tmp.name
+        elif source == "iconify":
+            library.mkdir(parents=True, exist_ok=True)
+            tmp = library / f"{w}.svg"
+            tmp.write_text(data, encoding="utf-8")
+            shutil.copy2(tmp, img_dir / tmp.name)
+            images[w] = tmp.name
 
     spec["images"] = images
     args.spec.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
