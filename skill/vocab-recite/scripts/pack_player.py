@@ -121,7 +121,8 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
         if path.exists():
             ext = fname.lower().rsplit(".", 1)[-1] if "." in fname else ""
             mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
-                    "webp": "image/webp", "gif": "image/gif"}.get(ext, "image/jpeg")
+                    "webp": "image/webp", "gif": "image/gif",
+                    "svg": "image/svg+xml"}.get(ext, "image/jpeg")
             art_uri[stem.lower()] = "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
     if art_uri:
         for key, item in table.items():

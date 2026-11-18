@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）。"
-version: 2.3.0
+version: 2.4.0
 agent_created: true
 ---
 
@@ -79,16 +79,21 @@ python <skill>/scripts/check_balance.py SPEC --strict
 
 ## 第 3.5 步：配词义图（可选，默认做）
 
-点词弹卡里除了音标、词性、释义，还配一张词义插画。**主用开源词库「词光 Word Atlas」**（github.com/designfuchen/word-atlas，7298 词，CC BY 4.0 可商用），词库没有的词**辅用 ImageGen 自动生成**。
+点词弹卡里除了音标、词性、释义，还配一张词义图。取图按**成本从低到高**四级命中，命中即停：
+
+1. **本地图片库**（`.cache/image-library/<词>.<扩展名>`）—— 生成/下载过一次就永久复用，跨篇共享，零联网零费用；
+2. **词光 Word Atlas**（github.com/designfuchen/word-atlas，7298 词插画，CC BY 4.0 可商用）—— 零费用，512px WebP；
+3. **Iconify**（免费开源图标，SVG 仅 300–500 字节）—— 零费用，按 `--icon-map` 指定或自动搜索，补 Word Atlas 没有的具象词；
+4. 都没有：记进 `miss`，交给 ImageGen 生成（**每张 5–10 credits，生成前告知用户**），生成后同样入库。
 
 ```bash
 python <skill>/scripts/fetch_images.py SPEC --out OUT
 ```
 
-- 脚本按 `spec.target` 去 Word Atlas 索引（`.cache/word-atlas.json`，首次自动下载约 8MB）匹配，命中就下载 512px WebP 到 `OUT/img/`，写回 `spec.images`（键=词干，值=文件名）。
-- 输出里的 `miss` 是词库没有的词：这些用 ImageGen 生成专属图（**每张 5–10 credits，生成前先告知用户**），保存为 `OUT/img/<词>.png` 补进 `spec.images`，右下角的「AI生成」水印要裁掉。
-- 配图风格对齐词光的扁平插画风（soft warm muted palette、无文字、无字母），抽象词用比喻场景表达（如 mere=掌心一点碎屑、unreliable=将倒的破梯子）。
-- `run_all.py` 打包听读页时自动把 `spec.images` 里的图 base64 内嵌，点词弹卡中显示；`spec` 没有 `images` 字段时行为不变（纯文字释义）。
+- 每张命中/下载/生成的图都会**自动存进 `.cache/image-library/`**（按词名命名）。下一篇遇到同一个词直接命中，不再重复下载或生成——这就是"图片只做一次"的机制，别绕过它去反复生图。
+- `--alias alias.json` 指定借代（目标词缺图时借用近义词的图）；`--icon-map icon-map.json` 指定图标名（如 `{"drain":"uix:storm-drain"}`）；`--no-iconify` 关闭图标补漏。
+- **不处理水印**：AI 生成的图直接入库使用，不裁剪、不后处理（裁剪既费时又损画面）。
+- `run_all.py` 打包听读页时自动把 `spec.images` 的图 base64 内嵌（支持 webp/png/jpg/svg/gif），点词弹卡中显示；`spec` 没有 `images` 字段时行为不变（纯文字释义）。
 - 覆盖率不足的词、或用户只要 PDF 时，跳过配图不影响其他产物。
 
 ## 第 4 步：搭配复核（硬闸口，必须联网核对）
