@@ -16,17 +16,46 @@
 
 词的释义对、搭配错，一样是错。
 
-## 权威源与查法
+## 依据从哪来：词典 ≠ 唯一标准
 
-证据分三级。**只有一级和二级能作为通过依据，三级不算证据。**
+用户 2026-11-18 明确提过：**不要只认词典词条里出现的那几句原话**。词典例句是抽样，收词有上限——很多母语者天天在说、雅思考官自己也在写的说法，词条里根本没列。拿"词典没这句"当"不能这么写"，会把自然句子硬改成别扭句子。
+
+所以证据不再限词典，改为四个来源层级。**A、B、C 三级都可以单独作为通过依据。**
 
 | 级别 | 源 | 能证明什么 | 怎么查 |
 |---|---|---|---|
-| 一级 | 剑桥、牛津学习者词典、Longman LDOCE、Collins COBUILD、Merriam-Webster Learner's | 词典收了这个词对，给出例句和介词框架 | 直接搜词条，看 **collocations / + noun / + prep** 栏和例句；不要只看第一条释义 |
-| 二级 | SKELL 搭配检索、Google Books Ngram、COCA/BNC、YouGlish | 真实语料里有人这么用、频次多少 | SKELL 搜词看左右搭配词表；Ngram 比两条候选短语的高下；YouGlish 听真人怎么说 |
-| 三级 | 翻译工具、同义词站、非母语者写的网页、模型自己的印象 | 不能作为依据 | —— |
+| **A 词典** | 剑桥、牛津学习者词典、Longman LDOCE、Collins COBUILD、Merriam-Webster Learner's | 这个词对是词典承认的固定搭配，给出介词框架 | 搜词条，看 **collocations / + noun / + prep** 栏和例句 |
+| **B 考试语料 / 权威原文** | **剑桥雅思真题（Cambridge IELTS 4–19 阅读听力原文）、剑桥官方范文（examiner model answers）、IELTS 官方样题与备考材料**；**Ludwig.guru 的精确短语检索**（收 NYT / Guardian / Economist / 学术期刊原句并给出处）、**Merriam-Webster「Recent Examples on the Web」**（当日报刊原句） | 受过训练的母语写作者在正式语境里就是这么组织的——真实、可引用、语域明确 | 精确短语加引号搜 `"..." ielts`／`"..." "cambridge ielts"`；Ludwig 直接开 `https://ludwig.guru/s/短语`；MW 开 `/sentences/<词>` |
+| **C 大规模语料** | SKELL（BNC 语料）、COCA、Google Books Ngram、Tatoeba、YouGlish、主流英文报刊（Guardian/BBC/Reuters）原文 | 真实语料里有人这么用、频次多少、口语里是否成立 | SKELL 看左右搭配词表；Ngram 比两条候选高下；Tatoeba/YouGlish 看口语实例 |
+| **D 不算** | 翻译工具、同义词站、非母语者写的网页、模型自己的印象、AI 生成的"范文" | 不能作为依据 | —— |
 
 `--pending` 导出的清单里，每个词都带好了上述源的可点地址，直接打开核对。
+
+### 语域必须对得上（这条最容易被忽略）
+
+**依据的语域要和句子的语域一致，否则等于换了种错法。**
+
+- 故事/对话是**口语**：优先用 C 级的口语语料（Tatoeba、YouGlish、口语词典例句）和 A 级词典里的口语例句；拿雅思写作范文证明一句口语对白，不算数——书面正式语域成立，不代表嘴上会这么说。
+- 故事情节若是**书面叙述**：B 级雅思/教材语料最贴，可用。
+- 同一个词在两种语域里搭配可以不同（`resign` 口语 "I quit"／书面 "tender one's resignation"）。跨语域借证据，要在台账 `note` 里写明"依据语域不同，仅作结构参考"。
+
+### B 级语料怎么用才不作假
+
+1. **必须抄到原句**，不能只写"雅思里常见"。抄不到原句就等于没有依据。
+2. **写清出处**：哪一本（Cambridge IELTS 14 GT Test 2）、哪一段（examiner model answer / Reading Passage 2）、哪个链接；用 Ludwig 就写它标注的报刊名与日期（NYT, 2000-08-30）。
+3. **不能改写后再引用**：把范文句子改两个字充当"依据"，是伪造证据。
+4. **搜不到就承认搜不到**，退回 A 级词典或改写句子，不要用"雅思应该会这么说"顶上。
+
+### 真实案例（2026-11-18）：只认一本词典，把好句子改坏了
+
+原句 `we proposed a plan to reverse the decline`。剑桥词条里只有 `propose to do sth`，**没有 `propose a plan` 的例句**，当时按"词典没这句"判死，改成了 `we proposed to reverse the decline`——结果反而更别扭（少了宾语）。
+
+补查 B 级：
+
+- Merriam-Webster 词条例句：**The mayor proposed a plan for a new bridge.**
+- Ludwig 精确检索 60 条真人用例：NYT「First, it is not for us to propose a plan.」、Washington Post「Obama could propose a plan that funds health costs for patients…」
+
+结论：原句成立，改回。**一本词典没列，只说明这本没列，不说明错。** 这是放松证据范围最直接的理由。
 
 **查法要点：**
 
@@ -39,12 +68,17 @@
 
 | 情况 | 结论 |
 |---|---|
-| 词典例句里出现了同样的词对（哪怕换了人称时态） | 通过，把例句原文抄进台账 |
-| 词典搭配栏列出了这个名词/介词位置 | 通过 |
-| 词典只有词条、没有相关例句，但 Ngram 或 SKELL 显示常见 | 通过，来源写语料库 |
-| 只有翻译工具给我这个说法 | 不算，改写 |
-| Ngram 平在零点、SKELL 也没有 | 判定为假，改写 |
-| 词典说"A 才这么用"，而我写的是 B | 判定为假，改写 |
+| A 级：词典例句里出现了同样的词对（哪怕换了人称时态） | 通过，把例句原文抄进台账 |
+| A 级：词典搭配栏列出了这个名词/介词位置 | 通过 |
+| B 级：剑桥雅思真题/官方范文/官方备考材料里抄到了同结构原句，且语域对得上 | **通过**，抄原句，`source` 写清是哪一本哪一节 + 链接 |
+| B 级：只在书面范文里找到，却要用来支撑口语对白 | 不作数，换 C 级口语语料或改写 |
+| C 级：Ngram / SKELL / Tatoeba / 报刊原文显示常见 | 通过，`source` 写语料库或报刊名 |
+| A 级只有词条无例句，但 B 或 C 级有真实用例 | 通过（这正是放宽的意义） |
+| 只有 D 级（翻译工具、同义词站、模型印象）给我这个说法 | 不算，改写 |
+| A、B、C 三级都查不到 | 判定为假，改写 |
+| 词典说"A 才这么用"，而我写的是 B，且 B 也没有真实用例 | 判定为假，改写 |
+
+**关键：A 级查不到 ≠ 错。** 只有 B、C 也一起查空，才是错。反过来说，A 级查得到也不代表这句就自然——那是 `check_naturalness.py` 和下面的清单管的事。
 
 **台账只收带依据的结论。** 没有 `evidence`（例句原文）和 `source`（地址或词条名）的"我觉得可以"会被直接拒收——记不进去，覆盖率上不去，`--strict` 过不了，产物就生成不出来。这是故意的。
 
@@ -58,15 +92,16 @@
 4. **要加解释才说得通** —— 需要"这里其实是指……"才能讲清的搭配，基本就是编的。
 5. **Ngram 平线、SKELL 查不到** —— 语料里没人说过。
 
-## 查不到依据怎么办
+## 查不到词典依据怎么办
 
 按这个顺序退，**不许硬上**：
 
+0. **先别改句子**——去 B 级（剑桥雅思真题/官方范文/官方备考材料）和 C 级（语料库、报刊、Tatoeba）找真实用例。词典没收录、真实语料里却在用，这是最常见的情况，尤其雅思和报刊语料。找到了就直接通过，别为了迁就词典把好句子改坏。
 1. **改句子**，让目标词落到它真正的句型里（`expel him` → `expel him from the site`）；
 2. **换义项**，用这个词另一个有例句支撑的用法；
 3. **换词**，实在套不进去就换个目标词，宁可少一个词，也不给学习者一个错搭配。
 
-查不到依据的搭配，一律不许进成品，也不许在交付里写"搭配已核对"。
+三级都查空的搭配，一律不许进成品，也不许在交付里写"搭配已核对"。
 
 ## 复核留痕：导出 → 填 → 回写
 
@@ -77,7 +112,9 @@
 python <skill>/scripts/check_collocations.py SPEC --pending pending.json
 
 # 2. 逐条联网核对，在 pending.json 里填 confirm / evidence / source
-#    confirm = "ok"  → 这个用法成立，把词典例句原文填进 evidence，地址填进 source
+#    confirm = "ok"  → 这个用法成立，把依据原句原文填进 evidence（词典例句 / 雅思范文原句 / 语料库实例都行）
+#                      source 填地址，B 级要连"哪本书哪一节"一起写，如
+#                      "Cambridge IELTS 14 GT Test 2 examiner model answer · https://..."
 #    confirm = "bad" → 这个用法不成立，改写句子
 #    可选：手填 ok / bad 覆盖自动生成的用法片段（如 disorder 的关键在 left ... in disorder）
 
@@ -110,5 +147,6 @@ python <skill>/scripts/check_collocations.py --record pending.json
 | shops went bare | 货架空了说 shelves were bare | the shelves went bare |
 | honourable politics | honourable 修人或行为，不修领域名词 | Would you call that honourable? |
 | a merry ending | 固定说法是 happy ending，merry 只搭 Christmas / mood | the whole town was merry |
+| **词典例句没收录就断定"不能这么写"** | 词典是抽样，不是全集。`reverse the losses`、`propose a plan` 这类说法雅思与报刊里都在用，因为词条例句没列就判死，是把自然句改坏 | 先查 B/C 级真实语料，再判 |
 
 这张表每次遇到新坑就加一行——它是这套材料最值钱的部分，比任何规则都具体。

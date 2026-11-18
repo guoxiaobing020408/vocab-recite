@@ -124,17 +124,31 @@ def phrase_regex(tokens: list[str]) -> str:
 
 
 def query_links(word: str, tokens: list[str]) -> dict:
-    """复核要查什么，直接给成可点的地址，省掉人工拼 URL 的功夫。"""
+    """复核要查什么，直接给成可点的地址，省掉人工拼 URL 的功夫。
+
+    cambridge/oxford/longman/collins 是 A 级词典；ludwig/mwsent/ielts/bing 是 B 级真实语料
+    （Ludwig 收 NYT/Guardian/Economist 原句、MW 的 Recent Examples 收当日报刊、
+    精确短语 + ielts 检索剑桥雅思真题与官方范文）；skell/ngram/tatoeba 是 C 级语料库。
+    A 级查不到不等于错——去 B、C 级抄到原句一样算通过。
+    """
     w = quote_plus(word.lower())
-    phrase = quote_plus(" ".join(tokens).lower() or word.lower())
+    phrase_txt = " ".join(tokens).lower() or word.lower()
+    phrase = quote_plus(phrase_txt)
+    slug = "+".join(phrase_txt.split())
+    exact = quote_plus(f'"{phrase_txt}"')
     return {
         "cambridge": f"https://dictionary.cambridge.org/dictionary/english/{w}",
         "oxford": f"https://www.oxfordlearnersdictionaries.com/definition/english/{w}",
         "longman": f"https://www.ldoceonline.com/dictionary/{w}",
         "collins": f"https://www.collinsdictionary.com/dictionary/english/{w}",
+        "ludwig": f"https://ludwig.guru/s/{slug}",
+        "mwsent": f"https://www.merriam-webster.com/sentences/{w}",
+        "ielts": f"https://www.bing.com/search?q={exact}+ielts",
+        "bing": f"https://www.bing.com/search?q={exact}",
         "skell": f"https://skell.sketchengine.eu/#result?f=conc&q={phrase}&l=en",
         "ngram": (f"https://books.google.com/ngrams/graph?content={phrase}"
                   f"&year_start=1990&year_end=2019&corpus=en-2019&smoothing=3"),
+        "tatoeba": f"https://tatoeba.org/en/sentences/search?query={phrase}&from=eng",
     }
 
 
@@ -274,8 +288,11 @@ def build_pending(report: dict, spec_path: Path) -> dict:
         "spec": str(spec_path),
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
         "how_to": ("先看 candidates：本地词典缓存里已经命中的例句，紧邻命中（strength=tight）"
-                   "抄进 evidence 即可；只有 loose 或空，才去开 queries 里的词典页。"
-                   "确认可用填 confirm=ok，evidence 抄例句原文、source 填地址；"
+                   "抄进 evidence 即可。没命中不代表错——打开 queries 里的 ielts / bing "
+                   "抄一条真实原句（剑桥雅思真题、官方范文、报刊）同样算通过，只有 "
+                   "skell / tatoeba / ngram 也查空才判假。"
+                   "确认可用填 confirm=ok，evidence 抄原句原文、source 填地址"
+                   "（B 级要写清哪本书哪一节）；"
                    "不行就填 confirm=bad 并改写句子。填完用 --record 回写台账。"),
         "items": items,
     }

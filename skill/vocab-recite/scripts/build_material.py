@@ -208,15 +208,15 @@ def to_html(spec: dict, table: dict) -> str:
   .who {{ display: inline-block; font-size: 7.9pt; font-weight: 700; letter-spacing: .4px; border-radius: 8px; padding: 0 8px; margin: 2px 0 1px 0; }}
   .who.a {{ background: #fbeee2; color: #a2521f; }}
   .who.b {{ background: #e6eff9; color: #1d3a5f; }}
-  .gl {{ background: #fff8ef; border-left: 3px solid #f0c48d; border-radius: 4px; padding: 2px 8px; margin: 0 0 3px 0; font-size: 8.2pt; color: #7b5a3a; line-height: 1.55; }}
+  .gl {{ background: #fff8ef; border-left: 3px solid #f0c48d; border-radius: 4px; padding: 2px 8px; margin: 0 0 3px 0; font-size: 8.2pt; color: #7b5a3a; line-height: 1.55; break-inside: avoid; page-break-inside: avoid; }}
   .gl b {{ color: #a8501c; }}
   .gl .ph {{ color: #b98a5e; }}
   .gl .note {{ color: #9c8a78; }}
-  .tr {{ font-size: 9.1pt; color: #5b6470; background: #fafbfc; border-left: 3px solid #dbe4ee; border-radius: 4px; padding: 4px 9px; margin: 0 0 6px 0; line-height: 1.55; }}
+  .tr {{ font-size: 9.1pt; color: #5b6470; background: #fafbfc; border-left: 3px solid #dbe4ee; border-radius: 4px; padding: 4px 9px; margin: 0 0 6px 0; line-height: 1.55; break-inside: avoid; page-break-inside: avoid; }}
   h2 {{ font-size: 10.6pt; color: #1d3a5f; margin: 8px 0 4px 0; border-left: 5px solid #1d3a5f; padding-left: 9px; }}
   ol.plan {{ margin: 3px 0 0 0; padding-left: 19px; font-size: 9pt; line-height: 1.5; }}
   ol.plan li {{ margin-bottom: 2px; }}
-  .chain {{ background: #1d3a5f; color: #ffd9b8; border-radius: 8px; padding: 6px 11px; font-size: 8pt; text-align: center; line-height: 1.6; margin-top: 7px; }}
+  .chain {{ background: #1d3a5f; color: #ffd9b8; border-radius: 8px; padding: 6px 11px; font-size: 8pt; text-align: center; line-height: 1.6; margin-top: 7px; break-inside: avoid; page-break-inside: avoid; }}
   footer {{ margin-top: 6px; font-size: 7.8pt; color: #9ca3af; text-align: center; }}
 </style>
 </head>

@@ -2833,6 +2833,66 @@
       "source": "https://dictionary.cambridge.org/dictionary/english/applaud",
       "sentence": "When we reopened last month, the whole street came out to applaud us.",
       "date": "2026-11-18"
+    },
+    {
+      "word": "propose",
+      "status": "confirmed",
+      "ok": [
+        "proposed\\s+to\\s+reverse"
+      ],
+      "bad": [],
+      "evidence": "He is proposing to reduce the government's inflation target from 2.5% to 2%.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/propose",
+      "sentence": "So we proposed to reverse the decline within six months.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "execute",
+      "status": "confirmed",
+      "ok": [
+        "executed\\s+the\\s+plan"
+      ],
+      "bad": [],
+      "evidence": "Now that we have approval, we can go ahead and execute the plan.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/execute",
+      "sentence": "But we executed the plan step by step, without missing a day.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "weave",
+      "status": "confirmed",
+      "ok": [
+        "weave\\s+every\\s+voice\\s+into"
+      ],
+      "bad": [],
+      "evidence": "He weaves close, detailed analyses of several different linguistic phenomena into a book that coheres tightly.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/weave",
+      "sentence": "We learned to weave every voice into the decisions we made.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "recreation",
+      "status": "confirmed",
+      "ok": [
+        "recreation\\s+area"
+      ],
+      "bad": [],
+      "evidence": "a recreation area/centre",
+      "source": "https://dictionary.cambridge.org/dictionary/english/recreation",
+      "sentence": "We even set up a small recreation area for the staff.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "propose",
+      "status": "confirmed",
+      "ok": [
+        "proposed\\s+a\\s+plan"
+      ],
+      "bad": [],
+      "evidence": "The mayor proposed a plan for a new bridge.",
+      "source": "Merriam-Webster s.v. propose（词条例句）；另 Ludwig 精确检索 60 条报刊原句，如 NYT 2001-08-05 “an attempt to propose a plan that voters would reject” · https://www.merriam-webster.com/dictionary/propose",
+      "sentence": "So we proposed a plan to reverse the decline within six months.",
+      "date": "2026-11-18"
     }
   ]
 }

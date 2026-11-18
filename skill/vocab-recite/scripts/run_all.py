@@ -151,6 +151,27 @@ def main() -> int:
         info = json.loads(bal_stdout)
         report["balance"] = {k: info.get(k) for k in ("total", "counts", "shares", "balanced", "ideal")}
 
+    # 自然度：搭配对不代表句子像人话。语序、从句堆叠、悬垂结构能机器判的，先卡住
+    nat_rc, nat_stdout = run_inproc("check_naturalness", [str(spec), "--json", "--strict"])
+    if nat_rc != 0:
+        try:
+            nat = json.loads(nat_stdout)
+        except json.JSONDecodeError:
+            nat = {}
+        problems = [f"第{f['line']}句 [{f['rule']}] {f['message']}｜{f['sentence']}｜改法：{f['fix']}"
+                    for f in nat.get("findings", []) if f["severity"] == "error"]
+        print(json.dumps({
+            "ok": False,
+            "stopped_at": "naturalness",
+            "score": nat.get("score"),
+            "message": "自然度没过：句子读起来不像人话，未生成任何产物。按 problems 逐句改写后重跑。",
+            "problems": problems or [nat_stdout[-600:]],
+        }, ensure_ascii=False, indent=2))
+        return 7
+    if nat_stdout.strip().startswith("{"):
+        nat = json.loads(nat_stdout)
+        report["naturalness"] = {k: nat.get(k) for k in ("score", "errors", "warnings", "stats")}
+
     build_args = [str(spec), "--out", str(out)]
     if args.pdf:
         build_args.append("--pdf")
