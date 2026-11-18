@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 # 比特率表（kbps），索引取自帧头第 3 字节高 4 位
@@ -145,7 +146,9 @@ def main() -> int:
         print(json.dumps({"ok": False, "error": f"解析 {probe.name} 帧头失败：{exc}"}, ensure_ascii=False))
         return 3
 
-    results = [build_level(spec, lv, out, fmt) for lv in levels]
+    # 各档拼接彼此独立（都只读分句音频、各写各的整档文件），并行拼，档多时明显更快
+    with ThreadPoolExecutor(max_workers=len(levels) or 1) as pool:
+        results = list(pool.map(lambda lv: build_level(spec, lv, out, fmt), levels))
     failed = [r for r in results if not r["ok"]]
     payload = {
         "ok": not failed,

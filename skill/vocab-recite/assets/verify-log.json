@@ -2365,6 +2365,474 @@
       "source": "Cambridge: inspiration",
       "sentence": "The lake now fascinates visitors who once came only to photograph mud. If we keep investing in people, we will reap the rewards, and our story is an inspiration to struggling towns everywhere.",
       "date": "2026-11-17"
+    },
+    {
+      "word": "submerge",
+      "status": "confirmed",
+      "ok": [
+        "submerged in"
+      ],
+      "bad": [],
+      "evidence": "She has submerged her identity in the role of photographer's wife and muse.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/submerge",
+      "sentence": "How could I forget? One terrible winter, and we were almost submerged in debt.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "insane",
+      "status": "confirmed",
+      "ok": [
+        "looked insane"
+      ],
+      "bad": [],
+      "evidence": "The prices here are insane.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/insane",
+      "sentence": "The numbers looked insane. Every morning I braced for a total collapse.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "collapse",
+      "status": "confirmed",
+      "ok": [
+        "total collapse"
+      ],
+      "bad": [],
+      "evidence": "After years of frustration and intense hard work, he suffered a total collapse.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/collapse",
+      "sentence": "The numbers looked insane. Every morning I braced for a total collapse.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "underlying",
+      "status": "confirmed",
+      "ok": [
+        "underlying cause"
+      ],
+      "bad": [],
+      "evidence": "It is important to look at all the underlying causes of the conflict.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/underlying",
+      "sentence": "But the underlying cause was never the weather. It was something far more subtle.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "subtle",
+      "status": "confirmed",
+      "ok": [
+        "subtle"
+      ],
+      "bad": [],
+      "evidence": "There is a subtle difference between these two plans.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/subtle",
+      "sentence": "But the underlying cause was never the weather. It was something far more subtle.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "presumably",
+      "status": "confirmed",
+      "ok": [
+        "presumably"
+      ],
+      "bad": [],
+      "evidence": "Presumably he just forgot to send the letter.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/presumably",
+      "sentence": "And the accounts — presumably our old bookkeeper knew exactly what he was doing.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "competent",
+      "status": "confirmed",
+      "ok": [
+        "competent enough"
+      ],
+      "bad": [],
+      "evidence": "I wouldn't say he was brilliant but he is competent at his job.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/competent",
+      "sentence": "And once he left, no one still there was competent enough to check the books.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "diagnose",
+      "status": "confirmed",
+      "ok": [
+        "diagnose the problem"
+      ],
+      "bad": [],
+      "evidence": "The electrician has diagnosed a fault in the wiring.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/diagnose",
+      "sentence": "So we called in an auditor, and he managed to diagnose the problem in one afternoon.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "shallow",
+      "status": "confirmed",
+      "ok": [
+        "shallow understanding"
+      ],
+      "bad": [],
+      "evidence": "Reviewers called the book lightweight, shallow, and simplistic.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/shallow",
+      "sentence": "A shallow understanding would have missed it, but he dug until he uncovered the truth.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "uncover",
+      "status": "confirmed",
+      "ok": [
+        "uncovered the truth"
+      ],
+      "bad": [],
+      "evidence": "It's the press's responsibility to uncover the truth.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/uncover",
+      "sentence": "A shallow understanding would have missed it, but he dug until he uncovered the truth.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "manipulate",
+      "status": "confirmed",
+      "ok": [
+        "manipulate the records"
+      ],
+      "bad": [],
+      "evidence": "The opposition leader accused government ministers of manipulating the statistics to suit themselves.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/manipulate",
+      "sentence": "It turned out our old manager had been trying to manipulate the records for months.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "spite",
+      "status": "confirmed",
+      "ok": [
+        "in spite of"
+      ],
+      "bad": [],
+      "evidence": "In spite of his injury, Ricardo will play in Saturday's match.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/spite",
+      "sentence": "In spite of the shock, I felt no anger — only a deep sorrow.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "sorrow",
+      "status": "confirmed",
+      "ok": [
+        "deep sorrow"
+      ],
+      "bad": [],
+      "evidence": "The sorrow she felt at the death of her husband was almost too much to bear.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/sorrow",
+      "sentence": "In spite of the shock, I felt no anger — only a deep sorrow.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "resign",
+      "status": "confirmed",
+      "ok": [
+        "resign"
+      ],
+      "bad": [],
+      "evidence": "He resigned from the company in order to take a more challenging job.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/resign",
+      "sentence": "I nearly decided to resign that very day. The barrier to recovery felt too high.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "barrier",
+      "status": "confirmed",
+      "ok": [
+        "barrier to"
+      ],
+      "bad": [],
+      "evidence": "Shyness is one of the biggest barriers to making friends.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/barrier",
+      "sentence": "I nearly decided to resign that very day. The barrier to recovery felt too high.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "invaluable",
+      "status": "confirmed",
+      "ok": [
+        "invaluable advice"
+      ],
+      "bad": [],
+      "evidence": "I'm so grateful for your advice - it has been invaluable to me.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/invaluable",
+      "sentence": "But the auditor left us one piece of invaluable advice: cut the waste, never the people.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "dictate",
+      "status": "confirmed",
+      "ok": [
+        "dictate the terms"
+      ],
+      "bad": [],
+      "evidence": "The UN will dictate the terms of troop withdrawal from the region.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/dictate",
+      "sentence": "He laid out each next step so clearly, it was like he could dictate the terms of our recovery.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "sufficient",
+      "status": "confirmed",
+      "ok": [
+        "sufficient confidence"
+      ],
+      "bad": [],
+      "evidence": "It was thought that he'd committed the crime but there wasn't sufficient evidence to convict him.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/sufficient",
+      "sentence": "That gave us sufficient confidence, and I had absolute faith in his plan, to try once more.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "absolute",
+      "status": "confirmed",
+      "ok": [
+        "absolute faith"
+      ],
+      "bad": [],
+      "evidence": "I have absolute faith in her judgment.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/absolute",
+      "sentence": "That gave us sufficient confidence, and I had absolute faith in his plan, to try once more.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "propose",
+      "status": "confirmed",
+      "ok": [
+        "proposed a strict plan"
+      ],
+      "bad": [],
+      "evidence": "She proposed a boycott of the meeting.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/propose",
+      "sentence": "So we proposed a strict plan to reverse the decline within six months.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "reverse",
+      "status": "confirmed",
+      "ok": [
+        "reverse the decline"
+      ],
+      "bad": [],
+      "evidence": "The new manager hoped to reverse the decline in the company's fortunes.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/reverse",
+      "sentence": "So we proposed a strict plan to reverse the decline within six months.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "intensive",
+      "status": "confirmed",
+      "ok": [
+        "intensive review"
+      ],
+      "bad": [],
+      "evidence": "an intensive course in English",
+      "source": "https://dictionary.cambridge.org/dictionary/english/intensive",
+      "sentence": "It began with an intensive review: every unnecessary expense had to go.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "expense",
+      "status": "confirmed",
+      "ok": [
+        "unnecessary expense"
+      ],
+      "bad": [],
+      "evidence": "Money can be moved into the account without the unnecessary expense of being converted into sterling.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/expense",
+      "sentence": "It began with an intensive review: every unnecessary expense had to go.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "intensify",
+      "status": "confirmed",
+      "ok": [
+        "intensify"
+      ],
+      "bad": [],
+      "evidence": "Fighting around the capital has intensified in the last few hours.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/intensify",
+      "sentence": "The pressure began to intensify when winter returned and sales fell again.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "acute",
+      "status": "confirmed",
+      "ok": [
+        "acute cash shortage"
+      ],
+      "bad": [],
+      "evidence": "The area has an acute water shortage.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/acute",
+      "sentence": "That cold season brought an acute cash shortage — one more bad week and it was over.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "execute",
+      "status": "confirmed",
+      "ok": [
+        "executed each step"
+      ],
+      "bad": [],
+      "evidence": "Now that we have approval, we can go ahead and execute the plan.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/execute",
+      "sentence": "But we executed each step, from the menu to the rota, without missing a single day.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "circulate",
+      "status": "confirmed",
+      "ok": [
+        "circulate"
+      ],
+      "bad": [],
+      "evidence": "News of her retirement quickly circulated around the office.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/circulate",
+      "sentence": "Slowly, word began to circulate that the cafe was coming back to life.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "spur",
+      "status": "confirmed",
+      "ok": [
+        "spurred us to"
+      ],
+      "bad": [],
+      "evidence": "Spurred (on) by her early success, she went on to write four more novels in rapid succession.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/spur",
+      "sentence": "That scare only spurred us to work even harder the next day.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "resume",
+      "status": "confirmed",
+      "ok": [
+        "resumed work"
+      ],
+      "bad": [],
+      "evidence": "The company expects to resume production of the vehicle again after a two-month hiatus.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/resume",
+      "sentence": "We resumed work before sunrise and kept going long past midnight.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "undergo",
+      "status": "confirmed",
+      "ok": [
+        "undergo a real change"
+      ],
+      "bad": [],
+      "evidence": "Marriage patterns have undergone an extraordinary change in the past 25 years or so.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/undergo",
+      "sentence": "Over the next few months, the whole cafe would undergo a real change.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "disposal",
+      "status": "confirmed",
+      "ok": [
+        "at the disposal of"
+      ],
+      "bad": [],
+      "evidence": "I would take you if I could, but I don't have a car at my disposal this week.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/disposal",
+      "sentence": "We put every spare hour and every last coin at the disposal of the whole team.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "surplus",
+      "status": "confirmed",
+      "ok": [
+        "small surplus"
+      ],
+      "bad": [],
+      "evidence": "We are unlikely to produce any surplus this year.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/surplus",
+      "sentence": "By spring we had a small surplus in the bank instead of a loss.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "withstand",
+      "status": "confirmed",
+      "ok": [
+        "withstand real pressure"
+      ],
+      "bad": [],
+      "evidence": "Coaches have to be tough to withstand the constant pressure to win.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/withstand",
+      "sentence": "And at last the cafe could withstand real pressure without panic.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "weave",
+      "status": "confirmed",
+      "ok": [
+        "weave every person into"
+      ],
+      "bad": [],
+      "evidence": "He weaves close, detailed analyses of several different linguistic phenomena into a book that coheres tightly.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/weave",
+      "sentence": "We learned to weave every person into each decision we made.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "insight",
+      "status": "confirmed",
+      "ok": [
+        "the real insight"
+      ],
+      "bad": [],
+      "evidence": "It was an interesting book, full of fascinating insights into human relationships.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/insight",
+      "sentence": "That was the real insight — no single person can carry it all alone.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "recreation",
+      "status": "confirmed",
+      "ok": [
+        "recreation fund"
+      ],
+      "bad": [],
+      "evidence": "recreation facilities",
+      "source": "https://dictionary.cambridge.org/dictionary/english/recreation",
+      "sentence": "We even started a small recreation fund, something we had never afforded before.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "cherish",
+      "status": "confirmed",
+      "ok": [
+        "cherish every regular"
+      ],
+      "bad": [],
+      "evidence": "Although I cherish my children, I do allow them their independence.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/cherish",
+      "sentence": "Now we cherish every regular customer, because they carried us back.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "vary",
+      "status": "confirmed",
+      "ok": [
+        "vary from month to month"
+      ],
+      "bad": [],
+      "evidence": "The value of stocks will vary from month to month.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/vary",
+      "sentence": "Our sales still vary from month to month, but the fear is truly gone.",
+      "date": "2026-11-18"
+    },
+    {
+      "word": "applaud",
+      "status": "confirmed",
+      "ok": [
+        "applaud us"
+      ],
+      "bad": [],
+      "evidence": "The audience loved her performance and applauded her, whooping and whistling.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/applaud",
+      "sentence": "When we reopened last month, the whole street came out to applaud us.",
+      "date": "2026-11-18"
     }
   ]
 }

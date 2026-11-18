@@ -54,6 +54,29 @@ def launch(script: str, *args: str) -> subprocess.Popen:
     )
 
 
+def run_inproc(module: str, argv: list[str]) -> tuple[int, str]:
+    """在当前进程里直接执行某个脚本的 main，省掉一次 Python 启动。
+
+    这个环境每次启动 Python 都要加载 WorkBuddy 注入的 sitecustomize（约 1.1 秒），
+    能就地跑的小步骤就别再开子进程。捕获它的 stdout，保持与子进程一致的报告口径。
+    """
+    if str(SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS))
+    import contextlib
+    import importlib
+    import io
+    mod = importlib.import_module(module)
+    old_argv = sys.argv
+    sys.argv = [module + ".py", *argv]
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = mod.main()
+    finally:
+        sys.argv = old_argv
+    return rc, buf.getvalue()
+
+
 def finish(proc: subprocess.Popen, label: str, since: float) -> dict:
     out, err = proc.communicate()
     return {"step": label, "returncode": proc.returncode, "seconds": round(time.time() - since, 1),
@@ -79,18 +102,20 @@ def main() -> int:
     started = time.time()
     report: dict = {"ok": True, "steps": []}
 
-    # 搭配复核与目标词分布是两个互不依赖的纯静态检查，并行跑，省一个来回
-    gate_proc = launch("check_collocations.py", str(spec), "--json", "--strict")
-    bal_proc = launch("check_balance.py", str(spec), "--strict", "--json")
-    gate_stdout, _ = gate_proc.communicate()
-    bal_stdout, bal_stderr = bal_proc.communicate()
+    # 搭配复核与目标词分布都是纯静态检查，就地在本进程跑（省两次 Python 启动）。
+    # 复核不过就没必要再算分布，串行反而省下第二次的开销。
+    gate_rc, gate_stdout = run_inproc("check_collocations", [str(spec), "--json", "--strict"])
+    if gate_rc == 0:
+        bal_rc, bal_stdout = run_inproc("check_balance", [str(spec), "--strict", "--json"])
+    else:
+        bal_rc, bal_stdout = 0, ""
 
     # 搭配复核：有假搭配、或有词没做过复核，就地停下，不生成半成品
     try:
         gate_report = json.loads(gate_stdout)
     except json.JSONDecodeError:
         gate_report = None
-    if gate_proc.returncode != 0:
+    if gate_rc != 0:
         results = (gate_report or {}).get("results", [])
         fails = [f"{r['word']}：{r['why']}｜应落在 {r.get('slot', '')}"
                  for r in results if r["verdict"] == "fail"]
@@ -110,7 +135,7 @@ def main() -> int:
             report["collocation_review"] = reviews
 
     # 目标词分布：全堆在一方等于一半没学，先卡住
-    if bal_proc.returncode != 0:
+    if bal_rc != 0:
         try:
             info = json.loads(bal_stdout)
         except json.JSONDecodeError:
@@ -119,7 +144,7 @@ def main() -> int:
             "ok": False,
             "stopped_at": "balance",
             "message": "目标词在说话人之间分布失衡，未生成任何产物。让双方都是亲历者、各自讲自己那部分，提问方的台词里也能放目标词。",
-            "problems": info.get("problems") or [bal_stdout[-500:], bal_stderr[-300:]],
+            "problems": info.get("problems") or [bal_stdout[-500:]],
         }, ensure_ascii=False, indent=2))
         return 6
     if bal_stdout.strip().startswith("{"):
@@ -175,30 +200,24 @@ def main() -> int:
                 report["layout"] = {"pages": info.get("pages"), "limit": info.get("limit"),
                                     "problems": info.get("problems") or []}
 
-    mark = time.time()
-    pack = launch("pack_player.py", str(spec), "--audio", str(out), "--out", str(out))
-    # 每档拼一整段 MP3，给不支持脚本的环境（iPad、车机、U 盘）兜底。
-    # 打包网页与拼接音频互不依赖，并行跑省掉一半等待。
-    merge = launch("merge_audio.py", str(spec), "--out", str(out))
+    # 后处理三个脚本单跑都在 1.5 秒内，就地在本进程串行跑，
+    # 省掉三次 Python 启动（每次含 sitecustomize 约 1.3 秒），比"各自开子进程再并行"更短。
+    for step_name, module, argv in [
+        ("pack", "pack_player", [str(spec), "--audio", str(out), "--out", str(out)]),
+        ("merge", "merge_audio", [str(spec), "--out", str(out)]),
+    ]:
+        step_mark = time.time()
+        rc, out_s = run_inproc(module, argv)
+        report["steps"].append({"step": step_name, "returncode": rc,
+                                "seconds": round(time.time() - step_mark, 1), "tail": out_s.strip()[-600:]})
 
-    collected = {}
-    waiters = [
-        threading.Thread(target=lambda: collected.__setitem__("pack", finish(pack, "pack", mark))),
-        threading.Thread(target=lambda: collected.__setitem__("merge", finish(merge, "merge", mark))),
-    ]
-    for worker in waiters:
-        worker.start()
-    for worker in waiters:
-        worker.join()
-    report["steps"] += [collected["pack"], collected["merge"]]
-
-    # 跨篇生词库：单篇学完就散，词库负责把词叫回来复习
     if not args.no_library:
-        root = args.library_root or spec.parent.parent
-        mark = time.time()
-        library = launch("build_library.py", "--root", str(root))
-        report["steps"].append(finish(library, "library", mark))
-        report["library_dir"] = str((root / "library").resolve())
+        lib_root = args.library_root or spec.parent.parent
+        lib_mark = time.time()
+        lib_rc, lib_out = run_inproc("build_library", ["--root", str(lib_root)])
+        report["steps"].append({"step": "library", "returncode": lib_rc,
+                                "seconds": round(time.time() - lib_mark, 1), "tail": lib_out.strip()[-600:]})
+        report["library_dir"] = str((lib_root / "library").resolve())
 
     for step in report["steps"]:
         if step["returncode"] != 0:

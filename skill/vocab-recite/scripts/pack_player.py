@@ -12,6 +12,7 @@ import base64
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z']*")
@@ -78,6 +79,20 @@ def plain(line: str) -> str:
     return MARK_RE.sub(lambda m: m.group(1), line)
 
 
+def _mime_of(fname: str) -> str:
+    ext = fname.lower().rsplit(".", 1)[-1] if "." in fname else ""
+    return {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
+            "webp": "image/webp", "gif": "image/gif",
+            "svg": "image/svg+xml"}.get(ext, "image/jpeg")
+
+
+def _read_b64(path: Path, mime: str) -> str:
+    """读文件并转 data URI；文件不存在返回空串。"""
+    if not path.exists():
+        return ""
+    return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
+
+
 def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]:
     levels = spec.get("levels") or DEFAULT_LEVELS
     wpm_path = audio_dir / "wpm.json"
@@ -87,8 +102,25 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
         level["pause"] = level.get("pause_ms", 600)
 
     table = {item["w"].lower(): item for item in spec["words"]}
-    missing = []
+    images = spec.get("images") or {}
 
+    # 打包的主要耗时是 300+ 个音频/图片逐个读盘 + base64，串行做很慢。
+    # 先把要内嵌的文件全列出来，用线程池一次并行读完（IO 与编码都释放 GIL），再组装。
+    jobs: dict[tuple, tuple[Path, str]] = {}
+    for index, line in enumerate(spec["lines"], start=1):
+        for level in levels:
+            jobs[("line", index, level["code"])] = (
+                audio_dir / f"l{index:02d}_{line['who']}_{level['code']}.mp3", "audio/mpeg")
+    for word in table:
+        jobs[("word", word)] = (audio_dir / "words" / (word.replace("'", "_") + ".mp3"), "audio/mpeg")
+    for stem, fname in images.items():
+        jobs[("img", stem.lower())] = (audio_dir / "img" / fname, _mime_of(fname))
+
+    keys = list(jobs)
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        built = dict(zip(keys, pool.map(lambda k: _read_b64(*jobs[k]), keys)))
+
+    missing: list[str] = []
     lines = []
     for index, line in enumerate(spec["lines"], start=1):
         speaker = spec["speakers"][line["who"]]
@@ -100,30 +132,17 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
             "cn": line.get("cn", ""),
         }
         for level in levels:
-            path = audio_dir / f"l{index:02d}_{line['who']}_{level['code']}.mp3"
-            if path.exists():
-                item[level["code"]] = "data:audio/mpeg;base64," + base64.b64encode(path.read_bytes()).decode()
-            else:
-                missing.append(path.name)
-                item[level["code"]] = ""
+            uri = built.get(("line", index, level["code"]), "")
+            item[level["code"]] = uri
+            if not uri:
+                missing.append(f"l{index:02d}_{line['who']}_{level['code']}.mp3")
         lines.append(item)
 
-    word_audio = {}
-    for word in table:
-        path = audio_dir / "words" / (word.replace("'", "_") + ".mp3")
-        if path.exists():
-            word_audio[word] = "data:audio/mpeg;base64," + base64.b64encode(path.read_bytes()).decode()
+    word_audio = {w: built[("word", w)] for w in table if built.get(("word", w))}
 
-    # 词义配图：spec.images 是 {词干: 文件名}，图放 out/img/ 下，内嵌后挂到能还原到该词干的词条上。
-    art_uri = {}
-    for stem, fname in (spec.get("images") or {}).items():
-        path = audio_dir / "img" / fname
-        if path.exists():
-            ext = fname.lower().rsplit(".", 1)[-1] if "." in fname else ""
-            mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
-                    "webp": "image/webp", "gif": "image/gif",
-                    "svg": "image/svg+xml"}.get(ext, "image/jpeg")
-            art_uri[stem.lower()] = "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
+    # 词义配图：spec.images 是 {词干: 文件名}，内嵌后挂到能还原到该词干的词条上。
+    art_uri = {stem.lower(): built.get(("img", stem.lower()), "") for stem in images}
+    art_uri = {k: v for k, v in art_uri.items() if v}
     if art_uri:
         for key, item in table.items():
             for cand in lemmas(key):

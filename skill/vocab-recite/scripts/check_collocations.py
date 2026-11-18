@@ -245,13 +245,17 @@ def cached_candidates(word: str, tokens: list[str]) -> list[dict]:
 
 def build_pending(report: dict, spec_path: Path) -> dict:
     """待复核清单：只列还没有本人结论的词，附上查询地址和待填字段。"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    todo = [r for r in report["results"]
+            if not (r["ledger"] and r["verdict"] == "pass") and r["verdict"] != "fail"]
+    tokens_list = [usage_phrase(r["word"], r["sentence"]) for r in todo]
+    # 候选例句要解析每个词的本地词典页，按词并行，词多时不再逐个串行累加
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        cands = list(pool.map(lambda rt: cached_candidates(rt[0], rt[1]),
+                              zip([r["word"] for r in todo], tokens_list)))
     items = []
-    for r in report["results"]:
-        if r["ledger"] and r["verdict"] == "pass":
-            continue
-        if r["verdict"] == "fail":
-            continue
-        tokens = usage_phrase(r["word"], r["sentence"])
+    for r, tokens, cand in zip(todo, tokens_list, cands):
         items.append({
             "word": r["word"],
             "sentence": r["sentence"],
@@ -259,7 +263,7 @@ def build_pending(report: dict, spec_path: Path) -> dict:
             "why": r["why"],
             "queries": query_links(r["word"], tokens),
             "auto_ok": [phrase_regex(tokens)] if tokens else [],
-            "candidates": cached_candidates(r["word"], tokens),
+            "candidates": cand,
             "confirm": "",
             "evidence": "",
             "source": "",
