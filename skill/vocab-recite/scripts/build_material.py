@@ -251,7 +251,13 @@ def to_html(spec: dict, table: dict) -> str:
 def print_pdf(browser: str, page: Path, target: Path) -> tuple[bool, str]:
     page = page.resolve()
     target = target.resolve()
+    # 复用固定 profile：Edge 首次冷启动要建 profile（十几秒），复用后热启动只需几秒。
+    # 放在 .cache 下，不随仓库走；多个材料串行生成时共享同一个 profile 即可。
+    profile = Path(__file__).resolve().parent.parent / ".cache" / "edge-profile"
+    profile.mkdir(parents=True, exist_ok=True)
     cmd = [browser, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+           f"--user-data-dir={profile}",
+           "--no-first-run", "--no-default-browser-check", "--disable-extensions",
            f"--print-to-pdf={target}", page.as_uri()]
     try:
         done = subprocess.run(cmd, capture_output=True, timeout=120)
@@ -312,8 +318,13 @@ def main() -> int:
     old_html = html_path.read_text(encoding="utf-8") if html_path.exists() else None
     old_html_mtime = html_path.stat().st_mtime if html_path.exists() else 0.0
 
-    md_path.write_text(new_md, encoding="utf-8")
-    html_path.write_text(new_html, encoding="utf-8")
+    # 内容没变就不重写：保持 mtime 稳定，否则每次跑都把 HTML 的 mtime 推新，
+    # 导致下面 pdf_fresh 判断失效、PDF 每隔一次就被迫重新生成（白白多花二十秒）
+    if old_html != new_html:
+        html_path.write_text(new_html, encoding="utf-8")
+    old_md = md_path.read_text(encoding="utf-8") if md_path.exists() else None
+    if old_md != new_md:
+        md_path.write_text(new_md, encoding="utf-8")
 
     result = {
         "ok": True,

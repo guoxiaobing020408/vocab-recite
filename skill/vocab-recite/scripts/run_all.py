@@ -79,16 +79,18 @@ def main() -> int:
     started = time.time()
     report: dict = {"ok": True, "steps": []}
 
+    # 搭配复核与目标词分布是两个互不依赖的纯静态检查，并行跑，省一个来回
+    gate_proc = launch("check_collocations.py", str(spec), "--json", "--strict")
+    bal_proc = launch("check_balance.py", str(spec), "--strict", "--json")
+    gate_stdout, _ = gate_proc.communicate()
+    bal_stdout, bal_stderr = bal_proc.communicate()
+
     # 搭配复核：有假搭配、或有词没做过复核，就地停下，不生成半成品
-    gate = subprocess.run(
-        [sys.executable, str(SCRIPTS / "check_collocations.py"), str(spec), "--json", "--strict"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )
     try:
-        gate_report = json.loads(gate.stdout)
+        gate_report = json.loads(gate_stdout)
     except json.JSONDecodeError:
         gate_report = None
-    if gate.returncode != 0:
+    if gate_proc.returncode != 0:
         results = (gate_report or {}).get("results", [])
         fails = [f"{r['word']}：{r['why']}｜应落在 {r.get('slot', '')}"
                  for r in results if r["verdict"] == "fail"]
@@ -98,7 +100,7 @@ def main() -> int:
             "ok": False,
             "stopped_at": "collocation",
             "message": "搭配复核没过，未生成任何产物。先 --pending 导出清单、逐条联网核对、--record 回写，再重跑。",
-            "problems": fails + unverified or [gate.stdout[-600:]],
+            "problems": fails + unverified or [gate_stdout[-600:]],
         }, ensure_ascii=False, indent=2))
         return 4
     if gate_report:
@@ -108,24 +110,20 @@ def main() -> int:
             report["collocation_review"] = reviews
 
     # 目标词分布：全堆在一方等于一半没学，先卡住
-    balance = subprocess.run(
-        [sys.executable, str(SCRIPTS / "check_balance.py"), str(spec), "--strict", "--json"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )
-    if balance.returncode != 0:
+    if bal_proc.returncode != 0:
         try:
-            info = json.loads(balance.stdout)
+            info = json.loads(bal_stdout)
         except json.JSONDecodeError:
             info = {}
         print(json.dumps({
             "ok": False,
             "stopped_at": "balance",
             "message": "目标词在说话人之间分布失衡，未生成任何产物。让双方都是亲历者、各自讲自己那部分，提问方的台词里也能放目标词。",
-            "problems": info.get("problems") or [balance.stdout[-500:], balance.stderr[-300:]],
+            "problems": info.get("problems") or [bal_stdout[-500:], bal_stderr[-300:]],
         }, ensure_ascii=False, indent=2))
         return 6
-    if balance.stdout.strip().startswith("{"):
-        info = json.loads(balance.stdout)
+    if bal_stdout.strip().startswith("{"):
+        info = json.loads(bal_stdout)
         report["balance"] = {k: info.get(k) for k in ("total", "counts", "shares", "balanced", "ideal")}
 
     build_args = [str(spec), "--out", str(out)]
@@ -157,8 +155,12 @@ def main() -> int:
         worker.join()
     report["steps"] += [collected["build"], collected["audio"]]
 
-    # 版式体检：把「排版对不对」交给机器判，别靠人眼翻 PDF
-    if args.pdf:
+    # 版式体检：把「排版对不对」交给机器判，别靠人眼翻 PDF。
+    # PDF 这次没重新生成（内容逐字相同、复用上次）时，版式必然和上次一致，跳过省几秒。
+    pdf_reused = '"pdf_reused": true' in collected["build"].get("tail", "")
+    if args.pdf and pdf_reused:
+        report["layout_reused"] = True
+    elif args.pdf:
         pdfs = sorted(out.glob("*.pdf"), key=lambda p: p.stat().st_mtime)
         if pdfs:
             mark = time.time()

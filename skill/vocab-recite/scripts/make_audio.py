@@ -18,10 +18,26 @@ import json
 import sys
 from pathlib import Path
 
-try:
-    import edge_tts
-except ImportError:  # 环境检查会先报出来
-    edge_tts = None
+# edge_tts 延迟导入：全命中缓存（改一句之外的重跑）时根本不合成，而 import 它要约 4 秒，
+# 不该每次重跑都白花。真正要合成时由 _load_tts() 按需加载。
+edge_tts = None
+
+
+def _load_tts():
+    global edge_tts
+    if edge_tts is None:
+        import edge_tts as mod
+        edge_tts = mod
+    return edge_tts
+
+
+def _tts_available() -> bool:
+    """只探测包是否装了，不真正 import（find_spec 很快）。"""
+    from importlib.util import find_spec
+    try:
+        return find_spec("edge_tts") is not None
+    except (ImportError, ValueError):
+        return False
 
 RETRIES = 3
 # 实测：8→2.7 段/秒、16→6.2、24→8.8、32→13.7、48→12.9、64→5.4（限流）
@@ -77,10 +93,11 @@ def cached(target: Path, manifest: dict, sig: str, key: str | None = None) -> fl
 
 async def render(text: str, voice: str, rate: str, path: Path) -> float:
     """返回该段语音时长（秒），失败返回 0。"""
+    tts = _load_tts()
     for attempt in range(RETRIES):
         try:
             end, chunks = 0.0, []
-            async for chunk in edge_tts.Communicate(text, voice, rate=rate).stream():
+            async for chunk in tts.Communicate(text, voice, rate=rate).stream():
                 if chunk["type"] == "audio":
                     chunks.append(chunk["data"])
                 elif chunk["type"] == "SentenceBoundary":
@@ -176,6 +193,26 @@ async def run_words(spec: dict, out: Path, concurrency: int) -> list:
     return failed
 
 
+def _all_cached(spec: dict, levels: list, out: Path) -> bool:
+    """句子音频与单词音频是否全部命中缓存。命中就不必进 asyncio 调度，省几秒。"""
+    manifest = load_manifest(out)
+    for level in levels:
+        for index, line in enumerate(spec["lines"], start=1):
+            speaker = spec["speakers"][line["who"]]
+            gender = speaker.get("gender", "male")
+            rate = pct(level["rate"].get(gender, level["rate"].get("male", 0)))
+            target = out / f"l{index:02d}_{line['who']}_{level['code']}.mp3"
+            if cached(target, manifest, sig_of(plain(line["en"]), speaker["voice"], rate)) is None:
+                return False
+    voice = spec.get("dict_voice") or "en-US-AvaMultilingualNeural"
+    for item in spec["words"]:
+        w = item["w"]
+        name = w.replace("'", "_") + ".mp3"
+        if cached(out / "words" / name, manifest, sig_of(w, voice, "-8%"), "words/" + name) is None:
+            return False
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成句子与单词音频")
     parser.add_argument("spec", type=Path)
@@ -185,7 +222,7 @@ def main() -> int:
     parser.add_argument("--no-words", action="store_true", help="跳过单词音频")
     args = parser.parse_args()
 
-    if edge_tts is None:
+    if not _tts_available():
         print(json.dumps({"ok": False, "error": "未安装 edge-tts，请先运行环境检查并按提示安装"}, ensure_ascii=False))
         return 2
 
@@ -197,6 +234,15 @@ def main() -> int:
 
     result = {"ok": True, "levels": [l["code"] for l in levels]}
     failed: list[str] = []
+
+    # 全命中快速路径：音频 + wpm.json 都在、签名都没变，直接复用，不进 asyncio（省几秒）
+    if args.mode == "all" and not args.no_words:
+        wpm_path = args.out / "wpm.json"
+        if wpm_path.exists() and _all_cached(spec, levels, args.out):
+            result["wpm"] = json.loads(wpm_path.read_text(encoding="utf-8"))
+            result["reused"] = True
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
 
     if args.mode in ("all", "sentences"):
         wpm, bad = asyncio.run(run_sentences(spec, levels, args.out, concurrency))
