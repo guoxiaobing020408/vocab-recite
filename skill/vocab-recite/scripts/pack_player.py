@@ -113,6 +113,22 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
         path = audio_dir / "words" / (word.replace("'", "_") + ".mp3")
         if path.exists():
             word_audio[word] = "data:audio/mpeg;base64," + base64.b64encode(path.read_bytes()).decode()
+
+    # 词义配图：spec.images 是 {词干: 文件名}，图放 out/img/ 下，内嵌后挂到能还原到该词干的词条上。
+    art_uri = {}
+    for stem, fname in (spec.get("images") or {}).items():
+        path = audio_dir / "img" / fname
+        if path.exists():
+            ext = fname.lower().rsplit(".", 1)[-1] if "." in fname else ""
+            mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
+                    "webp": "image/webp", "gif": "image/gif"}.get(ext, "image/jpeg")
+            art_uri[stem.lower()] = "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
+    if art_uri:
+        for key, item in table.items():
+            for cand in lemmas(key):
+                if cand in art_uri:
+                    item["img"] = art_uri[cand]
+                    break
     return {"lines": lines, "levels": levels, "words": table, "wordAudio": word_audio}, missing
 
 
@@ -211,6 +227,8 @@ TEMPLATE = """<!DOCTYPE html>
   .pop .x {{ flex: 0 0 24px; height: 24px; border: 0; background: transparent; color: #b6c2d1; font-size: 17px; cursor: pointer; }}
   .pop .ph {{ font-size: 12.5px; color: #7b8ba0; margin-top: 4px; font-family: "Segoe UI", Arial, sans-serif; }}
   .pop .mean {{ font-size: 14.5px; color: #243447; line-height: 1.65; margin-top: 8px; }}
+  .pop .art {{ margin-top: 10px; border-radius: 8px; overflow: hidden; background: #f4f7fb; }}
+  .pop .art img {{ display: block; width: 100%; height: auto; }}
   .pop .pos {{ display: inline-block; font-size: 11px; background: #e6eff9; color: #1d3a5f; border-radius: 4px; padding: 1px 6px; margin-right: 7px; vertical-align: 1px; font-weight: 700; }}
   .pop .sub {{ font-size: 11.8px; color: #7a6420; background: #fffbe9; border: 1px solid #f0e0a8; border-radius: 7px; padding: 6px 9px; margin-top: 9px; line-height: 1.65; }}
   .pop .form {{ font-size: 11.5px; color: #8b98a8; margin-top: 7px; }}
@@ -286,6 +304,7 @@ TEMPLATE = """<!DOCTYPE html>
   </div>
   <div class="ph" id="popPh"></div>
   <div class="mean" id="popMean"></div>
+  <div class="art" id="popArt" style="display:none"><img id="popArtImg" alt="词义示意图"></div>
   <div class="sub" id="popSub" style="display:none"></div>
   <div class="form" id="popForm"></div>
   <div class="hist" id="popHist" style="display:none"></div>
@@ -446,6 +465,8 @@ const popMean = document.getElementById('popMean');
 const popSub = document.getElementById('popSub');
 const popForm = document.getElementById('popForm');
 const popHist = document.getElementById('popHist');
+const popArt = document.getElementById('popArt');
+const popArtImg = document.getElementById('popArtImg');
 
 LEVELS.forEach((L, k) => {{
   const d = document.createElement('div');
@@ -641,6 +662,7 @@ function openWord(el) {{
     popMean.innerHTML = '<span style="color:#a0aab6">这个词条暂未收录</span>';
     popSub.style.display = 'none';
     popForm.textContent = '';
+    popArt.style.display = 'none';
   }} else {{
     const e = found.e;
     popHw.textContent = w;
@@ -649,6 +671,8 @@ function openWord(el) {{
     let mean = e.pos ? `<span class="pos">${{e.pos}}</span>` : '';
     mean += e.cn || '';
     popMean.innerHTML = mean;
+    if (e.img) {{ popArt.style.display = 'block'; popArtImg.src = e.img; }}
+    else popArt.style.display = 'none';
     popForm.textContent = e.form ? `词形：${{e.form}}` : '';
     if (e.note) {{ popSub.style.display = 'block'; popSub.innerHTML = `<b>用法</b>　${{e.note}}`; }}
     else popSub.style.display = 'none';

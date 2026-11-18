@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
-description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义。"
-version: 2.2.0
+description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）。"
+version: 2.3.0
 agent_created: true
 ---
 
@@ -76,6 +76,20 @@ python <skill>/scripts/check_balance.py SPEC --strict
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
 - **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
+
+## 第 3.5 步：配词义图（可选，默认做）
+
+点词弹卡里除了音标、词性、释义，还配一张词义插画。**主用开源词库「词光 Word Atlas」**（github.com/designfuchen/word-atlas，7298 词，CC BY 4.0 可商用），词库没有的词**辅用 ImageGen 自动生成**。
+
+```bash
+python <skill>/scripts/fetch_images.py SPEC --out OUT
+```
+
+- 脚本按 `spec.target` 去 Word Atlas 索引（`.cache/word-atlas.json`，首次自动下载约 8MB）匹配，命中就下载 512px WebP 到 `OUT/img/`，写回 `spec.images`（键=词干，值=文件名）。
+- 输出里的 `miss` 是词库没有的词：这些用 ImageGen 生成专属图（**每张 5–10 credits，生成前先告知用户**），保存为 `OUT/img/<词>.png` 补进 `spec.images`，右下角的「AI生成」水印要裁掉。
+- 配图风格对齐词光的扁平插画风（soft warm muted palette、无文字、无字母），抽象词用比喻场景表达（如 mere=掌心一点碎屑、unreliable=将倒的破梯子）。
+- `run_all.py` 打包听读页时自动把 `spec.images` 里的图 base64 内嵌，点词弹卡中显示；`spec` 没有 `images` 字段时行为不变（纯文字释义）。
+- 覆盖率不足的词、或用户只要 PDF 时，跳过配图不影响其他产物。
 
 ## 第 4 步：搭配复核（硬闸口，必须联网核对）
 
