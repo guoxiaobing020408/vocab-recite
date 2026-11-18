@@ -157,6 +157,22 @@ def main() -> int:
         worker.join()
     report["steps"] += [collected["build"], collected["audio"]]
 
+    # 版式体检：把「排版对不对」交给机器判，别靠人眼翻 PDF
+    if args.pdf:
+        pdfs = sorted(out.glob("*.pdf"), key=lambda p: p.stat().st_mtime)
+        if pdfs:
+            mark = time.time()
+            layout = launch("check_layout.py", str(pdfs[-1]), "--spec", str(spec), "--json")
+            step = finish(layout, "layout", mark)
+            report["steps"].append(step)
+            try:
+                info = json.loads(step["tail"])
+            except (json.JSONDecodeError, TypeError):
+                info = None
+            if info:
+                report["layout"] = {"pages": info.get("pages"), "limit": info.get("limit"),
+                                    "problems": info.get("problems") or []}
+
     mark = time.time()
     pack = launch("pack_player.py", str(spec), "--audio", str(out), "--out", str(out))
     # 每档拼一整段 MP3，给不支持脚本的环境（iPad、车机、U 盘）兜底。
@@ -190,6 +206,11 @@ def main() -> int:
     report["out"] = str(out)
     report["seconds"] = round(time.time() - started, 1)
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    problems = (report.get("layout") or {}).get("problems") or []
+    if problems:
+        print("版式有硬伤（不阻断生成，但交付前必须改）：")
+        for item in problems:
+            print("  -", item)
     if not report["ok"]:
         print(json.dumps({"hint": "按 failed_steps 单独重跑对应脚本；已生成的音频会跳过，不会重合成",
                           "retry": "make_audio.py / build_material.py 都可重复执行"}, ensure_ascii=False))

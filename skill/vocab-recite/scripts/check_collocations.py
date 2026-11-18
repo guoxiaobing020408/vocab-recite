@@ -223,6 +223,26 @@ def check(spec: dict, data: dict, ledger: dict, today: dt.date) -> dict:
     return {"results": results}
 
 
+def cached_candidates(word: str, tokens: list[str]) -> list[dict]:
+    """本地词典缓存里命中这种用法的例句，省掉逐条开网页的时间。
+
+    缓存只是把「查过的网页」留下来，例句原文仍来自词典；没缓存就返回空，
+    复核该开网页还是得开网页。"""
+    if not tokens:
+        return []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import dict_cache  # noqa: WPS433  同目录脚本，按需导入
+    except Exception:
+        return []
+    try:
+        hits = dict_cache.suggest(word, " ".join(tokens))
+    except Exception:
+        return []
+    return [{"text": h["text"], "source": h["source"], "url": h["url"],
+             "strength": h.get("strength", "tight")} for h in hits[:3]]
+
+
 def build_pending(report: dict, spec_path: Path) -> dict:
     """待复核清单：只列还没有本人结论的词，附上查询地址和待填字段。"""
     items = []
@@ -239,6 +259,7 @@ def build_pending(report: dict, spec_path: Path) -> dict:
             "why": r["why"],
             "queries": query_links(r["word"], tokens),
             "auto_ok": [phrase_regex(tokens)] if tokens else [],
+            "candidates": cached_candidates(r["word"], tokens),
             "confirm": "",
             "evidence": "",
             "source": "",
@@ -248,8 +269,9 @@ def build_pending(report: dict, spec_path: Path) -> dict:
     return {
         "spec": str(spec_path),
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
-        "how_to": ("逐条联网核对：先看 queries 里的词典条目，找这个词与句中搭配的例句；"
-                   "确认可用填 confirm=ok，把词典例句原文填进 evidence、地址或词条名填进 source；"
+        "how_to": ("先看 candidates：本地词典缓存里已经命中的例句，紧邻命中（strength=tight）"
+                   "抄进 evidence 即可；只有 loose 或空，才去开 queries 里的词典页。"
+                   "确认可用填 confirm=ok，evidence 抄例句原文、source 填地址；"
                    "不行就填 confirm=bad 并改写句子。填完用 --record 回写台账。"),
         "items": items,
     }

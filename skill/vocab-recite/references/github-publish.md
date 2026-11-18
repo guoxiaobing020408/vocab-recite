@@ -166,6 +166,14 @@ python <skill目录>/scripts/push_via_api.py              # 真推
 
 **成功后本地会自动对齐**：`git fetch` + `git reset --mixed origin/<branch>`，只动索引和 HEAD，工作树一个字节都不碰。
 
+**对齐失败的例外（2026-11-17 实际遇到）**：`github.com` 被挡、只有 `api.github.com` 通时，API 推送能成功，但随后的 `git fetch` 也会失败，输出 `"local_reset": "fetch 失败，本地指针未动"`。此时远端多了一个提交，而本地 HEAD 停在原提交上——**内容一致（两边的 tree 哈希相同），但不是远端的祖先**。
+
+网络恢复后按这个顺序收尾，别直接 `git push`（会被判非快进）：
+
+1. 本地还有没推上去的提交（比如之后又改了文档）：`git fetch origin && git rebase origin/main && git push`——rebase 保留你的提交，**不要用 `reset --hard`**，那会把本地提交丢出分支。
+2. 本地没有额外提交：`git fetch origin && git reset --hard origin/main` 即可（未跟踪文件不受影响）。
+3. 与此同时，`push_via_api.py` 会因为本地缺少远端基准提交而报 code 4，属正常，先 fetch 再跑。
+
 **退出码**：
 
 | 码 | 含义 | 处理 |

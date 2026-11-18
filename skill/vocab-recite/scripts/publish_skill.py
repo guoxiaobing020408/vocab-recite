@@ -40,7 +40,7 @@ EXIT_SOURCE = 4
 EXIT_PUSH = 6
 
 # 编译缓存和系统垃圾不进仓库
-IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", "__pycache", ".DS_Store", "Thumbs.db")
+IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", "__pycache", ".DS_Store", "Thumbs.db", ".cache")
 
 
 def fail(code: int, message: str, **extra) -> int:

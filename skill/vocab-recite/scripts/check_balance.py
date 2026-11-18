@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -60,14 +61,74 @@ def analyse(spec: dict) -> dict:
     }
 
 
+def plan(spec: dict) -> list[str]:
+    """动笔前的分配单：双方各拿多少词、句子要写多密。"""
+    targets = [w if isinstance(w, str) else (w.get("w") or w.get("word") or "")
+               for w in (spec.get("target") or [])]
+    targets = [w for w in targets if w]
+    total = len(targets)
+    if not total:
+        return ["spec 里没有 target 词表，无法出分配单"]
+
+    hard_low = math.ceil(total * LOW / 100)
+    hard_high = math.floor(total * HIGH / 100)
+    ideal_low = math.ceil(total * IDEAL_LOW / 100)
+    ideal_high = math.floor(total * IDEAL_HIGH / 100)
+    half = total // 2
+    lines = spec.get("lines") or []
+    n_lines = len(lines) or max(8, round(total / 1.6))
+
+    out = [
+        f"{total} 个目标词 · 建议 {n_lines} 句左右 · 每句塞 1–2 个词",
+        f"双方配额：各 {hard_low}–{hard_high} 个（硬边界），"
+        f"理想各 {ideal_low}–{ideal_high} 个；动手前先照这个分，别写完再被闸口打回",
+        f"起手分法：A 拿 {half + total % 2} 个，B 拿 {half} 个；"
+        f"谁承担「诊断/解释」就多拿 1–2 个，但不许超过 {hard_high}",
+    ]
+
+    speakers = spec.get("speakers") or {}
+    if len(speakers) >= 2:
+        keys = list(speakers)[:2]
+        out.append("参考词序（按台词推进顺序填，写完用 --strict 复核）：")
+        chunk_a = targets[0::2]
+        chunk_b = targets[1::2]
+        for key, chunk in ((keys[0], chunk_a), (keys[1], chunk_b)):
+            label = speakers.get(key, {}).get("label", key)
+            out.append(f"  {label}：{' → '.join(chunk)}")
+
+    if lines:
+        result = analyse(spec)
+        if not result["balanced"]:
+            out.append("")
+            out.append("当前台词已失衡，最快的改法是整段换人（不是逐词挪）：")
+            for key, share in result["shares"].items():
+                label = speakers.get(key, {}).get("label", key)
+                carrying = [
+                    (i + 1, line.get("who"), len(MARK_RE.findall(line.get("en", ""))))
+                    for i, line in enumerate(lines) if line.get("who") == key
+                ]
+                carrying.sort(key=lambda x: x[2])
+                short = ", ".join(f"第{i}句({c}词)" for i, _, c in carrying[:6])
+                out.append(f"  {label} 现在 {result['counts'][key]} 个（{share:.0f}%）："
+                           f"词少的句子 {short}")
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="检查目标词在说话人之间的分布")
     parser.add_argument("spec", type=Path)
     parser.add_argument("--strict", action="store_true", help="分布失衡即退出码 3（生成前闸口用）")
+    parser.add_argument("--plan", action="store_true", help="动笔前的分配单，不判定通过与否")
     parser.add_argument("--json", action="store_true", help="只输出 JSON")
     args = parser.parse_args()
 
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
+
+    if args.plan:
+        for row in plan(spec):
+            print(row)
+        return 0
+
     result = analyse(spec)
 
     if args.json:
