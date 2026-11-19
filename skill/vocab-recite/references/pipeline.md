@@ -44,6 +44,22 @@ python <skill>/scripts/publish_skill.py                      # 改完技能后�
 python <skill>/scripts/push_via_api.py                        # 仅当 git push 被挡且 api.github.com 可达时用
 ```
 
+### 语料库相关（一次性维护，不参与每篇生成）
+
+```bash
+python <skill>/scripts/build_corpus.py build          # 建库：Tatoeba + 简明维基，约 30 分钟
+python <skill>/scripts/fetch_ielts_pdfs.py            # 拉真题册 PDF（--only 1,2 可限量）
+python <skill>/scripts/extract_ielts.py               # PDF → 干净句子（script / passage 两类）
+python <skill>/scripts/build_corpus.py add-jsonl .cache/corpus/ielts.jsonl
+python <skill>/scripts/build_corpus.py sync-terms     # 重建词表，屈折回退依赖它
+python <skill>/scripts/pack_corpus.py pack|unpack     # 索引分卷 / 还原（跨机器搬运用）
+python <skill>/scripts/wanglu_wordlist.py --build     # 王陆听力高频词表
+python <skill>/scripts/fetch_pronunciation.py --spec SPEC   # 真人单词发音预热
+```
+
+其中 `extract_ielts.py` 必须用装了 PyMuPDF 的解释器跑（本机是 `C:\Program Files\python\python.exe`，
+Python 3.8）；默认的 `python` 是 3.13 且只有 pypdf，同样 23 册要跑 40 分钟而不是 1 分钟。
+
 | 脚本 | 产物 | 退出码 |
 |---|---|---|
 | check_environment.py | 状态 JSON（ready / partial / needs_setup / unavailable） | 0 |

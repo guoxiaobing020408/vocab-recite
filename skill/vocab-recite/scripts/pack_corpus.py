@@ -78,7 +78,9 @@ def pack(part_mb: int) -> None:
             parts.append({"name": p.name, "size": len(b), "sha256": sha256_file(p)})
             print(f"  {p.name}  {len(b) / 1048576:.1f}MB")
             i += 1
-    packed.unlink()
+    # 保留 xz 中间件：分卷大小可能事后要调（GitHub 的 base64 上传会放大约 33%，
+    # 90MB 一卷会超 blob API 上限），留着就能重切而不用再花十分钟压一遍。
+    print(f"  中间件保留在 {packed.name}，重切分卷时可复用")
 
     man = {
         "format": "lzma-xz+split",

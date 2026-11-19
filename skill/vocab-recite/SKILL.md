@@ -58,8 +58,11 @@ python <skill目录>/scripts/build_corpus.py build        # Tatoeba + 简明维�
 
 ```bash
 python <skill目录>/scripts/pack_corpus.py unpack .cache/corpus/dist   # 从分卷还原
-python <skill目录>/scripts/pack_corpus.py pack                        # 压成分卷（约 110MB）
+python <skill目录>/scripts/pack_corpus.py pack --part-mb 40           # 压成分卷（159MB，4 卷）
 ```
+
+分卷必须 ≤40MB：GitHub 的 blob 上传会把内容 base64 编码，体积放大约三分之一，
+90MB 一卷会直接超 100MB 限制。
 
 **剑雅真题句子入库**（本机合法持有即可；抽取只留句子，PDF 本身不进推送）：
 
