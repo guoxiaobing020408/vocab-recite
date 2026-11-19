@@ -1,0 +1,31 @@
+{
+  "format": "lzma-xz+split",
+  "source": "corpus.sqlite",
+  "raw_bytes": 529149952,
+  "packed_bytes": 166753756,
+  "part_mb": 40,
+  "parts": [
+    {
+      "name": "corpus.sqlite.xz.part01",
+      "size": 41943040,
+      "sha256": "a5ded4cd2d79b07d30988557be2d0777773ecc70265c9e0d79768cdb6984e6d4"
+    },
+    {
+      "name": "corpus.sqlite.xz.part02",
+      "size": 41943040,
+      "sha256": "19b7c3abe4e0daa56a19be10d385111de2ada30dd54f4b71a10f0ac02fd8a938"
+    },
+    {
+      "name": "corpus.sqlite.xz.part03",
+      "size": 41943040,
+      "sha256": "c160c09d3c70ef1cea5441f6c11ddeb2835ac6583c59933dd50fc90293e4dfbb"
+    },
+    {
+      "name": "corpus.sqlite.xz.part04",
+      "size": 40924636,
+      "sha256": "862f26d479349e0e83fdfe2bd5325ab1408a557c7352807cdb76f5a096e220e9"
+    }
+  ],
+  "created": "2026-11-19 10:00:41",
+  "restore": "python pack_corpus.py unpack .cache/corpus/dist"
+}
