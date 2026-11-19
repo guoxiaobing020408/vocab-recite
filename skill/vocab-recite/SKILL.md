@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
-description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。"
-version: 2.8.1
+description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
+version: 2.10.0
 agent_created: true
 ---
 
@@ -41,6 +41,46 @@ python <skill目录>/scripts/check_environment.py
 - **unavailable**：给恢复步骤；用户拒绝配置时按依赖清单里的降级执行，没有可靠降级就停止受影响环节，不用猜测结果顶替。
 
 检查结果已含浏览器路径，PDF 导出时直接复用，不再重复查找。
+
+**顺带确认本地语料库在不在**（这是第 4 步复核的加速器，也是判"这个说法自然不自然"最快的依据）：
+
+```bash
+python <skill目录>/scripts/build_corpus.py stats
+```
+
+库不存在就建一次（一次性投入，之后长期受益）：
+
+```bash
+python <skill目录>/scripts/build_corpus.py build        # Tatoeba + 简明维基，约 345 万句
+```
+
+**索引可以跨机器搬运**，不必每次重建（重建约 30 分钟）：
+
+```bash
+python <skill目录>/scripts/pack_corpus.py unpack .cache/corpus/dist   # 从分卷还原
+python <skill目录>/scripts/pack_corpus.py pack                        # 压成分卷（约 110MB）
+```
+
+**剑雅真题句子入库**（本机合法持有即可；抽取只留句子，PDF 本身不进推送）：
+
+```bash
+python <skill目录>/scripts/fetch_ielts_pdfs.py                    # 拉取真题册（如无本地文件）
+python <skill目录>/scripts/extract_ielts.py                       # 抽成干净句子 → .cache/corpus/ielts.jsonl
+python <skill目录>/scripts/build_corpus.py add-jsonl .cache/corpus/ielts.jsonl
+```
+
+抽取器只留两类内容：**听力录音原文**（`script`，口语语域，价值最高）和**阅读文章正文**（`passage`，学术书面）。填空横线、题号、答题指令、评分表、答案页一律丢弃——证据层掺了垃圾，"这个说法真的有人这么写"就不成立了。
+
+**王陆雅思听力语料库**回答另一个问题——「这个词算不算雅思高频、属于哪个场景」：
+
+```bash
+python <skill目录>/scripts/wanglu_wordlist.py --build          # 首次建表
+python <skill目录>/scripts/wanglu_wordlist.py accommodation schedule
+```
+
+它是**词表**（5208 条，其中短语 2312 条），不是句子，**不能当搭配证据**，只用于判断词频与场景。
+
+各源的许可、可获取性边界见 `@references/corpus-sources.md`。
 
 ## 第 1 步：整理词表（先汇总验证，再动笔）
 
@@ -102,7 +142,7 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 - `run_all.py` 打包听读页时自动把 `spec.images` 的图 base64 内嵌（支持 webp/png/jpg/svg/gif），点词弹卡中显示；`spec` 没有 `images` 字段时行为不变（纯文字释义）。
 - 覆盖率不足的词、或用户只要 PDF 时，跳过配图不影响其他产物。
 
-## 第 4 步：搭配复核（硬闸口，必须联网核对）
+## 第 4 步：搭配复核（硬闸口，必须真实查证）
 
 用户明确要求过：不许造英语里没有的搭配；而且**每次生成都要真的去查一遍**，不能拿静态白名单当挡箭牌——白名单外的词只标个"待复核"就放过去，等于没管。不存在的、母语者不用的搭配写进材料，就是在误导学习者。
 
@@ -114,7 +154,15 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 python <skill目录>/scripts/check_collocations.py SPEC --pending pending.json
 ```
 
-清单里每个词都带好了可点地址：词典（A 级）、**雅思语料精确检索（B 级）**、SKELL/Ngram/Tatoeba（C 级），`auto_ok` 是从原句截出的本次用法片段。
+清单里每个词都带三样：`corpus`（**本地语料库命中数 + 语域分布 + 例句**，零联网毫秒级）、`candidates`（词典缓存里已命中的例句）、`queries`（词典 / 雅思语料 / SKELL / Ngram 的可点地址）；`auto_ok` 是从原句截出的本次用法片段。
+
+**第 1.5 关 · 先看本地语料（最快的一关）**
+
+```bash
+python <skill目录>/scripts/corpus_lookup.py --check pending.json    # 整份清单一次跑完，通常 <1 秒
+```
+
+`hits ≥ 50` 直接可用；`3–50` 可用；`1–2` 罕见、留个心眼；`hits = 0` **不是错**，只是这个正式说法不在口语库里，转第 2 关查词典/雅思语料。`by_register` 同时告诉你这搭配偏口语还是偏书面——**对话里用只在书面命中的搭配，就是语域不对，得换**。详细判读见 `@references/collocation-verify.md`。
 
 **第 2 关 · 逐个联网复核**
 
@@ -187,6 +235,11 @@ python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路�
 - 音频并发默认 **32**：实测 8→2.7 段/秒、16→6.2、24→8.8、32→13.7、48→12.9、64→5.4（被服务端限流），32 是吞吐拐点，**不要再往下调**。
 
 - 单步重跑用各自脚本：`build_material.py` / `make_audio.py` / `pack_player.py` / `merge_audio.py`，用法见 `@references/pipeline.md`。
+- **生词卡优先用真人发音**：`make_audio.py` 生成 `words/*.mp3` 时先查 `.cache/pron/`，命中就复制真人音，没有才用 Edge TTS 合成。真人音由 `fetch_pronunciation.py` 从有道词典音库取（`--accent uk` 英音 / `us` 美音），本地没缓存时会在合成阶段自动补抓，不需要单独跑。整句和短语没有词典音，仍走 TTS——**别指望真人音覆盖对话**。
+  ```bash
+  python <skill目录>/scripts/fetch_pronunciation.py --spec spec.json   # 可选的预热
+  python <skill目录>/scripts/fetch_pronunciation.py --stats
+  ```
 - `make_audio.py` 按「文本+音色+语速」签名缓存（整句和单词都算），改一句、换音色都只重合成受影响的部分，约 6 秒；失败片段会在整批跑完后自动补一轮，不必手动重跑。
 - 退出码 3（缺词条）：为缺失词补词条后重跑，**不得**用 --allow-missing 交差。
 - 退出码 4（搭配复核没过）：`run_all.py` 生成前自己先跑 `--strict` 复核，命中假搭配或有词没复核过，直接停在这一步，不会产出半成品。

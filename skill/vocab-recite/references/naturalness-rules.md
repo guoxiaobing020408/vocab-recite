@@ -14,9 +14,16 @@
 ```bash
 python <skill>/scripts/check_naturalness.py SPEC
 python <skill>/scripts/check_naturalness.py SPEC --evidence   # 附带真实句库佐证（联网）
+python <skill>/scripts/corpus_lookup.py "put time at the disposal of"   # 本地库，毫秒级
 ```
 
 `--evidence` 会拿每个目标词的用法片段去查 Tatoeba（百万人写的日常句）。命中数为 0 **不是错**，只说明这个具体说法在大众句库里不常见——配合下面第 2 类问题一起看。真要判"这么说行不行"，按下一节的顺序找依据，别只凭 Tatoeba 一个源。
+
+**本地语料库还有个专门的用法：查语域。** 一句话读着别扭，常常不是搭配错，而是**语域串了**——对话里用了书面腔，或者说明文里用了口头禅。`corpus_lookup.py` 的 `by_register` 直接给出分布：只在 `written` 命中、句子却是对白，就该换说法。这比凭感觉判"别扭"可靠得多。
+
+```bash
+python <skill>/scripts/corpus_lookup.py "in spite of the shock"   # 看 spoken / written 分布
+```
 
 ## 脚本判什么（error = 必须改）
 

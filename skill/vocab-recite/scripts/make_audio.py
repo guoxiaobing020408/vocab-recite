@@ -15,8 +15,20 @@ import argparse
 import asyncio
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
+
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+
+
+def mp3_seconds(path: Path) -> float:
+    """真人音时长估算（按帧累加）。词典音多为 CBR，误差在 20ms 内。"""
+    try:
+        import fetch_pronunciation as fp
+        return fp.mp3_seconds(path)
+    except Exception:
+        return 0.8          # 拿不到就当一句话的默认时长，不影响拼接
 
 # edge_tts 延迟导入：全命中缓存（改一句之外的重跑）时根本不合成，而 import 它要约 4 秒，
 # 不该每次重跑都白花。真正要合成时由 _load_tts() 按需加载。
@@ -161,6 +173,39 @@ async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int) -
     return wpm, failed
 
 
+def real_pron(word: str) -> Path | None:
+    """生词卡的真人读音（有道词典音库，由 fetch_pronunciation.py 预抓）。
+
+    单词优先用真人音：合成音读单字时常把重音拉平，词典音更适合听音记词。
+    整句/短语不在这里处理——词典没有句子音频，仍走 TTS。
+    """
+    base = SKILL_ROOT / ".cache" / "pron"
+    if not base.exists():
+        return None
+    for accent in ("uk", "us"):
+        p = base / f"{word.replace(chr(39), '_')}_{accent}.mp3"
+        if p.exists() and p.stat().st_size > 2000:
+            return p
+    return None
+
+
+async def _resolve_real(word: str) -> Path | None:
+    """本地缓存没有就当场抓一次（同步 IO 丢到线程池，别卡住事件循环）。"""
+    src = real_pron(word)
+    if src is not None:
+        return src
+    try:
+        import fetch_pronunciation as fp
+    except ImportError:
+        return None
+    loop = asyncio.get_event_loop()
+    try:
+        hit = await loop.run_in_executor(None, fp.fetch_one, word, "uk")
+    except Exception:
+        return None
+    return Path(hit["path"]) if hit else None
+
+
 async def run_words(spec: dict, out: Path, concurrency: int) -> list:
     words_dir = out / "words"
     words_dir.mkdir(parents=True, exist_ok=True)
@@ -169,12 +214,22 @@ async def run_words(spec: dict, out: Path, concurrency: int) -> list:
     semaphore = asyncio.Semaphore(concurrency)
     manifest = load_manifest(out)
     failed: list[str] = []
+    real_hits = 0
 
     async def worker(word: str) -> None:
+        nonlocal real_hits
         target = words_dir / (word.replace("'", "_") + ".mp3")
         key = "words/" + target.name
-        sig = sig_of(word, voice, rate)
         async with semaphore:
+            src = await _resolve_real(word)
+            if src is not None:
+                rsig = "dict:" + src.name
+                if cached(target, manifest, rsig, key) is None:
+                    shutil.copyfile(src, target)
+                    manifest[key] = {"sig": rsig, "sec": mp3_seconds(src)}
+                real_hits += 1
+                return
+            sig = sig_of(word, voice, rate)
             if cached(target, manifest, sig, key) is not None:
                 return
             seconds = await render(word, voice, rate, target)
@@ -190,6 +245,8 @@ async def run_words(spec: dict, out: Path, concurrency: int) -> list:
         failed.clear()
         await asyncio.gather(*(worker(w) for w in words))
     save_manifest(out, manifest)
+    if real_hits:
+        print(f"  单词音频：{real_hits} 个用真人音，其余合成音")
     return failed
 
 

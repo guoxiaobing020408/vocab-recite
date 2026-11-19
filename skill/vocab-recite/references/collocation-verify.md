@@ -26,10 +26,36 @@
 |---|---|---|---|
 | **A 词典** | 剑桥、牛津学习者词典、Longman LDOCE、Collins COBUILD、Merriam-Webster Learner's | 这个词对是词典承认的固定搭配，给出介词框架 | 搜词条，看 **collocations / + noun / + prep** 栏和例句 |
 | **B 考试语料 / 权威原文** | **剑桥雅思真题（Cambridge IELTS 4–19 阅读听力原文）、剑桥官方范文（examiner model answers）、IELTS 官方样题与备考材料**；**Ludwig.guru 的精确短语检索**（收 NYT / Guardian / Economist / 学术期刊原句并给出处）、**Merriam-Webster「Recent Examples on the Web」**（当日报刊原句） | 受过训练的母语写作者在正式语境里就是这么组织的——真实、可引用、语域明确 | 精确短语加引号搜 `"..." ielts`／`"..." "cambridge ielts"`；Ludwig 直接开 `https://ludwig.guru/s/短语`；MW 开 `/sentences/<词>` |
-| **C 大规模语料** | SKELL（BNC 语料）、COCA、Google Books Ngram、Tatoeba、YouGlish、主流英文报刊（Guardian/BBC/Reuters）原文 | 真实语料里有人这么用、频次多少、口语里是否成立 | SKELL 看左右搭配词表；Ngram 比两条候选高下；Tatoeba/YouGlish 看口语实例 |
+| **C 大规模语料** | **本地语料库 `.cache/corpus/`（Tatoeba 190 万句 + 书面语料，离线秒查）**、SKELL（BNC 语料）、COCA、Google Books Ngram、Tatoeba、YouGlish、主流英文报刊（Guardian/BBC/Reuters）原文 | 真实语料里有人这么用、频次多少、口语里是否成立 | 本地库用 `corpus_lookup.py` 秒查；SKELL 看左右搭配词表；Ngram 比两条候选高下；YouGlish 看口语实例 |
 | **D 不算** | 翻译工具、同义词站、非母语者写的网页、模型自己的印象、AI 生成的"范文" | 不能作为依据 | —— |
 
 `--pending` 导出的清单里，每个词都带好了上述源的可点地址，直接打开核对。
+
+### 先查本地语料库（零联网、毫秒级）
+
+**这一步要放在最前面**，因为它最快、也最不容易被"我觉得可以"糊过去。
+
+`.cache/corpus/corpus.sqlite` 里存着一次性建好的真实句库（当前约 190 万条 Tatoeba 日常句 + 书面语料），支持短语精确检索：
+
+```bash
+python <skill>/scripts/corpus_lookup.py "proposed a plan"          # 命中数 + 例句 + 语域
+python <skill>/scripts/corpus_lookup.py --check pending.json       # 整份清单批量速查
+```
+
+`--pending` 生成的清单里，每个词已经自带 `corpus` 字段（hits / by_register / samples），不用再手查。
+
+怎么读这些数字：
+
+| 结果 | 含义 | 下一步 |
+|---|---|---|
+| `hits ≥ 50` | 这个说法在真实句库里常见 | 可以直接用，`samples` 抄一句进 evidence |
+| `3 ≤ hits < 50` | 有人这么用，不算常见 | 可用；若是关键句，再查 A 级确认 |
+| `1 ≤ hits < 3` | 罕见 | 保留但复核语域；能换更常见的说法就换 |
+| `hits = 0` | **这个具体说法在库里没出现** | **不等于错**。库里是口语为主的抽样，正式/书面搭配常常为 0 → 转 A 级词典或 B 级检索 |
+
+`by_register` 还有个额外用处：它直接告诉你**这个搭配偏口语还是偏书面**。句子是对话却只在 `written` 里命中，就是语域不对，得换说法——这正是"读着别扭"最常见的来源。
+
+语料库的边界要如实说：Tatoeba 是日常口语（简单句为主），`at the disposal of`、`proposed a plan` 这类正式搭配在里面注定是 0 命中。所以**本地 0 命中永远只是"该去别处查"的信号，不是判死的理由**。库里没有剑桥雅思真题原文——那是版权作品，不随技能分发；如你自己有合法副本，用 `build_corpus.py add-pdfs` 指向本地目录即可（只建本机索引，不推送）。
 
 ### 语域必须对得上（这条最容易被忽略）
 

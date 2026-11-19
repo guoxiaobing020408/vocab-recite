@@ -104,8 +104,22 @@ def main() -> int:
         "capability": "句子与单词音频",
     })
 
+    # 本地语料库：只影响复核速度，不影响能否交付，所以不参与 status 判定
+    corpus = corpus_stat()
+    checks.append({
+        "id": "corpus",
+        "ok": bool(corpus),
+        "required": False,
+        "detail": (f"{corpus['total']:,} 句（"
+                   + "/".join(f"{k}:{v:,}" for k, v in corpus["by_reg"].items()) + "）"
+                   if corpus else "未建本地语料库（只影响复核速度）"),
+        "capability": "搭配复核本地秒查",
+    })
+
+    STATUS_IDS = {"python", "browser", "edge-tts", "network"}
     missing_required = [c["id"] for c in checks if c["required"] and not c["ok"]]
-    missing_optional = [c["id"] for c in checks if not c["required"] and not c["ok"]]
+    missing_optional = [c["id"] for c in checks
+                        if not c["required"] and not c["ok"] and c["id"] in STATUS_IDS]
 
     if missing_required:
         status = "needs_setup"
@@ -124,12 +138,16 @@ def main() -> int:
             actions.append("联网后重跑；离线时网页只保留句子音频以外的功能，或用浏览器自带语音代替")
     if missing_required:
         actions.append("升级到 Python 3.10 及以上后重跑")
+    if not corpus:
+        actions.append("（可选）建本地语料库让搭配复核不再联网："
+                       "python <skill>/scripts/build_corpus.py build")
 
     result = {
         "status": status,
         "python": platform.python_version(),
         "checks": checks,
         "browser_path": browser,
+        "corpus": corpus or {"total": 0, "by_reg": {}},
         "missing_required": missing_required,
         "missing_optional": missing_optional,
         "actions": actions,

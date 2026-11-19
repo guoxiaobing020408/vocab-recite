@@ -257,6 +257,28 @@ def cached_candidates(word: str, tokens: list[str]) -> list[dict]:
              "strength": h.get("strength", "tight")} for h in hits[:3]]
 
 
+def corpus_hits(word: str, sentence: str, tokens: list[str], limit: int = 2) -> dict:
+    """本地语料库速查：几毫秒给出「这个说法在真实句库里出现多少次、什么语域」。
+
+    这是复核里最快也最不带偏见的一步，所以放在最前面。库里没有不等于错——
+    它只是个频次参考，最终仍按 @references/collocation-verify.md 的三级证据判定。
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import corpus_lookup  # noqa: WPS433  同目录脚本，按需导入
+        con = corpus_lookup.connect()
+        if con is None:
+            return {"available": False, "reason": "未建库（build_corpus.py build）"}
+        r = corpus_lookup.probe(con, word, sentence,
+                                extra=" ".join(tokens) if tokens else None,
+                                limit=limit)
+        con.close()
+        r["available"] = True
+        return r
+    except Exception as e:
+        return {"available": False, "reason": f"{type(e).__name__}: {e}"}
+
+
 def build_pending(report: dict, spec_path: Path) -> dict:
     """待复核清单：只列还没有本人结论的词，附上查询地址和待填字段。"""
     from concurrent.futures import ThreadPoolExecutor
@@ -275,25 +297,34 @@ def build_pending(report: dict, spec_path: Path) -> dict:
             "sentence": r["sentence"],
             "slot": r.get("slot", ""),
             "why": r["why"],
+            "phrase": " ".join(tokens),
             "queries": query_links(r["word"], tokens),
             "auto_ok": [phrase_regex(tokens)] if tokens else [],
             "candidates": cand,
+            "corpus": corpus_hits(r["word"], r["sentence"], tokens),
             "confirm": "",
             "evidence": "",
             "source": "",
             "ok": [],
             "bad": [],
         })
+    have_corpus = any(i["corpus"].get("available") for i in items)
     return {
         "spec": str(spec_path),
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
-        "how_to": ("先看 candidates：本地词典缓存里已经命中的例句，紧邻命中（strength=tight）"
-                   "抄进 evidence 即可。没命中不代表错——打开 queries 里的 ielts / bing "
-                   "抄一条真实原句（剑桥雅思真题、官方范文、报刊）同样算通过，只有 "
-                   "skell / tatoeba / ngram 也查空才判假。"
-                   "确认可用填 confirm=ok，evidence 抄原句原文、source 填地址"
-                   "（B 级要写清哪本书哪一节）；"
-                   "不行就填 confirm=bad 并改写句子。填完用 --record 回写台账。"),
+        "how_to": (
+            ("先看 corpus.best：本地真实语料库给出的最佳片段命中数（零联网、毫秒级），"
+             "corpus.candidates 里是它试过的几组片段。hits≥3 说明这个说法确实有人用，"
+             "把 corpus.samples 里一句抄进 evidence、source 写 'local corpus（Tatoeba/本地语料）' 即可；"
+             "by_register 还能告诉你它偏口语还是偏书面，语域对不上就换说法。"
+             if have_corpus else "（本地语料库未建，可跑 build_corpus.py build 提速）")
+            + "再看 candidates：本地词典缓存已命中的例句，strength=tight 的直接抄进 evidence。"
+            + "都没命中也不代表错——打开 queries 里的 ielts / bing 抄一条真实原句"
+              "（剑桥雅思真题、官方范文、报刊）同样算通过。只有本地语料、B 级检索、"
+              "skell / tatoeba / ngram 全都查空，才判假改写。"
+            + "确认可用填 confirm=ok，evidence 抄原句原文、source 填地址"
+              "（B 级要写清哪本书哪一节）；不行就填 confirm=bad 并改写句子。"
+              "填完用 --record 回写台账。"),
         "items": items,
     }
 
