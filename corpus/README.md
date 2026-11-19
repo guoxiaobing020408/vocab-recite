@@ -32,13 +32,25 @@ python <skill>/scripts/pack_corpus.py unpack <本目录>
 
 ```bash
 python <skill>/scripts/build_corpus.py build        # Tatoeba + 简明维基，约 30 分钟
-python <skill>/scripts/extract_ielts.py             # 需自备真题 PDF
+python <skill>/scripts/extract_ielts.py             # 需自备真题 PDF（本仓库 ielts-pdfs/）
 python <skill>/scripts/build_corpus.py add-jsonl .cache/corpus/ielts.jsonl
 python <skill>/scripts/build_corpus.py sync-terms
 ```
 
+## 真人发音缓存 `pron-cache.zip`
+
+271 个单词的真人读音（有道词典音库，3.2MB），是生词卡发音的来源。
+解压到技能目录下即可，省掉首次生成时逐个抓取的时间：
+
+```bash
+cd <skill>/.cache && unzip <仓库>/corpus/pron-cache.zip -d pron
+```
+
+没有这份缓存也不会失败——`make_audio.py` 会在合成阶段按需抓取，只是首次慢几秒。
+新增的词会自动补进去，不需要手动维护。
+
 ## 边界
 
-剑雅真题的 PDF 原文不在本目录，也不在任何推送里；这里只有从使用者自有副本抽出的**句子**，
+剑雅真题的 PDF 原文在 `ielts-pdfs/`（24 册，669MB），这里只有从那些副本抽出的**句子**，
 用途是判断表达是否真实存在。Tatoeba / 维基内容的许可要求署名，自用不受影响，
 **不要再把整库内容公开分发**。
