@@ -122,8 +122,11 @@ async def render(text: str, voice: str, rate: str, path: Path) -> float:
     return 0.0
 
 
-async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int) -> tuple[dict, list]:
-    manifest = load_manifest(out)
+async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int,
+                        manifest: dict | None = None) -> tuple[dict, list]:
+    owns_manifest = manifest is None
+    if owns_manifest:
+        manifest = load_manifest(out)
     semaphore = asyncio.Semaphore(concurrency)
     failed: list[str] = []
     jobs = []
@@ -169,7 +172,8 @@ async def run_sentences(spec: dict, levels: list, out: Path, concurrency: int) -
         seconds = sum(j["seconds"] for j in group)
         wpm[level["code"]] = round(words / seconds * 60, 1) if seconds else 0
 
-    save_manifest(out, manifest)
+    if owns_manifest:
+        save_manifest(out, manifest)
     return wpm, failed
 
 
@@ -189,6 +193,12 @@ def real_pron(word: str) -> Path | None:
     return None
 
 
+def _install_real(src: Path, target: Path) -> float:
+    """把真人音放进产物目录并返回时长（在线程池里跑，别占事件循环）。"""
+    shutil.copyfile(src, target)
+    return mp3_seconds(src)
+
+
 async def _resolve_real(word: str) -> Path | None:
     """本地缓存没有就当场抓一次（同步 IO 丢到线程池，别卡住事件循环）。"""
     src = real_pron(word)
@@ -205,14 +215,21 @@ async def _resolve_real(word: str) -> Path | None:
         return None
     return Path(hit["path"]) if hit else None
 
-
-async def run_words(spec: dict, out: Path, concurrency: int) -> list:
+async def run_words(spec: dict, out: Path, concurrency: int,
+                    manifest: dict | None = None) -> list:
+    owns_manifest = manifest is None
+    if owns_manifest:
+        manifest = load_manifest(out)
+    # 单独跑 --mode words 时不会经过 run_all_audio，这里也得把线程池调够，
+    # 否则 271 个真人音抓取会挤在默认的 12 个线程里排队。
+    from concurrent.futures import ThreadPoolExecutor
+    asyncio.get_event_loop().set_default_executor(
+        ThreadPoolExecutor(max_workers=max(16, concurrency)))
     words_dir = out / "words"
     words_dir.mkdir(parents=True, exist_ok=True)
     voice = spec.get("dict_voice") or "en-US-AvaMultilingualNeural"
     rate = "-8%"
     semaphore = asyncio.Semaphore(concurrency)
-    manifest = load_manifest(out)
     failed: list[str] = []
     real_hits = 0
 
@@ -225,8 +242,11 @@ async def run_words(spec: dict, out: Path, concurrency: int) -> list:
             if src is not None:
                 rsig = "dict:" + src.name
                 if cached(target, manifest, rsig, key) is None:
-                    shutil.copyfile(src, target)
-                    manifest[key] = {"sig": rsig, "sec": mp3_seconds(src)}
+                    # 复制和时长解析都是同步 IO，直接在协程里做会把整个事件循环
+                    # 堵住——同批的 TTS 请求全跟着停，实测让 audio 从 12s 拖到 21s。
+                    sec = await asyncio.get_event_loop().run_in_executor(
+                        None, _install_real, src, target)
+                    manifest[key] = {"sig": rsig, "sec": sec}
                 real_hits += 1
                 return
             sig = sig_of(word, voice, rate)
@@ -244,10 +264,42 @@ async def run_words(spec: dict, out: Path, concurrency: int) -> list:
         words = list(failed)
         failed.clear()
         await asyncio.gather(*(worker(w) for w in words))
-    save_manifest(out, manifest)
+    if owns_manifest:
+        save_manifest(out, manifest)
     if real_hits:
         print(f"  单词音频：{real_hits} 个用真人音，其余合成音")
     return failed
+
+
+async def run_all_audio(spec: dict, levels: list, out: Path,
+                        concurrency: int) -> tuple[dict, list]:
+    """句子×档位与单词发音跑在同一个事件循环里。
+
+    以前是两次 asyncio.run 串行，单词那 270 多个真人音抓取要排在整批句子合成之后。
+    两件事互不依赖，并起来能省掉一个循环的启动开销和一整段时间。
+    manifest 由这里统一加载/保存，两个子任务共用，避免互相覆盖缓存记录。
+    """
+    manifest = load_manifest(out)
+    # 真人音抓取是纯网络 IO，默认线程池只有 cpu+4 个线程（本机 12 个），
+    # 而信号量允许 32 并发——池子太小会让 271 个词排成 23 轮。
+    from concurrent.futures import ThreadPoolExecutor
+    asyncio.get_event_loop().set_default_executor(
+        ThreadPoolExecutor(max_workers=max(16, concurrency)))
+    wpm: dict = {}
+    bad_s: list = []
+    bad_w: list = []
+
+    async def do_sentences():
+        nonlocal wpm, bad_s
+        wpm, bad_s = await run_sentences(spec, levels, out, concurrency, manifest)
+
+    async def do_words():
+        nonlocal bad_w
+        bad_w = await run_words(spec, out, concurrency, manifest)
+
+    await asyncio.gather(do_sentences(), do_words())
+    save_manifest(out, manifest)
+    return wpm, bad_s + bad_w
 
 
 def _all_cached(spec: dict, levels: list, out: Path) -> bool:
@@ -265,7 +317,14 @@ def _all_cached(spec: dict, levels: list, out: Path) -> bool:
     for item in spec["words"]:
         w = item["w"]
         name = w.replace("'", "_") + ".mp3"
-        if cached(out / "words" / name, manifest, sig_of(w, voice, "-8%"), "words/" + name) is None:
+        target = out / "words" / name
+        key = "words/" + name
+        if cached(target, manifest, sig_of(w, voice, "-8%"), key) is not None:
+            continue
+        # 真人音是另一套签名（dict:<文件名>），不认它的话，有真人音的词每次都
+        # 判定为「未缓存」，热跑就永远走不到快速路径。
+        src = real_pron(w)
+        if src is None or cached(target, manifest, "dict:" + src.name, key) is None:
             return False
     return True
 
@@ -301,13 +360,19 @@ def main() -> int:
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
 
-    if args.mode in ("all", "sentences"):
+    if args.mode == "all" and not args.no_words:
+        # 句子和单词一次跑完：两者互不依赖，串行等于白等一整段
+        wpm, bad = asyncio.run(run_all_audio(spec, levels, args.out, concurrency))
+        (args.out / "wpm.json").write_text(json.dumps(wpm, ensure_ascii=False, indent=2), encoding="utf-8")
+        result["wpm"] = wpm
+        failed += bad
+    elif args.mode in ("all", "sentences"):
         wpm, bad = asyncio.run(run_sentences(spec, levels, args.out, concurrency))
         (args.out / "wpm.json").write_text(json.dumps(wpm, ensure_ascii=False, indent=2), encoding="utf-8")
         result["wpm"] = wpm
         failed += bad
 
-    if args.mode in ("all", "words") and not args.no_words:
+    if args.mode == "words":
         failed += [f"word:{w}" for w in asyncio.run(run_words(spec, args.out, concurrency))]
 
     if failed:

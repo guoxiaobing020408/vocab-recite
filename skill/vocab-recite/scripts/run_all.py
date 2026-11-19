@@ -92,6 +92,8 @@ def main() -> int:
     parser.add_argument("--no-words", action="store_true", help="跳过单词发音音频")
     parser.add_argument("--concurrency", type=int, default=32, help="音频并发数，默认 32（实测吞吐拐点）")
     parser.add_argument("--no-library", action="store_true", help="不重建跨篇生词库与复习页")
+    parser.add_argument("--serial", action="store_true",
+                        help="PDF 与音频串行（默认并行；两者抢磁盘 IO 时串行反而更快）")
     parser.add_argument("--library-root", type=Path, default=None,
                         help="生词库根目录（含多篇成品），默认取 spec 的上级目录")
     args = parser.parse_args()
@@ -184,42 +186,59 @@ def main() -> int:
     if args.no_words:
         audio_args.append("--no-words")
 
-    # PDF 的等待时间与音频的联网时间互相重叠
+    # 默认两路并行：HTML/PDF（build）与音频（audio）。
+    # 试过再加一路「真人发音预热」，实测反而全线变慢（build 11→21s、audio 15→33s）：
+    # 三路的网络请求挤同一条出口，比串行还差。别再加第三路。
     mark = time.time()
     build = launch("build_material.py", *build_args)
-    audio = launch("make_audio.py", *audio_args)
+    audio = None if args.serial else launch("make_audio.py", *audio_args)
 
-    # 两路各自记录自己真正完成的时刻，否则后等的那个会显示成前一个的耗时
     collected: dict[str, dict] = {}
-    waiters = [
-        threading.Thread(target=lambda: collected.__setitem__("build", finish(build, "build", mark))),
-        threading.Thread(target=lambda: collected.__setitem__("audio", finish(audio, "audio", mark))),
-    ]
-    for worker in waiters:
-        worker.start()
-    for worker in waiters:
-        worker.join()
-    report["steps"] += [collected["build"], collected["audio"]]
+
+    def wait_build() -> None:
+        step = finish(build, "build", mark)
+        collected["build"] = step
+        # build 一结束就先做版式体检，此时 audio 多半还在跑，这 3 秒可以藏进去。
+        if not args.pdf or '"pdf_reused": true' in step.get("tail", ""):
+            return
+        pdfs = sorted(out.glob("*.pdf"), key=lambda p: p.stat().st_mtime)
+        if not pdfs:
+            return
+        lm = time.time()
+        collected["layout"] = finish(
+            launch("check_layout.py", str(pdfs[-1]), "--spec", str(spec), "--json"),
+            "layout", lm)
+
+    def wait_audio(proc: subprocess.Popen, since: float) -> None:
+        collected["audio"] = finish(proc, "audio", since)
+
+    if args.serial:
+        wait_build()
+        wait_audio(launch("make_audio.py", *audio_args), time.time())
+    else:
+        workers = [threading.Thread(target=wait_build),
+                   threading.Thread(target=lambda: wait_audio(audio, mark))]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join()
+    report["steps"] += [collected[k] for k in ("build", "audio") if k in collected]
 
     # 版式体检：把「排版对不对」交给机器判，别靠人眼翻 PDF。
     # PDF 这次没重新生成（内容逐字相同、复用上次）时，版式必然和上次一致，跳过省几秒。
     pdf_reused = '"pdf_reused": true' in collected["build"].get("tail", "")
     if args.pdf and pdf_reused:
         report["layout_reused"] = True
-    elif args.pdf:
-        pdfs = sorted(out.glob("*.pdf"), key=lambda p: p.stat().st_mtime)
-        if pdfs:
-            mark = time.time()
-            layout = launch("check_layout.py", str(pdfs[-1]), "--spec", str(spec), "--json")
-            step = finish(layout, "layout", mark)
-            report["steps"].append(step)
-            try:
-                info = json.loads(step["tail"])
-            except (json.JSONDecodeError, TypeError):
-                info = None
-            if info:
-                report["layout"] = {"pages": info.get("pages"), "limit": info.get("limit"),
-                                    "problems": info.get("problems") or []}
+    elif "layout" in collected:
+        step = collected["layout"]
+        report["steps"].append(step)
+        try:
+            info = json.loads(step["tail"])
+        except (json.JSONDecodeError, TypeError):
+            info = None
+        if info:
+            report["layout"] = {"pages": info.get("pages"), "limit": info.get("limit"),
+                                "problems": info.get("problems") or []}
 
     # 后处理三个脚本单跑都在 1.5 秒内，就地在本进程串行跑，
     # 省掉三次 Python 启动（每次含 sitecustomize 约 1.3 秒），比"各自开子进程再并行"更短。

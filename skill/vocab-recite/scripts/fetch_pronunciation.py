@@ -89,7 +89,11 @@ def fetch_one(word: str, accent: str = "uk", force: bool = False) -> dict | None
             # 有道对不认识的词会返回极短的静音/错误包，按体积挡掉
             if len(blob) < 2000:
                 return None
-            target.write_bytes(blob)
+            # 原子落盘：run_all 里预热进程和合成进程可能同时抓同一个词，
+            # 直接 write_bytes 会让两边交错写同一个文件，产出坏 mp3。
+            tmp = target.with_suffix(".mp3.part")
+            tmp.write_bytes(blob)
+            os.replace(tmp, target)
             return {"path": str(target), "sec": mp3_seconds(target)}
         except Exception:
             if attempt == 1:
