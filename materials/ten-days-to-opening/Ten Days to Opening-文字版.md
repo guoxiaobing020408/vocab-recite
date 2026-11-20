@@ -4,6 +4,12 @@
 
 > 读法：① 读英文，卡住看下面译文；② 第二遍遮住译文，只看词义行；③ 第三遍全遮住，整段读到顺；④ 只看页尾词链把内容复述一遍。
 
+**背景**
+
+Mia acts in a small theatre company and Theo is its assistant director. They have just rented an old hall with a leaking roof. Their first show opens in ten days. Their last director left in the spring, and a small grant has finally arrived.
+
+> 米娅在一家小剧团当演员，西奥是副导演。他们刚租下一座屋顶漏雨的旧礼堂，十天后就首演。上一任导演春天走了，一笔小额拨款终于到账。
+
 **MIA · 剧团演员（女声）**
 We got the keys back, so we're **renewing** the lease on Friday.
 
