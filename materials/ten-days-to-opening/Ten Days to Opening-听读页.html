@@ -66,7 +66,7 @@
   .pop .x { flex: 0 0 24px; height: 24px; border: 0; background: transparent; color: #b6c2d1; font-size: 17px; cursor: pointer; }
   .pop .ph { font-size: 12.5px; color: #7b8ba0; margin-top: 4px; font-family: "Segoe UI", Arial, sans-serif; }
   .pop .mean { font-size: 14.5px; color: #243447; line-height: 1.65; margin-top: 8px; }
-  .pop .art { position: relative; float: right; width: 104px; height: 104px; margin: 3px 0 9px 12px; border-radius: 10px; overflow: hidden; background: #f4f7fb; border: 1px solid #e6edf5; cursor: zoom-in; }
+  .pop .art { position: relative; float: right; width: clamp(4.5rem, 34%, 6.5rem); min-height: 4.5rem; aspect-ratio: 1 / 1; margin: 3px 0 9px 12px; border-radius: 10px; overflow: hidden; background: #f4f7fb; border: 1px solid #e6edf5; cursor: zoom-in; }
   .pop .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pop .art::after { content: "⤢"; position: absolute; right: 4px; bottom: 4px; background: rgba(29,58,95,.6); color: #fff; font-size: 10px; line-height: 1; padding: 3px 5px; border-radius: 5px; }
   .pop .sub, .pop .form, .pop .hist { clear: both; }
@@ -109,15 +109,13 @@
     .turn { padding: 11px 12px 9px; gap: 9px; }
     .en { font-size: 15px; line-height: 2.1; }
     .pop { left: 8px !important; right: 8px; top: auto !important; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; max-height: min(70vh, 560px); border-radius: 16px; }
-    .pop .art { width: 88px; height: 88px; margin: 2px 0 7px 10px; }
+    .pop .art { margin: 2px 0 7px 10px; }
   }
   /* 小屏手机（iPhone SE 一类） */
   @media (max-width: 400px) {
     .wrap { padding: 0 10px; }
     .head h1 { font-size: 17px; }
     .en { font-size: 14.5px; line-height: 2.05; }
-    .pop .art { width: 76px; height: 76px; }
-    .pop .art.zoom img { max-height: 34vh; }
   }
   /* 触摸设备：热区放大到能点准，去掉鼠标悬停的粘滞高亮 */
   @media (pointer: coarse) {
