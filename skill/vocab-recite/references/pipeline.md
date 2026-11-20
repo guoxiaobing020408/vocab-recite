@@ -40,11 +40,13 @@ python <skill>/scripts/check_collocations.py SPEC --strict              # 定稿
 python <skill>/scripts/run_all.py     SPEC --out OUT --pdf --browser <browser路径>   # 一条命令跑完下面四步
 python <skill>/scripts/build_material.py SPEC --out OUT --pdf --browser <browser路径>
 python <skill>/scripts/make_audio.py  SPEC --out OUT   # 句子×档位 + 单词，写入 wpm.json
+python <skill>/scripts/fetch_images.py SPEC --out OUT                    # 配图（库→词光→彩色 emoji→图标）
+python <skill>/scripts/check_images.py SPEC [--set 词=ok|drop] [--apply] [--strict]   # 配图核验（硬闸口）
 python <skill>/scripts/pack_player.py SPEC --audio OUT --out OUT
 python <skill>/scripts/merge_audio.py SPEC --out OUT   # 每档拼一整段 MP3（已停用，仅 --merge 时用）
-python <skill>/scripts/publish_github.py OUT --slug <slug>   # 默认执行，失败不影响交付
+python <skill>/scripts/publish_github.py OUT --slug <slug>   # 默认走 API 通道（--transport git 可改）
 python <skill>/scripts/publish_skill.py                      # 改完技能后同步本体到 skill/
-python <skill>/scripts/push_via_api.py                        # 仅当 git push 被挡且 api.github.com 可达时用
+python <skill>/scripts/push_via_api.py --repo REPO --branch main   # 官方 Git Data API 通道，两个发布脚本默认都调它
 ```
 
 ### 语料库相关（一次性维护，不参与每篇生成）

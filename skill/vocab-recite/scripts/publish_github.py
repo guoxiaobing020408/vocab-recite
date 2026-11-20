@@ -213,6 +213,8 @@ def main() -> int:
     ap.add_argument("--message", help="提交信息，缺省自动生成")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划，不提交不推送")
     ap.add_argument("--no-push", action="store_true", help="只提交到本地，不推送")
+    ap.add_argument("--transport", choices=("api", "git"), default="api",
+                    help="推送通道，默认 api（官方 Git Data API）；git 只在明确要试主站时用")
     ap.add_argument("--overwrite", action="store_true", help="仓库内已有同名目录时允许覆盖删除")
     ap.add_argument("--check", action="store_true", help="只检查配置与仓库")
     args = ap.parse_args()
@@ -337,6 +339,28 @@ def main() -> int:
         plan["message"] = "已提交，未推送（--no-push）"
         print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
         return EXIT_OK
+
+    if args.transport == "api":
+        # 默认走官方 Git Data API：github.com:443 长期被掐断，先试 git 只会白等一次超时
+        # （用户 2026-11-20 明确要求默认走 API）。失败才回落到 git 通道。
+        plan["transport"] = "api"
+        via = fallback_push_via_api(repo, branch)
+        plan["api"] = via
+        if via.get("ok"):
+            # 对齐本地跟踪引用，否则下次会误判"还有提交没推"
+            run_git(repo, "update-ref", f"refs/remotes/origin/{branch}", "HEAD")
+            plan["message"] = "已提交并推送（官方 API 通道）"
+            print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
+            return EXIT_OK
+        plan["api_error"] = str(via.get("tail") or via.get("reason") or "")[:300]
+        push = run_git(repo, "push", "-u", "origin", branch, timeout=120)
+        if push.returncode == 0:
+            plan["transport"] = "git"
+            plan["message"] = "API 通道失败，已用 git 通道推送"
+            print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
+            return EXIT_OK
+        plan["push_error"] = (push.stderr or push.stdout).strip()[:400]
+        return fail(EXIT_PUSH, "两条通道都没推上去，本地提交已保留", **plan)
 
     push = run_git(repo, "push", "-u", "origin", branch, timeout=600)
     if push.returncode != 0:

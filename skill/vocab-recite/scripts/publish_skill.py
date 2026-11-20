@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from publish_github import (  # noqa: E402  同包函数，复用配置读取与 git 调用
     CONFIG_PATH,
     ensure_repo,
+    fallback_push_via_api,
     load_config,
     run_git,
 )
@@ -142,11 +143,23 @@ def main() -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
 
-    push = run_git(repo, "push", "origin", branch, timeout=300)
-    result["pushed"] = push.returncode == 0
+    # 默认走官方 Git Data API（用户 2026-11-20 要求）：github.com:443 长期被掐断，
+    # 先试 git 只会白等一次超时。API 不通才回落到 git 通道。
+    via = fallback_push_via_api(repo, branch)
+    result["transport"] = "api"
+    if via.get("ok"):
+        # 对齐本地跟踪引用，否则下次会误判"还有提交没推"
+        run_git(repo, "update-ref", f"refs/remotes/origin/{branch}", "HEAD")
+        result["pushed"] = True
+    else:
+        result["api_error"] = str(via.get("tail") or via.get("reason") or "")[:300]
+        push = run_git(repo, "push", "origin", branch, timeout=120)
+        result["transport"] = "git"
+        result["pushed"] = push.returncode == 0
     if not result["pushed"]:
         result["ok"] = False
-        result["error"] = f"已本地提交，推送失败：{(push.stderr or push.stdout).strip()[:300]}"
+        result["error"] = ("两条通道都没推上去，本地提交已保留："
+                           f"{result.get('api_error', '')[:200]}")
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return EXIT_PUSH
 

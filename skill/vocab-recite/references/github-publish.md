@@ -164,7 +164,7 @@ python <skill目录>/scripts/push_via_api.py              # 真推
 - **不用第三方镜像或加速中转**。那类服务要求你交出令牌和目标地址，私有仓库等于把钥匙递出去，且留档不受你控制。
 - 目标仓库不是私有仓库时脚本会打一行警告。
 
-**主站被挡时全自动兜底（2026-11-20 起）**：`publish_github.py` 里 `git pull` 或 `git push` 撞上 `CONNECT tunnel failed / 502 / 超时`，不再直接报错退出，而是先本地提交、再自动调 `push_via_api.py` 走官方 API 补推；输出里出现 `"fallback": {"ok": true}` 就表示已经推上去了。**不要再人工重复 `git commit` + `push_via_api.py`**。只有 git 与 API 两条通道都不通，才保留本地提交等网络恢复。
+**默认走官方 API 通道（2026-11-20 起）**：`publish_github.py` 与 `publish_skill.py` 都先调 `push_via_api.py`（GitHub Git Data API），输出里 `transport=api` 即表示走的是这条；`github.com:443` 长期被掐断，先试 git 只会白等一次超时。API 失败才回落 `git push`（`transport=git`），两条都不通才保留本地提交。要强制走 git 用 `--transport git`。成功后脚本会 `update-ref` 对齐本地跟踪引用，**不要再手工补一次 `git push`**。
 
 **成功后本地会自动对齐**：`git fetch` + `git reset --mixed origin/<branch>`，只动索引和 HEAD，工作树一个字节都不碰。
 
