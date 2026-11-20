@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页（内嵌分句音频，四档语速随选），并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
-version: 2.12.1
+version: 2.13.0
 agent_created: true
 ---
 
@@ -135,8 +135,11 @@ python <skill>/scripts/check_balance.py SPEC --strict
 
 1. **本地图片库**（`.cache/image-library/<词>.<扩展名>`）—— 生成/下载过一次就永久复用，跨篇共享，零联网零费用；
 2. **词光 Word Atlas**（github.com/designfuchen/word-atlas，7298 词插画，CC BY 4.0 可商用）—— 零费用，512px WebP；
-3. **Iconify**（免费开源图标，SVG 仅 300–500 字节）—— 零费用，按 `--icon-map` 指定或自动搜索，补 Word Atlas 没有的具象词；
-4. 都没有：记进 `miss`，交给 ImageGen 生成（**每张 5–10 credits，生成前告知用户**），生成后同样入库。
+3. **免费彩色 emoji 集**（经 Iconify 取：OpenMoji CC BY-SA 4.0 / Fluent Emoji MIT / Twemoji CC-BY 4.0 / Noto Apache-OFL）—— 零费用、自带颜色，具象词优先走这一层，比单色线稿更像插画；
+4. **Iconify 单色图标**（`mdi`、`tabler` 等，SVG 仅几百字节）—— 补 3 没覆盖的抽象词；
+5. 都没有：记进 `miss`，交给 ImageGen 生成（**每张 5–10 credits，生成前告知用户**），生成后同样入库。
+
+**扩源优先于改图**（用户 2026-11-20 定）：词光的插画是照它自己的例句画的，本篇句子另写，语义场景未必对得上。这时**不要修图、不要重绘**——大量资源重绘不划算；应当换来源（彩色 emoji 集、Iconify、ImageGen 兜底），或者干脆不配这张图。
 
 ```bash
 python <skill>/scripts/fetch_images.py SPEC --out OUT
@@ -150,6 +153,23 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 - `run_all.py` 打包听读页时自动把图 base64 内嵌（支持 webp/png/jpg/svg/gif）。卡片里是**小缩略图**，宽度**随卡片等比**：`width: clamp(4.5rem, 34%, 6.5rem)` + `aspect-ratio: 1/1`（实测 359px 卡片 → 104px、306px 卡片 → 93px），靠右陪在释义旁；点图弹**全屏灯箱**看细节（Esc、点遮罩、右上 × 都能关）。卡片内不放全宽大图——2026-11-20 用户反馈"图片显示太大、很割裂"。**也不许按断点写死几档像素**（同一天用户第二次反馈："用固定的太傻了，应该通过比例确定大小"）。没有图就不显示图区，行为不变。
 - **图片清单有三处兜底**，重建 spec 也不会丢图：`spec.images`（`{词干: 文件名}`）→ `img/manifest.json`（`fetch_images.py` 每次自动写）→ 直接扫 `img/` 目录。打包输出里的 `images` / `images_from` 是实际用了几张、来自哪一级。**`images=0` 但 `img/` 里有文件，就是清单对不上，查这三处**（2026-11-20 改措辞重跑生成脚本，整个 `images` 字段被冲掉，出过一份完全没图的成品）。
 - 覆盖率不足的词、或用户只要 PDF 时，跳过配图不影响其他产物。
+
+### 配图核验（硬闸口，2026-11-20 起必须做）
+
+配图只按"词名"匹配，图里画的到底是什么没人看。用户当天发现 `intermediate`（中间的、中级的）被配成手工坊插画、`plot`（情节）配成地形模型、`owing`（由于）配成奔跑小人——**错图比没图更糟**，它会让人记错词义。所以每张图挂上去前必须过目：
+
+```bash
+python <skill>/scripts/check_images.py SPEC                                  # 生成 img/_check.png：每格一图 + 词 + 释义
+python <skill>/scripts/check_images.py SPEC --set hell=ok --set plot=drop    # 逐格记结论
+python <skill>/scripts/check_images.py SPEC --apply                          # 把 drop 的从 spec.images 移除
+python <skill>/scripts/check_images.py SPEC --strict                         # 交付卡口：挂着的图必须全部 ok
+```
+
+- 结论三档：`ok` 留着、`replace` 换源重取、`drop` 不挂。
+- **以词条的文义判断，不是以本篇句子判断**：图要说明这个词，不是说明那句话。
+- `drop` 会写进 `img/image-check.json`，之后 `fetch_images.py` 自动跳过该词，不会又把不合适的图挂回来。
+- `--icon-map` 的指定**优先于**自动匹配（人工决定不能被词光命中盖掉）；`--icon-map icon-map.json` 里可写 `{"invent":"openmoji:light-bulb"}` 这类彩色源。
+- SVG 图标在 PIL 拼图里渲不出来（显示为占位格），这类词要单独渲染看一眼再下结论。
 
 ## 第 4 步：搭配复核（硬闸口，必须真实查证）
 
@@ -371,6 +391,8 @@ python <skill目录>/scripts/publish_skill.py
 - **不交付读起来别扭的句子**：为了塞词把语序拧过来、把从句焊成一长串、生造 recreation fund 这类复合词，都不许交。过不了自然度闸口就重写。
 - **不凭印象声称已复核**：没有台账记录的"我看过了"不算复核。台账里每个结论都必须带真实原句（哪一级都行）和来源；B 级语料要能说清是哪本书哪一节。
 - 不擅自增删用户的词表内容。
+- **不把没核验过的图挂到词上**：配图必须过 `check_images.py` 的对照图，逐格看过才许交付；错图比没图更糟。
+- **不修改、不重绘来源图**：词光/emoji/图标的图直接使用，不裁剪不修图；语义不匹配就换来源或干脆不配，扩大免费来源优先于改图（用户 2026-11-20 明确）。
 - **不按断点写死界面尺寸**：听读页要在手机、平板、电脑上都好用，宽度、间距、字号一律用百分比 / rem / `clamp()` / `aspect-ratio` 跟着容器走，不在 `@media` 里塞几档固定像素。移动端那几样也别删：`env(safe-area-inset-*)` 安全区、`100dvh`、`@media (pointer: coarse)` 放大热区、`-webkit-text-size-adjust`。
 - 不交付未经核对的网页（至少抽检点词后才算完成）。
 - 不在网页里内嵌任何需要账号、付费或上传数据的环节。

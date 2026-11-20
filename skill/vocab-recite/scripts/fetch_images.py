@@ -27,6 +27,11 @@ from pathlib import Path
 ATLAS_JSON = "https://raw.githubusercontent.com/designfuchen/word-atlas/main/data/word-atlas.json"
 ATLAS_IMG = "https://raw.githubusercontent.com/designfuchen/word-atlas/main/public/atlas/img/{id}.webp"
 ICONIFY_SEARCH = "https://api.iconify.design/search?query={q}&limit=8"
+# 免费可商用的彩色图集：openmoji(CC BY-SA 4.0)、fluent-emoji-flat(MIT)、twemoji(CC-BY 4.0)、noto(Apache/OFL)
+# 自带 fill 颜色，不会被 currentColor 染成单色，视觉上比线稿更接近插画
+EMOJI_SETS = ("openmoji", "fluent-emoji-flat", "twemoji", "noto")
+ICONIFY_SEARCH_EMOJI = ("https://api.iconify.design/search?query={q}&limit=8&prefixes="
+                        + ",".join(EMOJI_SETS))
 ICONIFY_JSON = "https://api.iconify.design/{prefix}.json?icons={name}"
 UA = {"User-Agent": "Mozilla/5.0 (vocab-recite skill; personal use)"}
 DEFAULT_CACHE = Path(__file__).resolve().parent.parent / ".cache"
@@ -97,6 +102,24 @@ def iconify_search(word: str) -> str | None:
     return icons[0] if icons else None
 
 
+def emoji_search(word: str) -> str | None:
+    """在免费彩色 emoji 集里找一张：“中间/中级”这类词 emoji 也没有，找不到就不猜。
+
+    词光的插画是照它自己的例句画的，跟本篇句子不一定对得上（2026-11-20 用户指出）；
+    扩大来源比改图划算——这些集合同样免费用、可商用，且是彩色。
+    只在名字与词完全一致（或连字符换空格后一致）时采用，避免拿近似词冒充。
+    """
+    try:
+        data = json.loads(http_bytes(ICONIFY_SEARCH_EMOJI.format(q=urllib.parse.quote(word)), 20))
+    except Exception:  # noqa: BLE001
+        return None
+    for full in data.get("icons") or []:
+        _, _, name = full.partition(":")
+        if name == word or name.replace("-", " ") == word:
+            return full
+    return None
+
+
 def iconify_svg(icon: str, color: str) -> str | None:
     prefix, name = icon.split(":", 1)
     try:
@@ -140,7 +163,19 @@ def main() -> int:
     img_dir.mkdir(parents=True, exist_ok=True)
     library = args.library
 
-    by_source = {"existing": [], "library": [], "atlas": [], "iconify": [], "miss": []}
+    # 核验台账里判了 drop 的词不再配图：否则每跑一次 fetch 都会把不合适的那张挂回来
+    dropped: set[str] = set()
+    ledger_path = img_dir / "image-check.json"
+    if ledger_path.exists():
+        try:
+            entries = json.loads(ledger_path.read_text(encoding="utf-8")).get("entries") or {}
+            dropped = {w.lower() for w, v in entries.items() if (v or {}).get("verdict") == "drop"}
+        except (json.JSONDecodeError, OSError):
+            dropped = set()
+    for w in dropped:
+        images.pop(w, None)
+
+    by_source = {"existing": [], "library": [], "atlas": [], "iconify": [], "miss": [], "skip": []}
     # word-atlas 索引主线程加载一次（首次可能要下 8MB），各词共享只读
     index = load_index(args.cache)
 
@@ -154,6 +189,13 @@ def main() -> int:
         fname = images.get(w)
         if fname and (img_dir / fname).exists() and (img_dir / fname).stat().st_size > 0:
             return w, "existing", fname
+        # 人工在 --icon-map 里指定的图标优先于自动匹配：那是已经看过对照图后的语义决定，
+        # 不能被词光的自动命中盖回去（2026-11-20 intermediate 被配成手工坊插画就是这么漏的）
+        forced = icon_map.get(w)
+        if forced:
+            svg = iconify_svg(forced, args.color)
+            if svg:
+                return w, "iconify", svg
         lib = find_in_library(library, w)
         if lib:
             return w, "library", lib
@@ -166,7 +208,7 @@ def main() -> int:
             if raw:
                 return w, "atlas", raw
         if not args.no_iconify:
-            icon = icon_map.get(w) or iconify_search(w)
+            icon = icon_map.get(w) or emoji_search(w) or iconify_search(w)
             if icon:
                 svg = iconify_svg(icon, args.color)
                 if svg:
@@ -178,6 +220,9 @@ def main() -> int:
         results = list(pool.map(prepare, target))
 
     for w, source, data in results:
+        if w in dropped:
+            by_source["skip"].append(w)
+            continue
         by_source[source].append(w)
         if source == "existing":
             save_to_library(library, w, img_dir / str(data))
