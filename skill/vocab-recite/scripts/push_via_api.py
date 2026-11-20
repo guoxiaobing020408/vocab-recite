@@ -178,6 +178,127 @@ def blob_entry(repo: Path, path: str) -> dict:
     return {"path": path, "mode": mode, "sha": sha, "data": content.stdout}
 
 
+def remote_tree_map(api: Api, tree_sha: str) -> dict:
+    """远端某棵目录树的全量清单：path -> (mode, blob sha)。"""
+    tree = api.call("GET", api.repo_path(f"/git/trees/{tree_sha}?recursive=1"))
+    if tree.get("truncated"):
+        raise RuntimeError("远端目录树过大被 API 截断，这条降级路径不适用，等网络恢复走 git push")
+    out: dict[str, tuple[str, str]] = {}
+    for node in tree.get("tree") or []:
+        if node.get("type") == "blob":
+            out[node["path"]] = (node.get("mode") or "100644", node["sha"])
+    return out
+
+
+def local_tree_map(repo: Path) -> dict:
+    """本地 HEAD 的全量清单：path -> (mode, blob sha)。"""
+    proc = run_git(repo, "ls-tree", "-r", "-z", "HEAD")
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr or proc.stdout).strip()[:300])
+    out: dict[str, tuple[str, str]] = {}
+    for chunk in (proc.stdout or "").split("\x00"):
+        if not chunk.strip():
+            continue
+        meta, path = chunk.split("\t", 1)
+        mode, kind, sha = meta.split()
+        if kind == "blob":
+            out[path] = (mode, sha)
+    return out
+
+
+def push_by_tree_diff(api: Api, repo: Path, branch: str, base: str,
+                      message: str | None, dry_run: bool, keep_local: bool) -> int:
+    """本地没有远端基准提交时（git 传输出不通、又 fetch 不下来）的降级路径。
+
+    不碰本地历史：拿远端这棵树的文件清单和本地 HEAD 逐文件比 blob sha，
+    只把真正变了的传上去，再以远端基准为父建一个新提交。
+    主站被挡时这是唯一走得通的路，不能因为"缺 base"就整个放弃。
+    """
+    try:
+        base_commit = api.call("GET", api.repo_path(f"/git/commits/{base}"))
+        base_tree = (base_commit.get("tree") or {}).get("sha")
+        if not base_tree:
+            return emit({"ok": False, "code": EXIT_WRITE, "message": "基准提交里没有目录树"}, EXIT_WRITE)
+        remote = remote_tree_map(api, base_tree)
+        local = local_tree_map(repo)
+    except RuntimeError as exc:
+        return emit({"ok": False, "code": EXIT_WRITE, "message": str(exc)}, EXIT_WRITE)
+    except urllib.error.HTTPError as exc:
+        return emit({"ok": False, "code": EXIT_WRITE, "message": f"读取远端目录树失败：{exc.code}"}, EXIT_WRITE)
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return emit({"ok": False, "code": EXIT_UNREACHABLE, "message": f"读取远端目录树中断：{exc}"}, EXIT_UNREACHABLE)
+
+    added = sorted(p for p, (_, sha) in local.items() if remote.get(p, ("", ""))[1] != sha)
+    removed = sorted(p for p in remote if p not in local)
+    plan = {"slug": api.slug, "branch": branch, "base": base,
+            "mode": "tree-diff（本地无基准提交，按文件 sha 直接比对）",
+            "files_to_upload": added, "files_to_delete": removed, "repo_path": str(repo)}
+
+    if not added and not removed:
+        plan["message"] = "远端与本地内容完全一致，无需推送"
+        return emit({"ok": True, "code": EXIT_OK, **plan}, EXIT_OK)
+    if dry_run:
+        plan["message"] = "dry-run：未上传、未建提交、未动远端"
+        return emit({"ok": True, "code": EXIT_OK, **plan}, EXIT_OK)
+
+    entries: list[dict] = []
+    for path in added:
+        mode, sha = local[path]
+        content = run_git(repo, "cat-file", "blob", sha, binary=True)
+        if content.returncode != 0:
+            return emit({"ok": False, "code": EXIT_UPLOAD, "file": path,
+                         "message": "读取本地内容失败", **plan}, EXIT_UPLOAD)
+        payload = base64.b64encode(content.stdout).decode("ascii")
+        try:
+            blob = api.call("POST", api.repo_path("/git/blobs"),
+                            {"content": payload, "encoding": "base64"})
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:300]
+            return emit({"ok": False, "code": EXIT_UPLOAD, "file": path,
+                         "message": f"上传失败：{exc.code}", "detail": detail, **plan}, EXIT_UPLOAD)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            return emit({"ok": False, "code": EXIT_UNREACHABLE, "file": path,
+                         "message": f"上传中断：{exc}", **plan}, EXIT_UNREACHABLE)
+        entries.append({"path": path, "mode": mode, "type": "blob", "sha": blob["sha"]})
+
+    for path in removed:
+        entries.append({"path": path, "mode": remote[path][0], "type": "blob", "sha": None})
+
+    try:
+        tree = api.call("POST", api.repo_path("/git/trees"),
+                        {"base_tree": base_tree, "tree": entries})
+        commit = api.call("POST", api.repo_path("/git/commits"), {
+            "message": message or "materials: 经 API 通道推送（tree-diff 模式）",
+            "tree": tree["sha"],
+            "parents": [base],
+        })
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:300]
+        return emit({"ok": False, "code": EXIT_WRITE, "message": f"建树或建提交失败：{exc.code}",
+                     "detail": detail, **plan}, EXIT_WRITE)
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return emit({"ok": False, "code": EXIT_UNREACHABLE, "message": f"建树或建提交中断：{exc}", **plan}, EXIT_UNREACHABLE)
+
+    new_sha = commit["sha"]
+    plan["remote_commit"] = new_sha[:10]
+    try:
+        api.call("PATCH", api.repo_path(f"/git/refs/heads/{branch}"),
+                 {"sha": new_sha, "force": False})
+        plan["ref_action"] = "moved"
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:300]
+        return emit({"ok": False, "code": EXIT_WRITE, "message": f"移动分支失败：{exc.code}",
+                     "detail": detail, **plan}, EXIT_WRITE)
+
+    if not keep_local:
+        moved = run_git(repo, "update-ref", f"refs/remotes/origin/{branch}", new_sha)
+        plan["local_note"] = ("已更新 origin 跟踪指针，本地 HEAD 未动"
+                              "（历史等下次网络恢复 pull 时收敛）"
+                              if moved.returncode == 0 else "更新 origin 指针失败，不影响远端")
+    plan["message"] = "已通过 API 通道推送（tree-diff 模式）"
+    return emit({"ok": True, "code": EXIT_OK, **plan}, EXIT_OK)
+
+
 def build_commit_message(commits: list[dict], override: str | None) -> str:
     if override:
         return override
@@ -270,9 +391,10 @@ def main() -> int:
     if not local_object_exists(repo, base):
         fetch = run_git(repo, "fetch", "origin", branch)
         if fetch.returncode != 0 or not local_object_exists(repo, base):
-            return emit({"ok": False, "code": EXIT_NOTHING,
-                         "message": "本地缺少远端基准提交，请先 git fetch",
-                         "base": base}, EXIT_NOTHING)
+            # git 传输出不通、本地又没这个基准提交：不清零，改用「远端树 vs 本地树」直接比对。
+            # 这条通道存在的意义就是主站被挡时也能推，所以不能卡在"缺 base"上。
+            return push_by_tree_diff(api, repo, branch, base, args.message,
+                                     args.dry_run, args.keep_local)
 
     try:
         commits = unpushed_commits(repo, base)

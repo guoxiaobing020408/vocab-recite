@@ -2893,6 +2893,294 @@
       "source": "Merriam-Webster s.v. propose（词条例句）；另 Ludwig 精确检索 60 条报刊原句，如 NYT 2001-08-05 “an attempt to propose a plan that voters would reject” · https://www.merriam-webster.com/dictionary/propose",
       "sentence": "So we proposed a plan to reverse the decline within six months.",
       "date": "2026-11-18"
+    },
+    {
+      "word": "renew",
+      "status": "confirmed",
+      "ok": [
+        "renewing\\s+the\\s+lease"
+      ],
+      "bad": [],
+      "evidence": "Sami was going to renew the lease.",
+      "source": "local corpus（Tatoeba，spoken）· 检索 renew the lease",
+      "sentence": "We got the keys back, so we're renewing the lease on Friday.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "hell",
+      "status": "confirmed",
+      "ok": [
+        "hell\\s+last\\s+winter"
+      ],
+      "bad": [],
+      "evidence": "I worked for her for two years and she made my life hell.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/hell（make someone's life hell）",
+      "sentence": "Good. That landlord made our lives hell last winter.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "consistent",
+      "status": "confirmed",
+      "ok": [
+        "consistent\\s+figure\\s+from"
+      ],
+      "bad": [],
+      "evidence": "There has been a consistent increase in burglaries round here.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/consistent",
+      "sentence": "We never got a consistent figure from him. It changed every month.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "owing",
+      "status": "confirmed",
+      "ok": [
+        "owing\\s+to\\s+his"
+      ],
+      "bad": [],
+      "evidence": "His death was owing to his reckless driving.",
+      "source": "local corpus（Tatoeba，spoken）· 检索 owing to his",
+      "sentence": "We still paid on time, owing to his threats.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "eliminate",
+      "status": "confirmed",
+      "ok": [
+        "eliminated\\s+the\\s+debt"
+      ],
+      "bad": [],
+      "evidence": "The UK hopes other countries will support its proposals to eliminate debt owed by the poorest African states.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/eliminate（Business English 义项）",
+      "sentence": "Not this year. I've eliminated the debt on the lights.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "scrape",
+      "status": "confirmed",
+      "ok": [
+        "scraped\\s+the\\s+old"
+      ],
+      "bad": [],
+      "evidence": "We'll have to scrape the snow off the car before we go out in it.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/scrape",
+      "sentence": "We scraped the old paint off the doors ourselves last spring.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "assemble",
+      "status": "confirmed",
+      "ok": [
+        "assemble\\s+the\\s+new"
+      ],
+      "bad": [],
+      "evidence": "He has a job assembling furniture in a warehouse.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/assemble",
+      "sentence": "Good, but first we have to assemble the new stage set.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "specification",
+      "status": "confirmed",
+      "ok": [
+        "specification\\s+calls\\s+for"
+      ],
+      "bad": [],
+      "evidence": "But the wind tunnel specifications called for this wall to be able to withstand seventy-five pounds a square foot.",
+      "source": "https://www.ldoceonline.com/dictionary/specification",
+      "sentence": "The specification calls for four lamps, but the hall has two sockets.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "allowance",
+      "status": "confirmed",
+      "ok": [
+        "allowance\\s+for\\s+the"
+      ],
+      "bad": [],
+      "evidence": "The budget makes allowances for extra staff when needed.",
+      "source": "https://www.ldoceonline.com/dictionary/allowance（make allowances for sth）",
+      "sentence": "Then we'll make allowance for the dark and light only the front of the stage.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "variable",
+      "status": "confirmed",
+      "ok": [
+        "variable\\s+this\\s+week"
+      ],
+      "bad": [],
+      "evidence": "The weather here is likely to be very variable.",
+      "source": "https://www.ldoceonline.com/dictionary/variable",
+      "sentence": "Is the weather really that variable this week?",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "plot",
+      "status": "confirmed",
+      "ok": [
+        "the\\s+plot"
+      ],
+      "bad": [],
+      "evidence": "The movie's plot hinges on a case of mistaken identity.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/plot",
+      "sentence": "The play opens with a storm, so cold air helps the plot.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "defy",
+      "status": "confirmed",
+      "ok": [
+        "defy\\s+belief"
+      ],
+      "bad": [],
+      "evidence": "The chaos at the airport defies description.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/defy（defy belief/description/explanation）",
+      "sentence": "That storm scene still needs work. It has to defy belief.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "despite",
+      "status": "confirmed",
+      "ok": [
+        "despite\\s+the\\s+thunder"
+      ],
+      "bad": [],
+      "evidence": "Despite repeated assurances that the product is safe, many people have stopped buying it.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/despite",
+      "sentence": "It got laughs last time, despite the thunder tape.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "invent",
+      "status": "confirmed",
+      "ok": [
+        "invent\\s+a\\s+better"
+      ],
+      "bad": [],
+      "evidence": "I wish someone would invent an everlasting light bulb.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/invent",
+      "sentence": "So let's invent a better sound. Real hail on a metal sheet, maybe.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "hail",
+      "status": "confirmed",
+      "ok": [
+        "hail\\s+on\\s+a"
+      ],
+      "bad": [],
+      "evidence": "There will be widespread showers of rain, hail and sleet.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/hail（noun，冰雹）",
+      "sentence": "So let's invent a better sound. Real hail on a metal sheet, maybe.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "reproduce",
+      "status": "confirmed",
+      "ok": [
+        "reproduce\\s+that\\s+noise"
+      ],
+      "bad": [],
+      "evidence": "With a good set of speakers, you can reproduce the orchestra's sound in your own home.",
+      "source": "https://www.ldoceonline.com/dictionary/reproduce",
+      "sentence": "Would a tray of ice reproduce that noise?",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "intermediate",
+      "status": "confirmed",
+      "ok": [
+        "intermediate\\s+step\\s+before"
+      ],
+      "bad": [],
+      "evidence": "Uranium ore is generally processed close to the mine into yellowcake, which is an intermediate step in the processing of uranium.",
+      "source": "local corpus（SimpleWiki，written）· 检索 intermediate step",
+      "sentence": "Close enough. It's an intermediate step before we buy a real thunder sheet.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "thoughtful",
+      "status": "confirmed",
+      "ok": [
+        "thoughtful\\s+than\\s+our"
+      ],
+      "bad": [],
+      "evidence": "I wish the children would be more thoughtful about where they put their litter.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/thoughtful",
+      "sentence": "You're more thoughtful than our old director ever was.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "agreeable",
+      "status": "confirmed",
+      "ok": [
+        "agreeable\\s+man"
+      ],
+      "bad": [],
+      "evidence": "an agreeable young man",
+      "source": "https://www.ldoceonline.com/dictionary/agreeable",
+      "sentence": "He was never an agreeable man. He fought every idea we had.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "cease",
+      "status": "confirmed",
+      "ok": [
+        "ceased\\s+rehearsing\\s+whenever"
+      ],
+      "bad": [],
+      "evidence": "the decision to cease using CFCs in packaging",
+      "source": "https://www.ldoceonline.com/dictionary/cease（cease doing sth）",
+      "sentence": "True. We ceased rehearsing whenever he lost his temper.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "encounter",
+      "status": "confirmed",
+      "ok": [
+        "encountered\\s+the\\s+same"
+      ],
+      "bad": [],
+      "evidence": "But recently Julia has been encountering difficulties.",
+      "source": "https://www.ldoceonline.com/dictionary/encounter（encounter problems/difficulties）",
+      "sentence": "And we encountered the same problem the next morning.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "reconcile",
+      "status": "confirmed",
+      "ok": [
+        "reconciled\\s+our\\s+differences"
+      ],
+      "bad": [],
+      "evidence": "Each differs in some respects from the others, and no attempt has been made to reconcile those differences.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/reconcile（Cambridge English Corpus 例句）",
+      "sentence": "At least we reconciled our differences before he left.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "ease",
+      "status": "confirmed",
+      "ok": [
+        "eased\\s+the\\s+pressure"
+      ],
+      "bad": [],
+      "evidence": "A decisive win would certainly help to ease the pressure on the team's captain.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/ease",
+      "sentence": "So the new funding has eased the pressure on us.",
+      "date": "2026-11-20"
+    },
+    {
+      "word": "glow",
+      "status": "confirmed",
+      "ok": [
+        "warm\\s+glow"
+      ],
+      "bad": [],
+      "evidence": "She felt a warm glow of satisfaction.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/glow",
+      "sentence": "It will. The new lamps give the stage a warm glow.",
+      "date": "2026-11-20"
     }
   ]
 }

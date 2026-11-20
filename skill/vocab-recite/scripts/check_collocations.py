@@ -13,9 +13,14 @@
 
 用法：
   check_collocations.py SPEC                          体检
+  check_collocations.py SPEC --auto                   先让本地语料自己判，剩下的才导出清单
   check_collocations.py SPEC --pending pending.json  把待复核的词导出成清单
   check_collocations.py SPEC --record pending.json    把填好的结论写进台账
   check_collocations.py SPEC --strict                 交付前定稿：0 待复核 + 全覆盖
+
+--auto 是本机 345 万句语料库能给出真实原句时的自动入账：命中够多、语域又对得上，
+就把那句原文当 evidence、把语域和检索片段写进 source，直接落台账，不再占用人工。
+捞不到原句的（多是正式书面说法）才留在清单里，交给人去查词典或雅思语料。
 
 规则说明见 references/collocation-rules.md，复核方法见 references/collocation-verify.md。
 """
@@ -23,10 +28,13 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
+import io
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import quote_plus
 
@@ -329,6 +337,63 @@ def build_pending(report: dict, spec_path: Path) -> dict:
     }
 
 
+def spec_registers(spec: dict) -> set[str]:
+    """这篇该用什么语域的原句：两人以上说话就是对白，只认口语句；否则看 spec 自己标的。"""
+    speakers = spec.get("speakers")
+    if isinstance(speakers, (dict, list)) and len(speakers) >= 2:
+        return {"spoken"}
+    roles = {str(ln.get("who") or ln.get("speaker") or "").strip() for ln in spec.get("lines", [])}
+    roles.discard("")
+    if len(roles) >= 2:
+        return {"spoken"}
+    reg = str(spec.get("register") or "").strip().lower()
+    if reg in ("spoken", "written", "academic"):
+        return {reg}
+    return {"spoken", "written", "academic"}
+
+
+def inflected_in(text: str, word: str) -> bool:
+    """原句里是否真的出现了这个词（允许常见屈折形）。
+
+    语料检索会做屈折归一，assemble 会连带捞出 assembly、variable 会捞出 variations——
+    那不是这个词的用法。入账前必须逐字核对，不能拿近形词的原句充当依据。
+    """
+    stem = re.escape(word.lower().strip())
+    return bool(re.search(rf"\b{stem}(?:s|es|ed|d|ing|ly|ies|ier|iest|er|est)?\b",
+                          (text or "").lower()))
+
+
+def autoconfirm(queue: dict, spec: dict, min_hits: int = 1, min_words: int = 4) -> tuple[list, list]:
+    """本地语料已经给出真实原句的，直接判 ok 入账；剩下的才留给人。
+
+    判据对齐 collocation-verify.md 的 C 级证据：同句型在语料里命中 >= min_hits，
+    样例的语域与本篇一致（对白就不能拿书面范文顶）、长度够一句话、且句子里真的
+    出现目标词本身（挡住屈折归一带来的近形词）。
+    evidence 抄语料原文、source 写语域＋命中数＋检索片段，台账里能回溯到具体那句话。
+    """
+    want = spec_registers(spec)
+    auto, left = [], []
+    for item in queue.get("items", []):
+        word = item.get("word", "")
+        corpus = item.get("corpus") or {}
+        best = corpus.get("best") or {}
+        hits = int(best.get("hits") or 0)
+        samples = [s for s in (corpus.get("samples") or [])
+                   if str(s.get("register") or "").lower() in want
+                   and len((s.get("text") or "").split()) >= min_words
+                   and inflected_in(s.get("text", ""), word)]
+        text = " ".join((samples[0].get("text") or "").split()) if samples else ""
+        if hits >= min_hits and text:
+            item["confirm"] = "ok"
+            item["evidence"] = text
+            item["source"] = (f"local corpus（{samples[0].get('register', '')}，"
+                              f"{hits} 条命中）· 检索 {best.get('phrase', '')}")
+            auto.append(word)
+        else:
+            left.append(word)
+    return auto, left
+
+
 def record(pending_path: Path, ledger_path: Path, today: dt.date) -> int:
     pending = json.loads(pending_path.read_text(encoding="utf-8"))
     ledger = load_json(ledger_path, {"version": 1, "entries": []})
@@ -390,6 +455,8 @@ def main() -> int:
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER, help="复核台账")
     parser.add_argument("--strict", action="store_true",
                         help="交付前定稿：0 待复核，且每个目标词都有复核结论")
+    parser.add_argument("--auto", action="store_true",
+                        help="先用本地语料自动判：命中够多且语域对得上的直接入账，只把剩下几条导出清单")
     parser.add_argument("--pending", type=Path, help="把待复核的词导出成清单，逐条联网核对")
     parser.add_argument("--record", type=Path, help="把填好的清单回写台账")
     parser.add_argument("--json", action="store_true", help="只输出 JSON")
@@ -406,6 +473,21 @@ def main() -> int:
     data = load_json(args.data, {"words": {}})
     ledger = load_json(args.ledger, {"version": 1, "entries": []})
     report = check(spec, data, ledger, today)
+
+    auto_confirmed, auto_left = [], []
+    if args.auto:
+        queue = build_pending(report, args.spec)
+        auto_confirmed, auto_left = autoconfirm(queue, spec)
+        if auto_confirmed:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir) / "auto-pending.json"
+                tmp.write_text(json.dumps(queue, ensure_ascii=False), encoding="utf-8")
+                # record 会往 stdout 打一段 JSON，这里静音，免得混进体检结果
+                with contextlib.redirect_stdout(io.StringIO()):
+                    record(tmp, args.ledger, today)
+            ledger = load_json(args.ledger, {"version": 1, "entries": []})
+            report = check(spec, data, ledger, today)
+        report["auto"] = {"confirmed": auto_confirmed, "left": auto_left}
 
     fails = [r for r in report["results"] if r["verdict"] == "fail"]
     reviews = [r for r in report["results"] if r["verdict"] == "review"]
@@ -429,6 +511,12 @@ def main() -> int:
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
+        if auto_confirmed:
+            print(f"本地语料自动入账 {len(auto_confirmed)}/{len(auto_confirmed) + len(auto_left)} 条："
+                  f"{', '.join(auto_confirmed)}")
+        if auto_left:
+            print(f"语料捞不到原句、留给人工的 {len(auto_left)} 条：{', '.join(auto_left)}")
+            print("  （这类多是正式书面说法，按 B 级证据查词典或雅思语料，别当它错）")
         for r in fails:
             print(f"[硬伤] {r['word']}: {r['why']}")
             print(f"       正确搭配：{r.get('slot', '')}")

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""一条命令跑完本地生产：文字版+PDF、四档音频、可点击听读页、四档连读 MP3。
+"""一条命令跑完本地生产：文字版+PDF、可点击听读页（内嵌分句音频）。
 
+整段连读 MP3（跟读/四级/六级/雅思）已按用户要求停用，默认不生成；需要时加 --merge。
 出 PDF 要等 Edge 冷启动十几秒，这段时间本来闲着，所以 PDF 与音频并行跑，
-之后依次打包网页、拼连读音频。各步脚本仍可单独调用。
+之后打包听读页。各步脚本仍可单独调用。
 
 只生产本地文件，不推送仓库。推送是单独一步，见 SKILL.md 第 7 步。
 生成前先跑搭配复核（--strict），没过就停，不产出半成品。
@@ -94,6 +95,8 @@ def main() -> int:
     parser.add_argument("--no-library", action="store_true", help="不重建跨篇生词库与复习页")
     parser.add_argument("--serial", action="store_true",
                         help="PDF 与音频串行（默认并行；两者抢磁盘 IO 时串行反而更快）")
+    parser.add_argument("--merge", action="store_true",
+                        help="额外合并整段连读 MP3（跟读/四级/六级/雅思四档）；用户已停用该交付，默认不生成")
     parser.add_argument("--library-root", type=Path, default=None,
                         help="生词库根目录（含多篇成品），默认取 spec 的上级目录")
     args = parser.parse_args()
@@ -240,12 +243,14 @@ def main() -> int:
             report["layout"] = {"pages": info.get("pages"), "limit": info.get("limit"),
                                 "problems": info.get("problems") or []}
 
-    # 后处理三个脚本单跑都在 1.5 秒内，就地在本进程串行跑，
-    # 省掉三次 Python 启动（每次含 sitecustomize 约 1.3 秒），比"各自开子进程再并行"更短。
-    for step_name, module, argv in [
-        ("pack", "pack_player", [str(spec), "--audio", str(out), "--out", str(out)]),
-        ("merge", "merge_audio", [str(spec), "--out", str(out)]),
-    ]:
+    # 后处理脚本单跑都在 1.5 秒内，就地在本进程串行跑，
+    # 省掉多次 Python 启动（每次含 sitecustomize 约 1.3 秒），比"各自开子进程再并行"更短。
+    # 整段连读 MP3（跟读/四级/六级/雅思）用户已停用：分句音频仍内嵌在听读页里，随时能听，
+    # 那四档只是重复封装，白白多花几十秒、多推几 MB。需要时加 --merge。
+    post_steps = [("pack", "pack_player", [str(spec), "--audio", str(out), "--out", str(out)])]
+    if args.merge:
+        post_steps.append(("merge", "merge_audio", [str(spec), "--out", str(out)]))
+    for step_name, module, argv in post_steps:
         step_mark = time.time()
         rc, out_s = run_inproc(module, argv)
         report["steps"].append({"step": step_name, "returncode": rc,

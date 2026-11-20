@@ -60,6 +60,25 @@ def network_ok(timeout: float = 3.0) -> bool:
         return False
 
 
+def corpus_stat() -> dict:
+    """本地语料库概况：总句数与各语域句数。库不存在时返回空字典。"""
+    db = Path(__file__).resolve().parent.parent / ".cache" / "corpus" / "corpus.sqlite"
+    if not db.is_file():
+        return {}
+    import sqlite3
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            rows = con.execute("SELECT reg, COUNT(*) FROM sent GROUP BY reg").fetchall()
+        finally:
+            con.close()
+    except Exception:
+        return {}
+    by_reg = {(row[0] or "unknown"): int(row[1]) for row in rows}
+    total = sum(by_reg.values())
+    return {"total": total, "by_reg": by_reg} if total else {}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="只读检查运行环境")
     parser.add_argument("--no-network", action="store_true", help="跳过联网探测")

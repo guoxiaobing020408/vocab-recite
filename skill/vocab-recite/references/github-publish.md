@@ -164,6 +164,8 @@ python <skill目录>/scripts/push_via_api.py              # 真推
 - **不用第三方镜像或加速中转**。那类服务要求你交出令牌和目标地址，私有仓库等于把钥匙递出去，且留档不受你控制。
 - 目标仓库不是私有仓库时脚本会打一行警告。
 
+**主站被挡时全自动兜底（2026-11-20 起）**：`publish_github.py` 里 `git pull` 或 `git push` 撞上 `CONNECT tunnel failed / 502 / 超时`，不再直接报错退出，而是先本地提交、再自动调 `push_via_api.py` 走官方 API 补推；输出里出现 `"fallback": {"ok": true}` 就表示已经推上去了。**不要再人工重复 `git commit` + `push_via_api.py`**。只有 git 与 API 两条通道都不通，才保留本地提交等网络恢复。
+
 **成功后本地会自动对齐**：`git fetch` + `git reset --mixed origin/<branch>`，只动索引和 HEAD，工作树一个字节都不碰。
 
 **对齐失败的例外（2026-11-17 实际遇到）**：`github.com` 被挡、只有 `api.github.com` 通时，API 推送能成功，但随后的 `git fetch` 也会失败，输出 `"local_reset": "fetch 失败，本地指针未动"`。此时远端多了一个提交，而本地 HEAD 停在原提交上——**内容一致（两边的 tree 哈希相同），但不是远端的祖先**。
@@ -172,7 +174,7 @@ python <skill目录>/scripts/push_via_api.py              # 真推
 
 1. 本地还有没推上去的提交（比如之后又改了文档）：`git fetch origin && git rebase origin/main && git push`——rebase 保留你的提交，**不要用 `reset --hard`**，那会把本地提交丢出分支。
 2. 本地没有额外提交：`git fetch origin && git reset --hard origin/main` 即可（未跟踪文件不受影响）。
-3. 与此同时，`push_via_api.py` 会因为本地缺少远端基准提交而报 code 4，属正常，先 fetch 再跑。
+3. 本地缺远端基准提交、fetch 又不通时，`push_via_api.py` 会自动降级成 **tree-diff 模式**（2026-11-20 起）：直接拿远端这棵树的文件清单和本地 HEAD 逐文件比 blob sha，只传变化的那几个文件，再以远端基准为父建新提交。所以不再需要先 fetch，输出里会带 `"mode": "tree-diff（本地无基准提交，按文件 sha 直接比对）"`。
 
 **退出码**：
 
@@ -181,7 +183,7 @@ python <skill目录>/scripts/push_via_api.py              # 真推
 | 0 | 成功，或本地无待推内容 | 收工 |
 | 2 | 配置或令牌有问题 | 按提示补配置；交付照常完成 |
 | 3 | `api.github.com` 也不可达 | 这条路也堵死了，保留本地提交，等网络恢复 |
-| 4 | 无待推内容 / 缺基准提交 / 远端还没有该分支 | 先 `git fetch`；首条历史用 `git push` |
+| 4 | 无待推内容 / 远端还没有该分支 | 首条历史用 `git push`；缺基准提交已会自动走 tree-diff，不再报这个错 |
 | 5 | 上传文件内容失败 | 看返回的 `file` 定位是哪个文件 |
 | 6 | 建树、建提交或移动分支失败 | 看 `detail`；远端可能已有并发提交，重新跑一次 |
 

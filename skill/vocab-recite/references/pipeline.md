@@ -38,7 +38,7 @@ python <skill>/scripts/run_all.py     SPEC --out OUT --pdf --browser <browser路
 python <skill>/scripts/build_material.py SPEC --out OUT --pdf --browser <browser路径>
 python <skill>/scripts/make_audio.py  SPEC --out OUT   # 句子×档位 + 单词，写入 wpm.json
 python <skill>/scripts/pack_player.py SPEC --audio OUT --out OUT
-python <skill>/scripts/merge_audio.py SPEC --out OUT   # 每档拼一整段 MP3
+python <skill>/scripts/merge_audio.py SPEC --out OUT   # 每档拼一整段 MP3（已停用，仅 --merge 时用）
 python <skill>/scripts/publish_github.py OUT --slug <slug>   # 默认执行，失败不影响交付
 python <skill>/scripts/publish_skill.py                      # 改完技能后同步本体到 skill/
 python <skill>/scripts/push_via_api.py                        # 仅当 git push 被挡且 api.github.com 可达时用
@@ -68,7 +68,7 @@ Python 3.8）；默认的 `python` 是 3.13 且只有 pypdf，同样 23 册要�
 | build_material.py | 文字版 .md、背诵页 .html、可选 .pdf | 0 成功；2 spec 错误；3 缺词条；4 PDF 失败 |
 | make_audio.py | l01_A_cet4.mp3 等、words/*.mp3、wpm.json | 0 成功；2 缺 edge-tts；5 部分失败 |
 | pack_player.py | 听读页 .html（音频内嵌） | 0 成功；5 句子音频不全 |
-| merge_audio.py | `<标题>-跟读.mp3` 等四档整段音频 | 0 成功；3 缺分句音频或帧头无法解析 |
+| merge_audio.py | `<标题>-跟读.mp3` 等四档整段音频（2026-11-20 起不再交付，默认不跑） | 0 成功；3 缺分句音频或帧头无法解析 |
 | publish_github.py | 私有仓库内的一次提交 | 见 github-publish.md 的码表 |
 | publish_skill.py | 技能本体同步到仓库 `skill/<name>/` | 0 已同步或无变化；2 配置缺失；3 仓库不可用；4 不是技能包；6 已提交未推送 |
 | push_via_api.py | 走 GitHub 官方 API 提交，绕过 git 协议 | 0 成功或无待推；2 配置/令牌；3 API 不可达；4 无可推内容；5 上传失败；6 建树/提交/移动分支失败 |
@@ -76,14 +76,14 @@ Python 3.8）；默认的 `python` 是 3.13 且只有 pypdf，同样 23 册要�
 - `make_audio.py` 可重跑补齐：句子按「文本+音色+语速」签名缓存到 `.audio_manifest.json`，单词按文件是否存在判断，已成功的一律跳过。
 - 音频并发数默认 8，可用 `--concurrency` 调整；实测并发 10 仍全部成功，再往上没有明显收益。
 - 播放层 `AP` 统一把内嵌音频转成 Blob URL 再交给播放器，并保留 Web Audio 解码兜底、单通道互斥（句子与点词共用一个通道，点词会中断连播）。实测 data URI 直喂在 Edge 与 iPad 上也能播，Blob 路径属加固而非修 bug，不要把它当成兼容性问题的必然解法。
-- 整段 MP3（`merge_audio.py`）是给「根本不执行脚本」的环境兜底：iPad 文件 App、车机、U 盘、手环。配合背诵页 PDF 即可完成整套练习，不依赖任何浏览器。
+- 整段 MP3（`merge_audio.py`）原本是给「根本不执行脚本」的环境兜底：iPad 文件 App、车机、U 盘、手环。**用户 2026-11-20 明确不要再出这四档**：分句音频已经内嵌在听读页里，四档只是重复封装，还多花几十秒、多推几 MB。默认不生成，需要时加 `--merge`。
 - `--allow-missing` 只在用户明确接受降级时使用，输出必须标注缺失项。
 
 ## 标准顺序
 
 1. 环境检查 → 按结果路由（见 SKILL.md）。
 2. 写故事/对话（按 content-rules），写 spec.json。
-3. `run_all.py --pdf` → 文字版 + 背诵页 + PDF + 全部音频 + 单文件听读页 + 四档整段 MP3，整篇约 45 秒（网络顺畅时 42 秒上下）。
+3. `run_all.py --pdf` → 文字版 + 背诵页 + PDF + 分句音频 + 单文件听读页（不出整段 MP3），整篇约 40 秒（网络顺畅时 35 秒上下）。
 4. 核对：打开 PDF 截图检查版式；打开听读页抽 3 个词点一遍确认弹卡内容。
 5. `publish_github.py` → 推送本次成品到私有仓库（默认执行，失败只记录不阻塞）。
 
@@ -118,6 +118,6 @@ Python 3.8）；默认的 `python` 是 3.13 且只有 pypdf，同样 23 册要�
 
 ## 交付物命名
 
-一篇材料一个目录：`<工作目录>/vocab-story/<日期>-<slug>/`，各脚本命令的 `--out` 全部指向它。目录内成品固定七件：`<标题>-文字版.md`、`<标题>.pdf`、`<标题>-听读页.html`（音频已内嵌），以及四档整段音频 `<标题>-跟读.mp3`、`<标题>-四级.mp3`、`<标题>-六级.mp3`、`<标题>-雅思.mp3`。文字版必须在聊天里贴出全文。
+一篇材料一个目录：`<工作目录>/vocab-story/<日期>-<slug>/`，各脚本命令的 `--out` 全部指向它。目录内成品固定三件：`<标题>-文字版.md`、`<标题>.pdf`、`<标题>-听读页.html`（分句音频已内嵌，四档语速在页面里换）。四档整段 MP3 自 2026-11-20 起不再交付。文字版必须在聊天里贴出全文。
 
-同一目录也是推送单元：`publish_github.py` 复制时自动跳过 `spec.json`、`wpm.json`、`.audio_manifest.json`、`words/`、`audio*/`、`wordaudio*/`、`__pycache__`、`*.pyc`，以及分句音频 `l01_A_cet4.mp3` 这类中间文件；四档整段 MP3 属于成品，照常提交进 `materials/<日期>-<slug>/`。所以中间文件可以放心留在同一目录里。
+同一目录也是推送单元：`publish_github.py` 复制时自动跳过 `spec.json`、`wpm.json`、`.audio_manifest.json`、`words/`、`audio*/`、`wordaudio*/`、`__pycache__`、`*.pyc`，以及分句音频 `l01_A_cet4.mp3` 这类中间文件；整段 MP3 现在按中间产物排除，也不进仓库。所以中间文件可以放心留在同一目录里。

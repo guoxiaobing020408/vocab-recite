@@ -20,8 +20,8 @@ CONFIG_PATH = Path.home() / ".workbuddy" / "vocab-recite" / "github.json"
 INTERMEDIATE_SUFFIXES = {".pyc", ".wav", ".mp3", ".m4a", ".flac", ".aac"}
 # 产出过程中用到的临时脚本与日志，一律不进仓库
 INTERMEDIATE_SUFFIXES_EXTRA = {".py", ".json", ".log", ".txt"}
-# 目录名：临时试听、试听对比、分词音频等
-IGNORED_DIR_PREFIXES = ("audio", "wordaudio", "voice-demo", "tmp", "temp", ".git")
+# 目录名：临时试听、试听对比、分词音频、单词发音等
+IGNORED_DIR_PREFIXES = ("audio", "wordaudio", "words", "voice-demo", "tmp", "temp", ".git")
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -132,9 +132,12 @@ MERGED_LEVEL_LABELS = {"跟读", "四级", "六级", "雅思"}
 
 
 def _is_merged_audio(name: str) -> bool:
-    """整档连读 MP3 是成品，随材料一起进仓库；分句与单词音频是中间产物。"""
-    path = Path(name)
-    return path.suffix.lower() == ".mp3" and path.stem.rsplit("-", 1)[-1] in MERGED_LEVEL_LABELS
+    """整段连读 MP3 也当中间产物丢掉。
+
+    用户 2026-11-20 明确：跟读/四级/六级/雅思四档整段 MP3 不再需要交付。
+    分句音频本来就内嵌在听读页里，够用了；这四档只是重复封装，占体积。
+    """
+    return False
 
 
 def _ignore_intermediates(dirpath: str, names: list[str]) -> set[str]:
@@ -152,6 +155,28 @@ def _ignore_intermediates(dirpath: str, names: list[str]) -> set[str]:
         elif full.suffix.lower() in INTERMEDIATE_SUFFIXES and not _is_merged_audio(name):
             ignored.add(name)
     return ignored
+
+
+def fallback_push_via_api(repo: Path, branch: str) -> dict:
+    """git 通道被挡时，改走 GitHub 官方 Git Data API 把本地提交补推上去。
+
+    只用 api.github.com，不经过任何第三方中转（私有仓库的令牌绝不能交给镜像站）。
+    返回 {"ok": bool, ...}，调用方据此决定是继续报错还是收工。
+    """
+    script = Path(__file__).resolve().parent / "push_via_api.py"
+    if not script.exists():
+        return {"ok": False, "reason": "找不到 push_via_api.py"}
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script), "--repo", str(repo), "--branch", branch],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900,
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "reason": "API 通道超时（900 秒）"}
+    except OSError as exc:
+        return {"ok": False, "reason": f"{type(exc).__name__}: {exc}"}
+    tail = (proc.stdout or proc.stderr or "").strip()[-600:]
+    return {"ok": proc.returncode == 0, "code": proc.returncode, "tail": tail}
 
 
 def copy_materials(src: Path, repo: Path, materials_dir: str, slug: str, overwrite: bool) -> Path:
@@ -259,17 +284,21 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         return fail(EXIT_COMMIT, str(exc), **plan)
 
-    # 远端已有该分支才先同步，避免空仓库报 "couldn't find remote ref"
+    # 远端已有该分支才先同步，避免空仓库报 "couldn't find remote ref"。
+    # 查远端、拉取都要走 github.com，这个环境常被挡（CONNECT 502 / 超时）。
+    # 挡了不能就此收手：先本地提交，推送失败再自动走 API 通道——那条路以远端最新
+    # 提交为 base 重建差异，不经过 git 传输层，所以拉不动也照样能推上去。
     try:
         has_remote_branch = remote_branch_exists(repo, branch)
     except Exception as exc:  # noqa: BLE001
-        return fail(EXIT_PUSH, str(exc), **plan)
+        has_remote_branch = False
+        plan["pull_skipped"] = f"查远端分支失败：{exc}"[:300]
 
     if has_remote_branch:
         pull = run_git(repo, "pull", "--rebase", "--autostash", "origin", branch)
         if pull.returncode != 0:
-            plan["pull_error"] = (pull.stderr or pull.stdout).strip()[:300]
-            return fail(EXIT_PUSH, "远端同步失败（可能有冲突），未做任何推送", **plan)
+            run_git(repo, "rebase", "--abort")  # 收掉可能残留的 rebase 状态，否则 add/commit 会被卡住
+            plan["pull_skipped"] = (pull.stderr or pull.stdout).strip()[:300]
     else:
         plan["first_push"] = True
 
@@ -282,18 +311,26 @@ def main() -> int:
     plan["staged_files"] = len(staged_files)
 
     if not staged_files:
-        plan["message"] = "内容无变化，无需提交"
-        print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
-        return EXIT_OK
+        # 这次没改内容，但上一次可能留下没推成功的本地提交——不能因为"无变化"就不推了。
+        ahead = run_git(repo, "rev-list", "--count", f"refs/remotes/origin/{branch}..HEAD")
+        pending = ahead.stdout.strip() if ahead.returncode == 0 else ""
+        if not pending or pending == "0":
+            plan["message"] = "内容无变化，无需提交"
+            print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
+            return EXIT_OK
+        plan["message"] = f"内容无变化，但有 {pending} 个本地提交还没推上去，继续推送"
+        plan["pending_commits"] = pending
 
     if args.dry_run:
-        plan["message"] = "dry-run：未提交未推送"
+        plan["message"] = plan.get("message") or "dry-run：未提交未推送"
+        plan["message"] += "；dry-run 到此为止"
         print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
         return EXIT_OK
 
-    commit = run_git(repo, "commit", "-m", commit_message)
-    if commit.returncode != 0:
-        return fail(EXIT_COMMIT, f"提交失败：{(commit.stderr or commit.stdout).strip()[:250]}", **plan)
+    if staged_files:
+        commit = run_git(repo, "commit", "-m", commit_message)
+        if commit.returncode != 0:
+            return fail(EXIT_COMMIT, f"提交失败：{(commit.stderr or commit.stdout).strip()[:250]}", **plan)
     plan["commit"] = run_git(repo, "rev-parse", "--short", "HEAD").stdout.strip()
 
     if args.no_push:
@@ -304,7 +341,15 @@ def main() -> int:
     push = run_git(repo, "push", "-u", "origin", branch, timeout=600)
     if push.returncode != 0:
         plan["push_error"] = (push.stderr or push.stdout).strip()[:400]
-        return fail(EXIT_PUSH, "推送失败，本地提交已保留", **plan)
+        # github.com:443 经常被网络掐断（CONNECT 超时）而 api.github.com 可达。
+        # 这种时候不该把活丢给人手工兜底：直接换官方 Git Data API 补推，令牌只发 api.github.com。
+        plan["fallback"] = fallback_push_via_api(repo, branch)
+        if plan["fallback"].get("ok"):
+            plan["message"] = "git push 不通，已改走官方 API 通道推送成功"
+            print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))
+            return EXIT_OK
+        plan["message"] = "推送失败：git 与官方 API 两条通道都不通，本地提交已保留"
+        return fail(EXIT_PUSH, plan["message"], **plan)
 
     plan["message"] = "已提交并推送"
     print(json.dumps({"ok": True, "code": EXIT_OK, **plan}, ensure_ascii=False, indent=2))

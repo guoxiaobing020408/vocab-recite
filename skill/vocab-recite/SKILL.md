@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
-description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页和四档整段 MP3，并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
-version: 2.10.0
+description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页（内嵌分句音频，四档语速随选），并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
+version: 2.11.0
 agent_created: true
 ---
 
@@ -16,12 +16,12 @@ agent_created: true
 - "用这些词给我编个故事 / 编段对话，帮我记单词"
 - "做个背单词的 PDF，带词义注释"
 - "这些词记不住，要能在语境里背的"
-- "做成能听的，四级 / 六级 / 雅思语速"
+- "做成能听的，四级 / 六级 / 雅思语速"（在听读页里换档，不出整段 MP3）
 - "像欧陆词典那样，点单词能看中文意思"
 
 用户配图调用时想要现成话术，直接给 `assets/usage-prompt.md` 里的标准版那一句，不要另编。
 
-在 iPad / iPhone 上打不开听读页，十有八九是文件 App 的「快速查看」不执行 JavaScript，而不是音频有问题。先让用户换真浏览器（Edge 等）打开本地文件；实在打不开就交四档整段 MP3 + PDF，那套不依赖任何浏览器。
+在 iPad / iPhone 上打不开听读页，十有八九是文件 App 的「快速查看」不执行 JavaScript，而不是音频有问题。先让用户换真浏览器（Edge 等）打开本地文件；实在打不开就只交 PDF + 文字版，或用手机浏览器打开附件。**四档整段 MP3 自 2026-11-20 起不再生成**（用户明确不要），别为了兜底又把它跑出来。
 
 不做：口语陪练对话、翻译整段文章、语法讲解。用户只要 PDF 时可以只出 PDF（见降级）。
 
@@ -121,7 +121,7 @@ python <skill>/scripts/check_balance.py SPEC --strict
 加载 `@references/pipeline.md` 的 spec 格式说明，把故事写成 spec.json：
 
 - `lines[].en` 用 `[[word]]` 标目标词（每词一次）；
-- `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）；
+- `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）——**别靠记性，跑一次 `python <skill>/scripts/prefill_entries.py SPEC` 看缺口**：它一次报全缺哪些词形，并从本地词典缓存把音标、词性填好（零联网），中文留空由人写。漏一条那个词在听读页里就点不动，等出完成品才发现要返工重出 PDF、重嵌音频；
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
 - **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
@@ -153,7 +153,17 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 
 三关顺序，一关都不能跳。
 
-**第 1 关 · 机器体检，导出待复核清单**
+**第 1 关 · 机器体检（先自动，再人工）**
+
+```bash
+python <skill目录>/scripts/check_collocations.py SPEC --auto --strict
+```
+
+加 `--auto` 时，本地语料能直接给出真实原句的条目会被**自动写进台账**（evidence 抄语料原文，source 记语域＋命中数＋检索片段），只有捞不到原句的才留在清单里。判据是：同句型命中 ≥1 条、语域与本篇一致（对白只认口语句）、句子里真的出现目标词本身（挡住屈折归一带来的 assembly/variations 这类近形词）。
+
+实测一篇 24 词对白：12 条一次自动入账，只剩 12 条要人工查词典。**别跳过这一步直接 --pending**，那等于把 24 条全丢给人工。
+
+剩下这些再导出清单逐条查：
 
 ```bash
 python <skill目录>/scripts/check_collocations.py SPEC --pending pending.json
@@ -166,6 +176,8 @@ python <skill目录>/scripts/check_collocations.py SPEC --pending pending.json
 ```bash
 python <skill目录>/scripts/corpus_lookup.py --check pending.json    # 整份清单一次跑完，通常 <1 秒
 ```
+
+（已经跑过 `--auto` 的话，清单一里只剩语料捞不到的词，这关可以跳过，直接进第 2 关。）
 
 `hits ≥ 50` 直接可用；`3–50` 可用；`1–2` 罕见、留个心眼；`hits = 0` **不是错**，只是这个正式说法不在口语库里，转第 2 关查词典/雅思语料。`by_register` 同时告诉你这搭配偏口语还是偏书面——**对话里用只在书面命中的搭配，就是语域不对，得换**。详细判读见 `@references/collocation-verify.md`。
 
@@ -227,7 +239,9 @@ python <skill>/scripts/check_naturalness.py SPEC --strict
 python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路径>
 ```
 
-内部把出 PDF 和生成音频**并行执行**，音频合成完再**并行**打包听读页与拼接四档 MP3；搭配复核与分布检查也并行。
+内部把出 PDF 和生成音频**并行执行**，音频合成完再打包听读页；搭配复核与分布检查也并行。
+
+整段连读 MP3（跟读 / 四级 / 六级 / 雅思）用户已明确不要：分句音频本来就内嵌在听读页里，那四档只是重复封装。默认不生成，`--merge` 才会跑。
 
 **速度要点（改代码时别把这些优化改回去）**：
 
@@ -254,7 +268,7 @@ python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路�
 
 - 音频并发默认 **32**：实测 8→2.7 段/秒、16→6.2、24→8.8、32→13.7、48→12.9、64→5.4（被服务端限流），32 是吞吐拐点，**不要再往下调**。
 
-- 单步重跑用各自脚本：`build_material.py` / `make_audio.py` / `pack_player.py` / `merge_audio.py`，用法见 `@references/pipeline.md`。
+- 单步重跑用各自脚本：`build_material.py` / `make_audio.py` / `pack_player.py`（整段 MP3 已停用，`merge_audio.py` 只在 `--merge` 时用到），用法见 `@references/pipeline.md`。
 - **生词卡优先用真人发音**：`make_audio.py` 生成 `words/*.mp3` 时先查 `.cache/pron/`，命中就复制真人音，没有才用 Edge TTS 合成。真人音由 `fetch_pronunciation.py` 从有道词典音库取（`--accent uk` 英音 / `us` 美音），本地没缓存时会在合成阶段自动补抓，不需要单独跑。整句和短语没有词典音，仍走 TTS——**别指望真人音覆盖对话**。
   ```bash
   python <skill目录>/scripts/fetch_pronunciation.py --spec spec.json   # 可选的预热
@@ -278,7 +292,7 @@ python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路�
 3. 搭配收尾：`check_collocations.py SPEC --strict` 退出码 0，输出里"已复核 N/N"是满的；交付时说明复核了多少个词、有没有走降级。
 4. 自然度收尾：`check_naturalness.py SPEC` 评分 ≥ 90、error 为 0；交付时说明改过哪些句子（用户在意"别别扭"，改了什么要交代）。
 5. 交付全部成品 + 在聊天里**贴出文字版全文**；降级项如实标注（如"PDF 未生成"）。
-6. 给出一句使用建议（三遍读法 / 点词查义 / 四档怎么选）。
+6. 给出一句使用建议（三遍读法 / 点词查义 / 在听读页里换语速档）。
 
 ## 第 6.5 步：并入生词库（跨篇累积，别跳过）
 
@@ -319,7 +333,7 @@ python <skill目录>/scripts/publish_github.py <成品目录> --slug <英文短�
 - 不推 ZIP。中间文件（spec.json、分句分词音频、wpm.json）由脚本按排除规则自动跳过，不会进仓库。
 - 按退出码给一句话说明，不贴 stderr 原文：`0` 已推送；`2` 未配置仓库、本次只交本地文件；`3` 仓库不可用；`4`/`5` 复制或提交失败；`6` 推送失败但本地提交已保留。
 - **推送失败不阻塞交付。** 三件套这时已经可用，直接在交付里注明"本次未推送到 GitHub，原因：xxx"即可，不要反复重试拖住用户。
-- 报 `CONNECT tunnel failed` 或连试两次超时时，先分清是主站被挡还是全网不通：`github.com` 不通但 `api.github.com` 返回 200，就走 **API 通道**把本地提交推上去（`scripts/push_via_api.py`，详见 github-publish.md）；两个都不通就保留本地提交等网络恢复。**不要找第三方镜像或加速中转**，私有仓库的令牌不能交给第三方。
+- **主站被挡会自动兜底**：`github.com:443` 不通而 `api.github.com` 可达时，脚本自己改走官方 Git Data API 通道补推（内部调 `push_via_api.py`），输出里 `fallback.ok=true` 就说明推上去了，不用人工再去做一遍 `git commit` + `push_via_api.py`。两条通道都不通才保留本地提交等网络恢复。**不要找第三方镜像或加速中转**，私有仓库的令牌不能交给第三方。
 - 凭据已在全局 git 配置中，**不要向用户索要令牌**。仅当返回凭据无效时，才提示用户检查令牌是否过期或权限是否缺失。
 - 不要把仓库链接描述成"能点开听的链接"——私有仓库的网页需要登录态。
 
