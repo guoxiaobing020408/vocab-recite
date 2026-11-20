@@ -51,8 +51,12 @@ def plain(line: str) -> str:
 def coverage(spec: dict) -> list[str]:
     table = {item["w"].lower(): item for item in spec["words"]}
     missing = []
-    for line in spec["lines"]:
-        for token in TOKEN_RE.findall(plain(line["en"])):
+    texts = [plain(line["en"]) for line in spec["lines"]]
+    intro = (spec.get("intro") or {}).get("en") or ""
+    if intro:
+        texts.append(plain(intro))
+    for text in texts:
+        for token in TOKEN_RE.findall(text):
             key = token.lower()
             if key in table:
                 continue
@@ -122,6 +126,16 @@ def to_markdown(spec: dict, table: dict) -> str:
                "③ 第三遍全遮住，整段读到顺；④ 只看页尾词链把内容复述一遍。")
     out.append("")
 
+    intro = spec.get("intro") or {}
+    if intro.get("en"):
+        out.append("**背景**")
+        out.append("")
+        out.append(intro["en"])
+        out.append("")
+        if intro.get("cn"):
+            out.append(f"> {intro['cn']}")
+            out.append("")
+
     for line in lines:
         if dialogue:
             label = spec["speakers"][line["who"]].get("label") or line["who"]
@@ -189,6 +203,14 @@ def to_html(spec: dict, table: dict) -> str:
     subtitle = spec.get("subtitle") or ""
     meta = f"{len(lines)} 句 · {len(spec.get('target') or [])} 词"
 
+    intro = spec.get("intro") or {}
+    scene = ""
+    if intro.get("en"):
+        scene = f'  <div class="scene"><span class="scene-tag">背景</span><p class="en">{enrich(intro["en"], table)}</p>'
+        if intro.get("cn"):
+            scene += f'<p class="tr">{html.escape(intro["cn"])}</p>'
+        scene += "  </div>\n"
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -202,6 +224,10 @@ def to_html(spec: dict, table: dict) -> str:
   .band h1 {{ margin: 0 0 3px 0; font-size: 15.5pt; }}
   .band .sub {{ font-size: 8.8pt; opacity: .9; }}
   .howto {{ background: #f2f6fb; border: 1px solid #d7e3f2; border-radius: 7px; padding: 8px 12px; font-size: 8.6pt; color: #3c5577; margin-bottom: 9px; line-height: 1.5; }}
+  .scene {{ background: #fdf6f3; border-left: 4px solid #d94f34; border-radius: 6px; padding: 7px 12px 6px; margin-bottom: 9px; break-inside: avoid; page-break-inside: avoid; }}
+  .scene-tag {{ display: inline-block; font-size: 7.8pt; font-weight: 700; color: #a8442c; background: #fbe3da; border-radius: 8px; padding: 0 7px; margin-bottom: 3px; letter-spacing: .4px; }}
+  .scene .en {{ font-size: 10.4pt; line-height: 1.6; margin: 0 0 3px 0; color: #243447; }}
+  .scene .tr {{ font-size: 8.6pt; padding: 3px 8px; margin: 0; background: #fff; }}
   .en {{ line-height: 1.72; font-size: 12pt; margin: 0 0 3px 0; text-align: justify; }}
   .en .w {{ background: #ffe27a; border-radius: 3px; padding: 0 4px; font-weight: 700; color: #4a3400; }}
   .turn {{ border-left: 3px solid #dbe4ee; padding-left: 10px; margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }}
@@ -229,6 +255,7 @@ def to_html(spec: dict, table: dict) -> str:
 
 <div class="howto">{howto}</div>
 
+{scene}
 {chr(10).join(body)}
 
 <h2>读三遍，就记住了</h2>

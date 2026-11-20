@@ -83,6 +83,42 @@ def clean_pos(page: str) -> str:
     return ""
 
 
+IPA_TEXT_RE = re.compile(r"/\s*([^/<>]{2,60}?)\s*/")
+IPA_CHARS_RE = re.compile(r"[ˈˌəɪʊɛɔæʌθðʃʒŋɑɒɜː]")
+
+
+def main_ipa(scope: str) -> str:
+    """取主词条段里第一组斜杠音标。
+
+    剑桥把音标拆成好几个 span，甚至把 ə 放在标签外（/ ˈfaɪ.n ə l.i /），
+    只取单个 span 会得到半个音标；先摊平成纯文本，再按斜杠成对截取才完整。
+    """
+    text = re.sub(r"\s+", " ", html_mod.unescape(TAG_RE.sub(" ", scope)))
+    for hit in IPA_TEXT_RE.finditer(text):
+        # 音节点已经足够分隔，剩下的空格都是标签边界造成的（ˈθɪə.tə r → ˈθɪə.tər）
+        raw = hit.group(1).replace(" ", "").strip()
+        if len(IPA_CHARS_RE.findall(raw)) >= 2:
+            return clean_ipa(raw)
+    return ""
+
+
+def main_entry_slice(page: str, word: str) -> str:
+    """截出主词条那一段再取音标。
+
+    词典页顶部和侧栏也有一堆别的词的音标（比如 finally 页面里先出现的是别人的），
+    整页正则的第一个命中往往是别人的。从主词条标题往后截一段才靠得住。
+    """
+    for marker in (f'class="hw dhw">{word}<', f'class="hw dhw"> {word}<',
+                   f'class="hw dhw">{word} ', f">{word}</span>"):
+        idx = page.find(marker)
+        if idx > 0:
+            return page[max(0, idx - 400): idx + 6000]
+    hit = re.search(r'class="hw dhw"', page)
+    if hit:
+        return page[hit.start(): hit.start() + 6000]
+    return page
+
+
 def extract(word: str, form: str) -> dict:
     """给一个词形，尽力凑出音标和词性；凑不到就留空，绝不编。"""
     tried = [word]
@@ -96,10 +132,10 @@ def extract(word: str, form: str) -> dict:
         page, source = cached_html(key)
         if not page:
             continue
-        ipa = IPA_RE.search(page) or LONG_IPA_RE.search(page)
+        scope = main_entry_slice(page, key)
         return {
-            "ph": clean_ipa(ipa.group(1)) if ipa else "",
-            "pos": clean_pos(page),
+            "ph": main_ipa(scope),
+            "pos": clean_pos(scope) or clean_pos(page),
             "from": source if key == word else f"{source}（原形 {key}）",
             "lemma": key,
         }

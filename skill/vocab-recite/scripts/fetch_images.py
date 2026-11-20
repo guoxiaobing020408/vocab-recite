@@ -33,6 +33,7 @@ DEFAULT_CACHE = Path(__file__).resolve().parent.parent / ".cache"
 DEFAULT_LIBRARY = DEFAULT_CACHE / "image-library"
 DEFAULT_COLOR = "#1d3a5f"
 IMG_EXT = (".webp", ".png", ".jpg", ".jpeg", ".svg", ".gif")
+MANIFEST_NAME = "manifest.json"
 
 
 def http_bytes(url: str, timeout: int = 60) -> bytes:
@@ -202,6 +203,10 @@ def main() -> int:
 
     spec["images"] = images
     args.spec.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 同一份清单再存进 img/：spec 一旦被重建（改措辞重跑生成脚本）就会丢掉 images 字段，
+    # 图还在盘上但没人认得它们。有这份清单，打包时能自己找回来。
+    (img_dir / MANIFEST_NAME).write_text(
+        json.dumps(images, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(json.dumps({
         "ok": True,

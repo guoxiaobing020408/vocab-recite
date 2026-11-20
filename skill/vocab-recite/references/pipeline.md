@@ -16,6 +16,8 @@
   "levels": [
     {"code": "follow", "name": "跟读", "pause_ms": 1200, "ref": "练习速度，不对应考试", "rate": {"male": -21, "female": -18}}
   ],
+  "intro": {"en": "Mia acts in a small theatre company and Theo is its assistant director. ...",
+            "cn": "米娅在一家小剧团当演员，西奥是副导演……"},
   "reading": {"goal_seconds": 45},
   "words": [{"w": "politics", "ph": "/ˈpɒlətɪks/", "pos": "n.", "cn": "政治", "form": "", "note": ""}],
   "lines": [{"who": "A", "en": "... [[politics]] ...", "cn": "..."}]
@@ -23,7 +25,8 @@
 ```
 
 - `lines[].en` 里用 `[[word]]` 标目标词；每个目标词只标一次。
-- `words` 覆盖全文每个不重复单词（含目标词原形）。
+- `words` 覆盖全文每个不重复单词（含目标词原形），**背景段 `intro` 的词形也算在内**。
+- `intro`：20–50 词背景，不含目标词；PDF 首页、听读页顶部、文字版开头三处渲染，缺省则该段不出现（不报错）。
 - 只有单口述时 speakers 留一个键；level code 自由命名但保持小写。
 - 完整可运行示例：assets/example-dialogue.json（25 词 / 9 句对话，位于 Skill 包 assets 目录）。
 

@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页（内嵌分句音频，四档语速随选），并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
-version: 2.11.0
+version: 2.12.0
 agent_created: true
 ---
 
@@ -102,6 +102,8 @@ python <skill目录>/scripts/wanglu_wordlist.py accommodation schedule
 
 ## 第 2 步：写故事或对话
 
+**先写 20–50 词的背景段**（`intro`），再进对话：说清谁、在哪、为什么现在要说话。用户 2026-11-20 的原话是"直接听对话，不知道要背的故事是什么"。这段**不放目标词**——它不参与分布闸口和词链，塞词只会让 50/50 失真；中文译文照写。细则见 content-rules 规则 10。
+
 加载 `@references/content-rules.md`，按其中硬规则创作：篇幅、因果链、词义直标、易混词对比、双人对话条件。同时通读 `@references/collocation-rules.md`：**每个目标词都必须用它真实的句型出场**，不许为了塞词硬拼搭配。写完后检查：每个目标词都有因果作用、每词只出现一次、无编造释义。
 
 **动笔前先把词分好**（这对整体速度影响最大）：用 `check_balance.py --plan` 看双方各该承载多少词、每句建议放几个，**先定分配再写对话**。写完再被 balance 闸口打回、整篇重写，是实际生成里最拖时间的一种返工。
@@ -120,8 +122,9 @@ python <skill>/scripts/check_balance.py SPEC --strict
 
 加载 `@references/pipeline.md` 的 spec 格式说明，把故事写成 spec.json：
 
+- `intro` 写 `{"en": "...", "cn": "..."}`（20–50 词，不含目标词）；PDF 首页、听读页顶部、文字版开头三处都会渲染，里面的普通词在听读页同样可点，所以它的词形也在 `words` 覆盖范围内；
 - `lines[].en` 用 `[[word]]` 标目标词（每词一次）；
-- `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）——**别靠记性，跑一次 `python <skill>/scripts/prefill_entries.py SPEC` 看缺口**：它一次报全缺哪些词形，并从本地词典缓存把音标、词性填好（零联网），中文留空由人写。漏一条那个词在听读页里就点不动，等出完成品才发现要返工重出 PDF、重嵌音频；
+- `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）——**别靠记性，跑一次 `python <skill>/scripts/prefill_entries.py SPEC` 看缺口**：它一次报全缺哪些词形（含 `intro`），并从本地词典缓存给出音标、词性**候选**——候选必须逐条对照词典页面核对后才写进 spec，取不到的一律人工查，不许直接采信（2026-11-20 出过 `finally` 被取成别的词音标的事）；中文由人写。漏一条那个词在听读页里就点不动，等出完成品才发现要返工重出 PDF、重嵌音频；
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
 - **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
@@ -144,7 +147,8 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 - **同词已有图就跳过重写**：`save_to_library` 发现库里已有同词同大小直接返回——回收站删除每次约 1 秒，反复「删旧再复制」会把几十个词从 2 秒拖成 40 秒，别改回去。
 - `--alias alias.json` 指定借代（目标词缺图时借用近义词的图）；`--icon-map icon-map.json` 指定图标名（如 `{"drain":"uix:storm-drain"}`）；`--no-iconify` 关闭图标补漏。
 - **不处理水印**：AI 生成的图直接入库使用，不裁剪、不后处理（裁剪既费时又损画面）。
-- `run_all.py` 打包听读页时自动把 `spec.images` 的图 base64 内嵌（支持 webp/png/jpg/svg/gif），点词弹卡中显示；`spec` 没有 `images` 字段时行为不变（纯文字释义）。
+- `run_all.py` 打包听读页时自动把图 base64 内嵌（支持 webp/png/jpg/svg/gif）。卡片里是**小缩略图**（桌面 104px / 手机 88px / 小屏 76px，靠右陪在释义旁），点图弹**全屏灯箱**看细节（Esc、点遮罩、右上 × 都能关）。卡片内不放全宽大图——2026-11-20 用户反馈"图片显示太大、很割裂"。没有图就不显示图区，行为不变。
+- **图片清单有三处兜底**，重建 spec 也不会丢图：`spec.images`（`{词干: 文件名}`）→ `img/manifest.json`（`fetch_images.py` 每次自动写）→ 直接扫 `img/` 目录。打包输出里的 `images` / `images_from` 是实际用了几张、来自哪一级。**`images=0` 但 `img/` 里有文件，就是清单对不上，查这三处**（2026-11-20 改措辞重跑生成脚本，整个 `images` 字段被冲掉，出过一份完全没图的成品）。
 - 覆盖率不足的词、或用户只要 PDF 时，跳过配图不影响其他产物。
 
 ## 第 4 步：搭配复核（硬闸口，必须真实查证）
@@ -288,7 +292,7 @@ python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路�
 加载 `@references/layout-spec.md` 的验收标准：
 
 1. PDF：确认单页或两页内、黄底词与红注对齐、无溢出。
-2. 听读页：抽 3 个词（1 个目标词、1 个屈折形式、1 个基础词）确认弹卡的音标、词性、中文都正确。
+2. 听读页：抽 3 个词（1 个目标词、1 个屈折形式、1 个基础词）确认弹卡的音标、词性、中文都正确；点一次词义图确认能开灯箱；读一遍顶部背景段，确认与正文的人数、身份、时间不冲突、且 20–50 词。
 3. 搭配收尾：`check_collocations.py SPEC --strict` 退出码 0，输出里"已复核 N/N"是满的；交付时说明复核了多少个词、有没有走降级。
 4. 自然度收尾：`check_naturalness.py SPEC` 评分 ≥ 90、error 为 0；交付时说明改过哪些句子（用户在意"别别扭"，改了什么要交代）。
 5. 交付全部成品 + 在聊天里**贴出文字版全文**；降级项如实标注（如"PDF 未生成"）。

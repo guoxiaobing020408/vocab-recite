@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import html
 import json
 import re
 import sys
@@ -93,6 +94,38 @@ def _read_b64(path: Path, mime: str) -> str:
     return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+IMG_EXT = (".webp", ".png", ".jpg", ".jpeg", ".svg", ".gif")
+
+
+def resolve_images(spec: dict, audio_dir: Path) -> tuple[dict, str]:
+    """图片清单三级回退：spec.images → img/manifest.json → 按目标词扫 img/ 目录。
+
+    改措辞后重跑生成脚本会把 spec 里整个 images 字段冲掉，图却还在 img/ 里躺着。
+    只信 spec 的话就会静默出一份完全没图的成品（2026-11-20 就踩过这个坑），
+    所以这里必须能自己把图找回来，并把用了哪一级报给调用方。
+    """
+    direct = spec.get("images") or {}
+    if direct:
+        return dict(direct), "spec"
+
+    img_dir = audio_dir / "img"
+    manifest = img_dir / "manifest.json"
+    if manifest.exists():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data:
+                return {str(k).lower(): str(v) for k, v in data.items()}, "manifest"
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    found: dict[str, str] = {}
+    if img_dir.is_dir():
+        for path in sorted(img_dir.iterdir()):
+            if path.suffix.lower() in IMG_EXT:
+                found[path.stem.lower()] = path.name
+    return found, "scan" if found else "none"
+
+
 def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]:
     levels = spec.get("levels") or DEFAULT_LEVELS
     wpm_path = audio_dir / "wpm.json"
@@ -102,7 +135,7 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
         level["pause"] = level.get("pause_ms", 600)
 
     table = {item["w"].lower(): item for item in spec["words"]}
-    images = spec.get("images") or {}
+    images, images_from = resolve_images(spec, audio_dir)
 
     # 打包的主要耗时是 300+ 个音频/图片逐个读盘 + base64，串行做很慢。
     # 先把要内嵌的文件全列出来，用线程池一次并行读完（IO 与编码都释放 GIL），再组装。
@@ -149,7 +182,8 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
                 if cand in art_uri:
                     item["img"] = art_uri[cand]
                     break
-    return {"lines": lines, "levels": levels, "words": table, "wordAudio": word_audio}, missing
+    return {"lines": lines, "levels": levels, "words": table, "wordAudio": word_audio,
+            "images": {"count": len(art_uri), "from": images_from}}, missing
 
 
 def html_page(spec: dict, payload: dict) -> str:
@@ -170,12 +204,26 @@ def html_page(spec: dict, payload: dict) -> str:
     )
     chain = " → ".join(spec.get("target") or [])
 
+    # 背景故事：先说清谁、在哪、为什么，再进对话。里面的词同样可点。
+    table = {item["w"].lower(): item for item in spec["words"]}
+    intro = spec.get("intro") or {}
+    scene = ""
+    if intro.get("en"):
+        scene = ['<div class="wrap"><div class="scene">',
+                 '<span class="scene-tag">背景</span>',
+                 f'<p class="en">{wrap_line(intro["en"], table)}</p>']
+        if intro.get("cn"):
+            scene.append(f'<p class="cn">{html.escape(intro["cn"])}</p>')
+        scene.append("</div></div>")
+        scene = "\n".join(scene)
+
     return TEMPLATE.format(
         title=spec["title"],
         subtitle=spec.get("subtitle", ""),
         cast=cast,
         tips=tips,
         chain=chain,
+        scene=scene,
         payload=json.dumps(lines, ensure_ascii=False),
         levels=json.dumps(levels, ensure_ascii=False),
         words=json.dumps(payload["words"], ensure_ascii=False),
@@ -192,7 +240,8 @@ TEMPLATE = """<!DOCTYPE html>
 <title>{title} · 听读练习</title>
 <style>
   * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
-  body {{ margin: 0; padding: 0 0 86px; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, "Segoe UI", sans-serif; background: #eef2f7; color: #2b2b2b; }}
+  html {{ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }}
+  body {{ margin: 0; padding: 0 0 calc(86px + env(safe-area-inset-bottom, 0px)); font-family: "Microsoft YaHei", "PingFang SC", -apple-system, "Segoe UI", sans-serif; background: #eef2f7; color: #2b2b2b; }}
   .wrap {{ max-width: 840px; margin: 0 auto; padding: 0 14px; }}
   .head {{ background: linear-gradient(135deg, #1d3a5f 0%, #2c5580 100%); color: #fff; padding: 22px 0 18px; }}
   .head h1 {{ margin: 0 0 5px; font-size: 22px; }}
@@ -211,6 +260,10 @@ TEMPLATE = """<!DOCTYPE html>
   .seg button + button {{ border-left: 1px solid #dbe4ee; }}
   .seg button.on {{ background: #1d3a5f; color: #fff; }}
   .lab {{ font-size: 12px; color: #7b8ba0; }}
+  .scene {{ background: #fff; border-left: 4px solid #d94f34; border-radius: 10px; padding: 12px 15px 11px; margin: 12px 0 0; box-shadow: 0 1px 3px rgba(29,58,95,.06); }}
+  .scene-tag {{ display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; color: #a8442c; background: #fdece6; border-radius: 10px; padding: 2px 9px; margin-bottom: 7px; }}
+  .scene .en {{ font-size: 15px; line-height: 1.95; margin: 0 0 6px; color: #243447; }}
+  .scene .cn {{ font-size: 12.5px; color: #6b7684; line-height: 1.65; margin: 0; padding-left: 9px; border-left: 3px solid #f0ded6; }}
   .levels {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 0 2px; }}
   .lv {{ background: #fff; border: 2px solid #dbe4ee; border-radius: 11px; padding: 10px 8px; text-align: center; cursor: pointer; transition: .16s; }}
   .lv:hover {{ border-color: #9fbcdd; }}
@@ -230,14 +283,14 @@ TEMPLATE = """<!DOCTYPE html>
   .who {{ display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .5px; padding: 2px 9px; border-radius: 10px; margin-bottom: 6px; }}
   .who.male {{ background: #e6eff9; color: #1d3a5f; }}
   .who.female {{ background: #fbeee2; color: #a2521f; }}
-  .en {{ font-size: 16px; line-height: 2.05; margin: 0 0 6px; }}
+  .en {{ font-size: 16px; line-height: 2.05; margin: 0 0 6px; overflow-wrap: break-word; word-break: break-word; }}
   .en b {{ background: #ffe27a; color: #4a3400; border-radius: 3px; padding: 1px 3px; font-weight: 700; }}
   .tip {{ font-size: 10.5px; color: #c96a5a; margin: 0 3px 0 1px; }}
   .cn {{ font-size: 12.5px; color: #6b7684; line-height: 1.6; margin: 0; padding-left: 9px; border-left: 3px solid #e3ebf4; }}
   .w {{ cursor: pointer; border-radius: 4px; transition: background .12s, box-shadow .12s; }}
   body.dict-on .w:hover {{ background: #d7e9fc; box-shadow: inset 0 -1px 0 #6f9fd4; }}
   .w.hit {{ background: #bfdcff !important; box-shadow: inset 0 -2px 0 #2c5580 !important; }}
-  .pop {{ position: fixed; z-index: 60; width: 306px; max-width: calc(100vw - 20px); background: #fff; border: 1px solid #dbe4ee; border-radius: 14px; box-shadow: 0 14px 44px rgba(16,36,64,.30); padding: 13px 15px 11px; display: none; left: 0; top: 0; }}
+  .pop {{ position: fixed; z-index: 60; width: 306px; max-width: calc(100vw - 20px); max-height: min(72vh, 560px); max-height: min(72dvh, 560px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid #dbe4ee; border-radius: 14px; box-shadow: 0 14px 44px rgba(16,36,64,.30); padding: 13px 15px 11px; display: none; left: 0; top: 0; }}
   .pop.show {{ display: block; }}
   .pop .hd {{ display: flex; align-items: center; gap: 6px; }}
   .pop .hw {{ font-size: 20px; font-weight: 800; color: #1d3a5f; letter-spacing: .2px; word-break: break-all; }}
@@ -247,8 +300,15 @@ TEMPLATE = """<!DOCTYPE html>
   .pop .x {{ flex: 0 0 24px; height: 24px; border: 0; background: transparent; color: #b6c2d1; font-size: 17px; cursor: pointer; }}
   .pop .ph {{ font-size: 12.5px; color: #7b8ba0; margin-top: 4px; font-family: "Segoe UI", Arial, sans-serif; }}
   .pop .mean {{ font-size: 14.5px; color: #243447; line-height: 1.65; margin-top: 8px; }}
-  .pop .art {{ margin-top: 10px; border-radius: 8px; overflow: hidden; background: #f4f7fb; }}
-  .pop .art img {{ display: block; width: 100%; height: auto; }}
+  .pop .art {{ position: relative; float: right; width: clamp(4.5rem, 34%, 6.5rem); min-height: 4.5rem; aspect-ratio: 1 / 1; margin: 3px 0 9px 12px; border-radius: 10px; overflow: hidden; background: #f4f7fb; border: 1px solid #e6edf5; cursor: zoom-in; }}
+  .pop .art img {{ display: block; width: 100%; height: 100%; object-fit: cover; }}
+  .pop .art::after {{ content: "⤢"; position: absolute; right: 4px; bottom: 4px; background: rgba(29,58,95,.6); color: #fff; font-size: 10px; line-height: 1; padding: 3px 5px; border-radius: 5px; }}
+  .pop .sub, .pop .form, .pop .hist {{ clear: both; }}
+  /* 看大图走独立灯箱：卡片里只留缩略图，图不把词义挤走 */
+  .lite {{ position: fixed; inset: 0; z-index: 80; background: rgba(8,16,28,.92); display: none; align-items: center; justify-content: center; }}
+  .lite.show {{ display: flex; }}
+  .lite img {{ max-width: 92vw; max-height: 86vh; max-height: 86dvh; object-fit: contain; border-radius: 10px; }}
+  .lite .lite-x {{ position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }}
   .pop .pos {{ display: inline-block; font-size: 11px; background: #e6eff9; color: #1d3a5f; border-radius: 4px; padding: 1px 6px; margin-right: 7px; vertical-align: 1px; font-weight: 700; }}
   .pop .sub {{ font-size: 11.8px; color: #7a6420; background: #fffbe9; border: 1px solid #f0e0a8; border-radius: 7px; padding: 6px 9px; margin-top: 9px; line-height: 1.65; }}
   .pop .form {{ font-size: 11.5px; color: #8b98a8; margin-top: 7px; }}
@@ -260,15 +320,53 @@ TEMPLATE = """<!DOCTYPE html>
   .tips ol {{ margin: 0; padding-left: 19px; font-size: 12.8px; line-height: 1.9; color: #3f4a57; }}
   .tips b {{ color: #1d3a5f; }}
   .chain {{ margin-top: 11px; background: #1d3a5f; color: #ffd9b8; border-radius: 8px; padding: 9px 11px; font-size: 11.3px; text-align: center; line-height: 2; }}
-  .now {{ position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #1d3a5f; color: #fff; padding: 9px 15px; font-size: 12.5px; display: flex; align-items: center; gap: 9px; box-shadow: 0 -2px 14px rgba(29,58,95,.20); }}
+  .now {{ position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #1d3a5f; color: #fff; padding: 9px calc(15px + env(safe-area-inset-right, 0px)) calc(9px + env(safe-area-inset-bottom, 0px)) calc(15px + env(safe-area-inset-left, 0px)); font-size: 12.5px; display: flex; align-items: center; gap: 9px; box-shadow: 0 -2px 14px rgba(29,58,95,.20); }}
   .now .dot {{ width: 8px; height: 8px; border-radius: 50%; background: #ffb020; flex: 0 0 8px; }}
   .now .txt {{ flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .95; }}
   .now button {{ background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 14px; padding: 5px 11px; font-size: 12px; cursor: pointer; font-family: inherit; }}
+  .btn, .seg button, .lv, .turn, .w, .pop .spk, .pop .x {{ touch-action: manipulation; }}
+  /* 平板及以下：略收边距 */
+  @media (max-width: 900px) {{
+    .wrap {{ padding: 0 12px; }}
+    .head {{ padding: 18px 0 15px; }}
+  }}
+  /* 手机：控件紧凑、弹窗改底部抽屉 */
   @media (max-width: 620px) {{
+    body {{ padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }}
     .head h1 {{ font-size: 18px; }}
-    .levels {{ grid-template-columns: repeat(2, 1fr); }}
+    .head p {{ font-size: 12.5px; }}
+    .bar {{ padding: 7px 0; }}
+    .row {{ gap: 6px; }}
+    .btn {{ padding: 8px 12px; font-size: 12.5px; }}
+    .seg button {{ padding: 8px 10px; font-size: 12px; }}
+    .levels {{ grid-template-columns: repeat(2, 1fr); gap: 7px; }}
+    .turn {{ padding: 11px 12px 9px; gap: 9px; }}
     .en {{ font-size: 15px; line-height: 2.1; }}
-    .pop {{ left: 8px !important; right: 8px; top: auto !important; bottom: 66px; width: auto; max-width: none; }}
+    .pop {{ left: 8px !important; right: 8px; top: auto !important; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; max-height: min(70vh, 560px); border-radius: 16px; }}
+    .pop .art {{ margin: 2px 0 7px 10px; }}
+  }}
+  /* 小屏手机（iPhone SE 一类） */
+  @media (max-width: 400px) {{
+    .wrap {{ padding: 0 10px; }}
+    .head h1 {{ font-size: 17px; }}
+    .en {{ font-size: 14.5px; line-height: 2.05; }}
+  }}
+  /* 触摸设备：热区放大到能点准，去掉鼠标悬停的粘滞高亮 */
+  @media (pointer: coarse) {{
+    .btn {{ padding: 10px 15px; }}
+    .seg button {{ padding: 10px 12px; }}
+    .play {{ flex-basis: 44px; height: 44px; }}
+    .pop .spk {{ flex-basis: 34px; height: 34px; }}
+    .pop .x {{ flex-basis: 30px; height: 30px; }}
+    .btn:hover {{ background: #fff; }}
+    .lv:hover {{ border-color: #dbe4ee; }}
+    .turn:hover {{ box-shadow: 0 1px 3px rgba(29,58,95,.06); }}
+    .turn:hover .play {{ background: #e8eff8; color: #1d3a5f; }}
+  }}
+  /* 宽屏桌面：内容仍居中，只把行距放宽一点 */
+  @media (min-width: 1100px) {{
+    .wrap {{ max-width: 900px; }}
+    .en {{ font-size: 16.5px; }}
   }}
 </style>
 </head>
@@ -300,6 +398,8 @@ TEMPLATE = """<!DOCTYPE html>
   </div>
 </div>
 
+{scene}
+
 <div class="wrap">
   <div class="levels" id="levels"></div>
   <div class="note">标注的是<b>纯语音速度</b>（不含句间停顿）。考试音频几乎不留停顿，同样词/分下听着更赶；这里保留完整停顿，实际听感比数字从容。</div>
@@ -322,12 +422,17 @@ TEMPLATE = """<!DOCTYPE html>
     <button class="spk" id="popSpk" title="朗读这个词">🔊</button>
     <button class="x" id="popX" title="关闭">×</button>
   </div>
+  <div class="art" id="popArt" style="display:none"><img id="popArtImg" alt="词义示意图"></div>
   <div class="ph" id="popPh"></div>
   <div class="mean" id="popMean"></div>
-  <div class="art" id="popArt" style="display:none"><img id="popArtImg" alt="词义示意图"></div>
   <div class="sub" id="popSub" style="display:none"></div>
   <div class="form" id="popForm"></div>
   <div class="hist" id="popHist" style="display:none"></div>
+</div>
+
+<div class="lite" id="lite" role="dialog" aria-modal="true" aria-label="词义图">
+  <button class="lite-x" id="liteX" aria-label="关闭">×</button>
+  <img id="liteImg" alt="词义示意图">
 </div>
 
 <div class="now">
@@ -748,10 +853,26 @@ function speak(w) {{
 document.addEventListener('click', e => {{
   const wEl = e.target.closest('.w');
   if (wEl && dictOn) {{ e.stopPropagation(); e.preventDefault(); openWord(wEl); return; }}
+  if (e.target.closest('.lite')) return;
   if (!e.target.closest('.pop')) hidePop();
 }}, true);
 
 document.getElementById('popX').addEventListener('click', hidePop);
+// 卡片里只放缩略图，点开走灯箱看大图（Esc / 点遮罩 / 右上 × 都能关）
+const lite = document.getElementById('lite');
+const liteImg = document.getElementById('liteImg');
+function closeLite() {{ lite.classList.remove('show'); }}
+popArt.addEventListener('click', e => {{
+  if (popArt.style.display === 'none' || !popArtImg.src) return;
+  e.stopPropagation();
+  liteImg.src = popArtImg.src;
+  lite.classList.add('show');
+}});
+lite.addEventListener('click', e => {{ if (e.target === lite) closeLite(); }});
+document.getElementById('liteX').addEventListener('click', closeLite);
+document.addEventListener('keydown', e => {{
+  if (e.key === 'Escape') {{ closeLite(); hidePop(); }}
+}});
 document.getElementById('popSpk').addEventListener('click', () => {{ const w = popHw.textContent; if (w) speak(w); }});
 popHist.addEventListener('click', e => {{
   const t = e.target.closest('em'); if (!t) return;
@@ -811,6 +932,8 @@ def main() -> int:
         "lines": len(payload["lines"]),
         "words": len(payload["words"]),
         "word_audio": len(payload["wordAudio"]),
+        "images": (payload.get("images") or {}).get("count", 0),
+        "images_from": (payload.get("images") or {}).get("from", "none"),
         "missing_audio": len(missing),
     }, ensure_ascii=False, indent=2))
     return 0
