@@ -123,6 +123,8 @@ def suggest(word: str, phrase: str) -> list[dict]:
 
     先找连续出现的（drain away），找不到就退一步找邻近出现的，
     标注 strength=loose —— 邻近只能当线索，不能当证据。"""
+    if isinstance(phrase, list):
+        phrase = " ".join(phrase)
     tokens = [t for t in re.findall(r"[A-Za-z']+", phrase.lower())]
     if not tokens:
         return [item for item in examples(word, 12) if item.get("example")][:6]

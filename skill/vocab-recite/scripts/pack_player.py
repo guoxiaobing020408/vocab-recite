@@ -311,6 +311,10 @@ TEMPLATE = """<!DOCTYPE html>
   .lite .lite-x {{ position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }}
   .pop .pos {{ display: inline-block; font-size: 11px; background: #e6eff9; color: #1d3a5f; border-radius: 4px; padding: 1px 6px; margin-right: 7px; vertical-align: 1px; font-weight: 700; }}
   .pop .sub {{ font-size: 11.8px; color: #7a6420; background: #fffbe9; border: 1px solid #f0e0a8; border-radius: 7px; padding: 6px 9px; margin-top: 9px; line-height: 1.65; }}
+  .pop .deriv {{ font-size: 11.8px; color: #2d5a8e; background: #eef4fb; border: 1px solid #cdddf2; border-radius: 7px; padding: 6px 9px; margin-top: 9px; line-height: 1.75; }}
+  .pop .deriv b {{ color: #1d3a5f; }}
+  .pop .deriv i {{ font-style: normal; color: #6f8db2; font-size: 10.5px; margin: 0 3px 0 2px; }}
+  .pop .deriv .sep {{ color: #b6c8de; margin: 0 5px; }}
   .pop .form {{ font-size: 11.5px; color: #8b98a8; margin-top: 7px; }}
   .pop .hist {{ font-size: 11px; color: #95a3b4; margin-top: 9px; border-top: 1px dashed #e3ebf4; padding-top: 7px; line-height: 1.9; }}
   .pop .hist em {{ font-style: normal; color: #4a6280; cursor: pointer; background: #f1f6fb; border-radius: 4px; padding: 1px 5px; margin: 0 2px; }}
@@ -426,6 +430,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div class="ph" id="popPh"></div>
   <div class="mean" id="popMean"></div>
   <div class="sub" id="popSub" style="display:none"></div>
+  <div class="deriv" id="popDeriv" style="display:none"></div>
   <div class="form" id="popForm"></div>
   <div class="hist" id="popHist" style="display:none"></div>
 </div>
@@ -588,6 +593,7 @@ const popTag = document.getElementById('popTag');
 const popPh = document.getElementById('popPh');
 const popMean = document.getElementById('popMean');
 const popSub = document.getElementById('popSub');
+const popDeriv = document.getElementById('popDeriv');
 const popForm = document.getElementById('popForm');
 const popHist = document.getElementById('popHist');
 const popArt = document.getElementById('popArt');
@@ -786,6 +792,7 @@ function openWord(el) {{
     popPh.textContent = '';
     popMean.innerHTML = '<span style="color:#a0aab6">这个词条暂未收录</span>';
     popSub.style.display = 'none';
+    popDeriv.style.display = 'none';
     popForm.textContent = '';
     popArt.style.display = 'none';
   }} else {{
@@ -801,6 +808,8 @@ function openWord(el) {{
     popForm.textContent = e.form ? `词形：${{e.form}}` : '';
     if (e.note) {{ popSub.style.display = 'block'; popSub.innerHTML = `<b>用法</b>　${{e.note}}`; }}
     else popSub.style.display = 'none';
+    if (e.deriv && e.deriv.length) {{ popDeriv.style.display = 'block'; popDeriv.innerHTML = '<b>派生</b>　' + e.deriv.map(d => `<b>${{d.w}}</b><i>${{d.pos || ''}}</i>${{d.cn || ''}}`).join('<span class="sep">·</span>'); }}
+    else popDeriv.style.display = 'none';
     if (history[0] !== found.key) {{ history.unshift(found.key); history = history.slice(0, 6); }}
   }}
 

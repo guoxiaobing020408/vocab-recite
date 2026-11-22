@@ -179,6 +179,19 @@ python <skill>/scripts/check_balance.py SPEC --strict
 - **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
 
+### 第 3.2 步：补词族（派生词，默认做）
+
+点词弹卡除了语境释义，还会显示一栏蓝色「派生」——词族（如 patients → patience / patiently / impatient / impatience）。生成前跑：
+
+```bash
+python <skill>/scripts/add_derivatives.py SPEC --write
+```
+
+- 数据三级来源，**全部本地零联网、毫秒级，不需要并发抓取**：① 词光 atlas 的 `fam` 字段（3300+ 词自带词族）→ ② `assets/deriv-families.json` 人工补充词族（词光没收录的）→ ③ 派生词中文释义取词光 `senses[0].zh` 或 `assets/deriv-glosses.json`。**两处都没有释义的派生词整条丢弃**——宁可少一条，不给没核实的释义。
+- `deriv` 自动同时挂到基词和屈折形式上：点 patients 也能看到 patient 的词族（弹卡 lemmas() 归基词）。
+- 词光没收录词族、且确实有常见派生词的，把词族补进 `deriv-families.json`（格式 `["harden": [["hardened","adj."],["hardening","n."]]]`）；释义缺的补进 `deriv-glosses.json`（`"patience": "耐心；忍耐力"`），重跑脚本即生效。
+- 真没有常见派生词的（vessel / plunge / haul 这类）不硬造，弹卡不显示派生栏，行为不变。
+
 ## 第 3.5 步：配词义图（可选，默认做）
 
 点词弹卡里除了音标、词性、释义，还配一张词义图。取图按**成本从低到高**四级命中，命中即停：

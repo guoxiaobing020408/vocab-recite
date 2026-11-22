@@ -1,0 +1,12 @@
+{
+  "harden": [["hardened", "adj."], ["hardening", "n."]],
+  "consent": [["consensus", "n."], ["consenting", "adj."]],
+  "scheme": [["schemer", "n."], ["scheming", "adj."]],
+  "weird": [["weirdly", "adv."], ["weirdness", "n."]],
+  "intensity": [["intense", "adj."], ["intensely", "adv."], ["intensify", "v."]],
+  "enroll": [["enrollment", "n."]],
+  "grind": [["grinder", "n."]],
+  "saturate": [["saturated", "adj."], ["saturation", "n."]],
+  "perception": [["perceive", "v."], ["perceptive", "adj."]],
+  "command": [["commander", "n."], ["commanding", "adj."]]
+}

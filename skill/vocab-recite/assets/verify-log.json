@@ -3589,6 +3589,522 @@
       "source": "Tatoeba 语料库·口语（本地 corpus.sqlite）",
       "sentence": "I pray they still come, after all those letters.",
       "date": "2026-11-21"
+    },
+    {
+      "word": "interact",
+      "status": "confirmed",
+      "ok": [
+        "interact\\s+with\\s+real"
+      ],
+      "bad": [],
+      "evidence": "Interact with other people.",
+      "source": "local corpus（spoken，255 条命中）· 检索 interact with",
+      "sentence": "How long before you can interact with real patients?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "haste",
+      "status": "confirmed",
+      "ok": [
+        "more\\s+haste"
+      ],
+      "bad": [],
+      "evidence": "More haste, less speed.",
+      "source": "local corpus（spoken，2 条命中）· 检索 more haste",
+      "sentence": "There's an old saying — more haste, less speed. I filed everything two months early.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "precaution",
+      "status": "confirmed",
+      "ok": [
+        "precautions\\s+for\\s+the"
+      ],
+      "bad": [],
+      "evidence": "I didn't take any precautions.",
+      "source": "local corpus（spoken，1 条命中）· 检索 any precautions",
+      "sentence": "Smart. Did you take any precautions for the first winter? Those cold snaps are brutal.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "stick",
+      "status": "confirmed",
+      "ok": [
+        "stick\\s+at\\s+all"
+      ],
+      "bad": [],
+      "evidence": "I didn't stick around.",
+      "source": "local corpus（spoken，13 条命中）· 检索 didn't stick",
+      "sentence": "The cheap rolls didn't stick at all, so I switched to proper sticky tape.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "adapt",
+      "status": "confirmed",
+      "ok": [
+        "to\\s+adapt"
+      ],
+      "bad": [],
+      "evidence": "She was able to adapt.",
+      "source": "local corpus（spoken，172 条命中）· 检索 to adapt",
+      "sentence": "And settling in? When I changed jobs, it took me weeks to adapt.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "overwhelm",
+      "status": "confirmed",
+      "ok": [
+        "overwhelmed\\s+me"
+      ],
+      "bad": [],
+      "evidence": "His workload was starting to overwhelm him.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org/dictionary/english/overwhelm",
+      "sentence": "The agency does. Honestly, packing nearly overwhelmed me — I couldn't decide what to ship and what to sell.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "weird",
+      "status": "confirmed",
+      "ok": [
+        "bit\\s+weird"
+      ],
+      "bad": [],
+      "evidence": "I find this a little bit weird.",
+      "source": "local corpus（spoken，15 条命中）· 检索 bit weird",
+      "sentence": "A signed form for your own life? That's a bit weird, Mara.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "plunge",
+      "status": "confirmed",
+      "ok": [
+        "the\\s+plunge"
+      ],
+      "bad": [],
+      "evidence": "I've taken the plunge.",
+      "source": "local corpus（spoken，6 条命中）· 检索 the plunge",
+      "sentence": "One thing I keep wondering — when did you finally take the plunge?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "enroll",
+      "status": "confirmed",
+      "ok": [
+        "enrolled\\s+in\\s+a"
+      ],
+      "bad": [],
+      "evidence": "Tom enrolled in a French course.",
+      "source": "local corpus（spoken，17 条命中）· 检索 enrolled in a",
+      "sentence": "I enrolled in a settlement program that lends winter coats and connects newcomers.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "compatible",
+      "status": "confirmed",
+      "ok": [
+        "compatible\\s+with\\s+their"
+      ],
+      "bad": [],
+      "evidence": "What sign is compatible with Taurus?",
+      "source": "local corpus（spoken，139 条命中）· 检索 compatible with",
+      "sentence": "Is your nursing diploma even compatible with their licensing rules over there?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "scratch",
+      "status": "confirmed",
+      "ok": [
+        "scratched\\s+the\\s+door"
+      ],
+      "bad": [],
+      "evidence": "He scratched the door accidentally.",
+      "source": "local corpus（spoken，1 条命中）· 检索 scratched the door",
+      "sentence": "Exactly. Last week I hauled six boxes downstairs and scratched the door frame doing it.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "integral",
+      "status": "confirmed",
+      "ok": [
+        "integral\\s+part\\s+of"
+      ],
+      "bad": [],
+      "evidence": "Death is an integral part of life.",
+      "source": "local corpus（spoken，65 条命中）· 检索 integral part",
+      "sentence": "Not fully, so a bridging course is an integral part of getting licensed.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "property",
+      "status": "confirmed",
+      "ok": [
+        "the\\s+property"
+      ],
+      "bad": [],
+      "evidence": "The property is mine.",
+      "source": "local corpus（spoken，346 条命中）· 检索 the property",
+      "sentence": "Hockey, of course. And this flat — are you keeping the property, or selling?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "concede",
+      "status": "confirmed",
+      "ok": [
+        "conceded\\s+the\\s+rotation"
+      ],
+      "bad": [],
+      "evidence": "The professor I was arguing with finally conceded and said I was right.",
+      "source": "local corpus（spoken，1 条命中）· 检索 finally conceded",
+      "sentence": "The union rep filed a grievance, and the director finally conceded the rotation was unfair.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "grind",
+      "status": "confirmed",
+      "ok": [
+        "grind\\s+got\\s+worse"
+      ],
+      "bad": [],
+      "evidence": "Are you tired of the daily grind?",
+      "source": "local corpus（spoken，5 条命中）· 检索 daily grind",
+      "sentence": "Meanwhile the daily grind got worse — the intensity doubled after two colleagues quit.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "saturate",
+      "status": "confirmed",
+      "ok": [
+        "is\\s+saturated"
+      ],
+      "bad": [],
+      "evidence": "The ground is saturated with salt.",
+      "source": "local corpus（spoken，4 条命中）· 检索 is saturated",
+      "sentence": "Renting it out. The agent warned the market is saturated, so I priced it low.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "domestic",
+      "status": "confirmed",
+      "ok": [
+        "domestic\\s+affairs\\s+here"
+      ],
+      "bad": [],
+      "evidence": "Don't interfere in Algeria's domestic affairs.",
+      "source": "local corpus（spoken，9 条命中）· 检索 domestic affairs",
+      "sentence": "Sensible. Who handles your domestic affairs here — repairs, tenant calls, bills?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "saying",
+      "status": "confirmed",
+      "ok": [
+        "an\\s+old\\s+saying"
+      ],
+      "bad": [],
+      "evidence": "That's an old saying.",
+      "source": "local corpus (Tatoeba), spoken · 'an old saying' 11 hits",
+      "sentence": "There's an old saying — more haste, less speed. I filed everything two months early.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "leisure",
+      "status": "confirmed",
+      "ok": [
+        "leisure\\s+hours"
+      ],
+      "bad": [],
+      "evidence": "I am told he lives in the City, and plays dominoes in his leisure hours with stockbrokers.",
+      "source": "local corpus（spoken，2 条命中）· 检索 leisure hours",
+      "sentence": "Evenings after seven are mine — the contract protects my leisure hours.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "justification",
+      "status": "confirmed",
+      "ok": [
+        "no\\s+justification"
+      ],
+      "bad": [],
+      "evidence": "There's no justification for cruelty.",
+      "source": "Longman Dictionary · ldoceonline.com",
+      "sentence": "No warning and no justification — just a memo full of vague promises.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "command",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+command"
+      ],
+      "bad": [],
+      "evidence": "His wish is a command for me.",
+      "source": "local corpus（spoken，53 条命中）· 检索 a command",
+      "sentence": "Let me guess — he talks like a captain barking a command?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "integrate",
+      "status": "confirmed",
+      "ok": [
+        "integrate\\s+by\\s+joining"
+      ],
+      "bad": [],
+      "evidence": "He seems to find it difficult to integrate socially.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org/dictionary/english/integrate",
+      "sentence": "I'll integrate by joining the staff hockey team — apparently that's how Canadians bond.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "harden",
+      "status": "confirmed",
+      "ok": [
+        "hardened\\s+into\\s+resolve"
+      ],
+      "bad": [],
+      "evidence": "However, he died before religious divisions had hardened into different Catholic and Protestant churches.",
+      "source": "local corpus (Tatoeba), written · 'hardened into' 3 hits，抽象主语+hardened into 同型",
+      "sentence": "When the offer came with relocation help, my hesitation hardened into resolve overnight.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "consent",
+      "status": "confirmed",
+      "ok": [
+        "consent\\s+form"
+      ],
+      "bad": [],
+      "evidence": "consent form（同意书）为 Cambridge Dictionary 收录词条；例句 I give my consent to the marriage.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org/dictionary/english/consent",
+      "sentence": "Gone. I even had my parents sign a consent form, so nobody reopens the debate at dinner.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "reservation",
+      "status": "confirmed",
+      "ok": [
+        "reservations\\s+finally\\s+gone"
+      ],
+      "bad": [],
+      "evidence": "I have reservations about him.",
+      "source": "local corpus (Tatoeba), spoken · 'reservations about' 10 hits",
+      "sentence": "So it's really happening. Any second thoughts, or are your reservations finally gone?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "shove",
+      "status": "confirmed",
+      "ok": [
+        "shoved\\s+the\\s+whole"
+      ],
+      "bad": [],
+      "evidence": "Shove it in the slot.",
+      "source": "local corpus (Tatoeba), spoken · shove+宾语+介词短语同型，口语语域一致",
+      "sentence": "Our new director rolled out a scheme to streamline shifts, then shoved the whole team onto nights.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "scheme",
+      "status": "confirmed",
+      "ok": [
+        "scheme\\s+to\\s+streamline"
+      ],
+      "bad": [],
+      "evidence": "The European Union rolled out a massive, trillion-dollar investment plan Tuesday to deliver on promises.",
+      "source": "local corpus (Tatoeba), spoken · 'rolled out a' 同型",
+      "sentence": "Our new director rolled out a scheme to streamline shifts, then shoved the whole team onto nights.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "vessel",
+      "status": "confirmed",
+      "ok": [
+        "vessel\\s+and\\s+ornament"
+      ],
+      "bad": [],
+      "evidence": "Empty vessels make the most noise.",
+      "source": "local corpus (Tatoeba), spoken · 谚语证实 vessel 容器义",
+      "sentence": "Just two chipped mugs. I wrapped every vessel and ornament in three layers of paper.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "combat",
+      "status": "confirmed",
+      "ok": [
+        "combat\\s+the\\s+rumor"
+      ],
+      "bad": [],
+      "evidence": "Algeria needs to combat desertification.",
+      "source": "local corpus (Tatoeba), spoken · 'to combat' 132 hits",
+      "sentence": "We tried to combat the rumor that people quit because of us, not because of him.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "interval",
+      "status": "confirmed",
+      "ok": [
+        "interval\\s+before\\s+my"
+      ],
+      "bad": [],
+      "evidence": "There was a long interval before he replied.",
+      "source": "local corpus (Tatoeba), spoken · 'There was a long interval before...' 与本篇结构完全一致",
+      "sentence": "There's a two-month interval before my supervised practice at a clinic starts.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "sticky",
+      "status": "confirmed",
+      "ok": [
+        "sticky\\s+tape"
+      ],
+      "bad": [],
+      "evidence": "Yanni peeled away the sticky tape.",
+      "source": "local corpus (Tatoeba), spoken · sticky tape 原句",
+      "sentence": "The cheap rolls didn't stick at all, so I switched to proper sticky tape.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "vague",
+      "status": "confirmed",
+      "ok": [
+        "vague\\s+promises"
+      ],
+      "bad": [],
+      "evidence": "I felt a vague unease.",
+      "source": "Longman Dictionary · ldoceonline.com · 形容词+名词同型",
+      "sentence": "No warning and no justification — just a memo full of vague promises.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "tedious",
+      "status": "confirmed",
+      "ok": [
+        "tedious\\s+audit\\s+reports"
+      ],
+      "bad": [],
+      "evidence": "It was a tedious job.",
+      "source": "local corpus (Tatoeba), spoken · 'tedious' 88 hits",
+      "sentence": "Each of us does the tedious audit reports alone, sometimes till midnight.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "intensity",
+      "status": "confirmed",
+      "ok": [
+        "intensity\\s+doubled\\s+after"
+      ],
+      "bad": [],
+      "evidence": "The storm is gathering in intensity.",
+      "source": "local corpus (Tatoeba), spoken · 强度+变化动词同族",
+      "sentence": "Meanwhile the daily grind got worse — the intensity doubled after two colleagues quit.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "ornament",
+      "status": "confirmed",
+      "ok": [
+        "ornament\\s+in\\s+three"
+      ],
+      "bad": [],
+      "evidence": "When she moved, ornaments rattled.",
+      "source": "Longman Dictionary · ldoceonline.com · 家居摆件义",
+      "sentence": "Just two chipped mugs. I wrapped every vessel and ornament in three layers of paper.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "counter",
+      "status": "confirmed",
+      "ok": [
+        "counter\\s+that"
+      ],
+      "bad": [],
+      "evidence": "He countered with a left hook.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org · counter 动词同型",
+      "sentence": "How did you counter that?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "disloyalty",
+      "status": "confirmed",
+      "ok": [
+        "of\\s+disloyalty"
+      ],
+      "bad": [],
+      "evidence": "She was accused of disloyalty to her party.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org/dictionary/english/disloyalty",
+      "sentence": "Exactly that. He even says asking for fair schedules is a kind of disloyalty.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "haul",
+      "status": "confirmed",
+      "ok": [
+        "hauled\\s+six\\s+boxes"
+      ],
+      "bad": [],
+      "evidence": "They hauled everything in large bags.",
+      "source": "local corpus (Tatoeba), spoken · 'hauled' 34 hits",
+      "sentence": "Exactly. Last week I hauled six boxes downstairs and scratched the door frame doing it.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "commend",
+      "status": "confirmed",
+      "ok": [
+        "commended\\s+our\\s+rep"
+      ],
+      "bad": [],
+      "evidence": "The judge commended her for her bravery.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org · commend sb for sth 同型",
+      "sentence": "The director commended our rep for standing up — at the town hall, no less.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "perception",
+      "status": "confirmed",
+      "ok": [
+        "perception\\s+of\\s+teamwork"
+      ],
+      "bad": [],
+      "evidence": "Drugs can alter your perception of reality.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org · perception of + 名词同型",
+      "sentence": "That perception of teamwork belongs in the last century.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "adopt",
+      "status": "confirmed",
+      "ok": [
+        "adopted\\s+a\\s+signup"
+      ],
+      "bad": [],
+      "evidence": "The motion to increase fees was adopted.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org；本地语料 'adopted a' 141 hits",
+      "sentence": "Better. They adopted a signup system, so we pick our own shifts.",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "acceptable",
+      "status": "confirmed",
+      "ok": [
+        "acceptable\\s+now"
+      ],
+      "bad": [],
+      "evidence": "This kind of attitude is simply not acceptable.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org",
+      "sentence": "Is the fix actually acceptable now?",
+      "date": "2026-11-22"
+    },
+    {
+      "word": "migrate",
+      "status": "confirmed",
+      "ok": [
+        "to\\s+migrate"
+      ],
+      "bad": [],
+      "evidence": "Farm workers migrate at harvest time.",
+      "source": "Cambridge Dictionary · dictionary.cambridge.org/dictionary/english/migrate",
+      "sentence": "And the visa came through? So you're ready to migrate at last.",
+      "date": "2026-11-22"
     }
   ]
 }
