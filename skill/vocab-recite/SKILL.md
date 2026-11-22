@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页（内嵌分句音频，四档语速随选），并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
-version: 2.14.0
+version: 2.15.0
 agent_created: true
 ---
 
@@ -25,6 +25,42 @@ agent_created: true
 
 不做：口语陪练对话、翻译整段文章、语法讲解。用户只要 PDF 时可以只出 PDF（见降级）。
 
+## 执行效率：按往返次数设计流程（2026-11-22 复盘后定）
+
+实测一篇 32 句对白：**全部脚本跑完只要 3–11 秒**（build 1s / audio 2s / layout 1.4s / pack 0.5s / library 1.2s），但用户端看到的整轮耗时是 **26 分钟**。差的 25 分钟全在模型侧——每次工具调用都有固定延迟，而那一篇调了 55 次以上。
+
+用户反馈"每次都是 26 分钟左右，基本没有提升"，说明之前优化过的音频并发（32 路）根本不是瓶颈。**要提速只有一条路：砍往返次数。** 脚本再快也省不出时间，多绕一圈就是实打实的一分钟。
+
+单篇标准序列（12–15 次，照这个走）：
+
+| # | 动作 | 要求 |
+|---|---|---|
+| 1 | 读词表 | 一张图一次读完，**不裁剪、不放大、不分区再看** |
+| 2 | 环境＋目录 | `check_environment.py` 与 `mkdir` 串成一条命令 |
+| 3 | 写 spec | 对白 ＋ **只写 target 词条**，一次写完 |
+| 4 | 自动填词条 | `autofill_entries.py SPEC --write`（253 词形 1 秒填 246 个） |
+| 5 | 补缺口 | 只写它报出的 5–15 个生词，一条内联 python 写完 |
+| 6 | 平衡＋覆盖 | `check_balance` 与 `build_material` 串一条 |
+| 7 | 搭配体检 | `check_collocations --auto --strict`，再 `--pending`（一条） |
+| 8 | 看例句 | `dict_cache review pending.json` 一次看完整份 |
+| 9 | 回写台账 | 一次写完 evidence → `--record` → `--strict`（一条） |
+| 10 | 抓图 | `fetch_images.py` |
+| 11 | 造对照图 | `check_images.py SPEC` |
+| 12 | 判定 | **一次 ViewImage 看完全图** |
+| 13 | 落定 | 一条命令批量 `--set` 全部 ＋ `--apply` ＋ `--strict` |
+| 14 | 出成品 | `run_all.py … --pdf` |
+| 15 | 交付 | `publish_github` ＋ `present_files` |
+
+**禁止清单**（每条都是实测出来纯浪费往返的）：
+
+- ❌ 手写两百多条词条 → 走 autofill，省三五分钟和七八千 token，而且手写并不比 atlas 更准
+- ❌ 把对照图裁剪放大分几次看 → 一次看完结论完全相同，多花三四次往返
+- ❌ 逐词 `dict_cache suggest` → 用 `review`，20 个词省 19 次往返
+- ❌ 为了数 PDF 页数装 pymupdf / pypdfium2 → 数 `/Type /Page` 或截 HTML，别碰安装
+- ❌ 同一条命令换个写法反复重试 → 镜像缺包就换官方源，一次定；不成就记降级
+- ❌ 为"再确认一下"重跑已通过的校验
+- ❌ 没想清楚改什么就重跑 `run_all`（每跑一次就是一次往返）
+
 ## 第 0 步：环境检查（每次必做）
 
 运行：
@@ -36,7 +72,7 @@ python <skill目录>/scripts/check_environment.py
 按 JSON 里的 status 路由：
 
 - **ready**：直接进入第 1 步，不解释环境、不贴教程。
-- **partial**：直接开始，但在最后交付时说明哪些产物降级（如 PDF 未生成）。
+- **partial**：直接开始，但在最后交付时说明哪些产物降级（如 PDF 未生成）。其中 **pillow** 缺失意味着配图核验（第 3.5 步的硬闸口）做不了——此时**整段跳过配图**，`images` 留空，不挂未核验的图；错图比没图更糟。装它是官方源一条命令的事（`python -m pip install pillow --index-url https://pypi.org/simple`），清华镜像常常缺包，别在那上面反复试。
 - **needs_setup**：只展示缺失的必需项与安装命令（见 `@references/setup-guide.md`），装好后重跑检查。
 - **unavailable**：给恢复步骤；用户拒绝配置时按依赖清单里的降级执行，没有可靠降级就停止受影响环节，不用猜测结果顶替。
 
@@ -124,7 +160,21 @@ python <skill>/scripts/check_balance.py SPEC --strict
 
 - `intro` 写 `{"en": "...", "cn": "..."}`（20–50 词，不含目标词）；PDF 首页、听读页顶部、文字版开头三处都会渲染，里面的普通词在听读页同样可点，所以它的词形也在 `words` 覆盖范围内；
 - `lines[].en` 用 `[[word]]` 标目标词（每词一次）；
-- `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）——**别靠记性，跑一次 `python <skill>/scripts/prefill_entries.py SPEC` 看缺口**：它一次报全缺哪些词形（含 `intro`），并从本地词典缓存给出音标、词性**候选**——候选必须逐条对照词典页面核对后才写进 spec，取不到的一律人工查，不许直接采信（2026-11-20 出过 `finally` 被取成别的词音标的事）；中文由人写。漏一条那个词在听读页里就点不动，等出完成品才发现要返工重出 PDF、重嵌音频；
+- `words` 覆盖**全文每个不重复单词**（音标、词性、中文，不许编造）。一篇 30 句的对话会膨胀到 **250 多个词形**，其中八成是虚词（the/to/is）和屈折形（asked/dispersed），**这些一律不手写**，走自动填充：
+
+  ```bash
+  python <skill>/scripts/autofill_entries.py SPEC.json --write
+  ```
+
+  它按五级来源填：本地 word-atlas（7298 词，音标/词性/中文/搭配齐全）→ 内置功能词表 → 数字表 → 词形还原（含 130 个不规则动词）→ 专有名词占位。实测 253 个词形里 **246 个 1 秒填完，只剩 7 个真生词要人写**。退出码 2 表示还有缺口，stdout 直接列出要手写的词。
+
+  所以顺序是：**先只写 `target` 里的目标词条**（释义要贴本篇语境，不能照抄词典第一义）→ 跑 autofill → 只补它报出的缺口 → 再跑一次确认全绿。
+
+  脚本会把「目标词里被自动填掉的」单独列出来（`auto_target`），这些**必须按语境复核一遍**——atlas 给的是通用义，`like` 在 `looks like` 里是介词"像"，自动填会写成动词"喜欢"。
+
+  **别退回老办法逐条手写**：250 条词条要写掉七八千 token、耗三五分钟，是全流程里最大的一块时间，而且手写并不比 atlas 更准。
+
+- 只有 autofill 也认不出的篇章特有色词（`kiln` 窑、`glaze` 釉面、`handwork` 手工）才需要查词典手写；这类通常 5–15 个。
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
 - **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
@@ -160,10 +210,12 @@ python <skill>/scripts/fetch_images.py SPEC --out OUT
 
 ```bash
 python <skill>/scripts/check_images.py SPEC                                  # 生成 img/_check.png：每格一图 + 词 + 释义
-python <skill>/scripts/check_images.py SPEC --set hell=ok --set plot=drop    # 逐格记结论
+python <skill>/scripts/check_images.py SPEC --set hell=ok --set plot=drop    # 批量记结论（一条命令写完所有词）
 python <skill>/scripts/check_images.py SPEC --apply                          # 把 drop 的从 spec.images 移除
 python <skill>/scripts/check_images.py SPEC --strict                         # 交付卡口：挂着的图必须全部 ok
 ```
+
+**这一步固定三次往返：看一张全景图 → 一条命令写完所有结论 → apply + strict。** 对照图每格 240×296、右下角有编号，语义对不对一眼就能看出来，**不要再裁剪、放大、分批看图**——以前为了"看得更准"把图切开分三四次看，结果结论和一次看完全一样，白花三四次往返（2026-11-22 复盘，全流程 26 分钟里工程只占 11 秒，时间全耗在这种多余的往返上）。
 
 - 结论三档：`ok` 留着、`replace` 换源重取、`drop` 不挂。
 - **以词条的文义判断，不是以本篇句子判断**：图要说明这个词，不是说明那句话。
@@ -208,6 +260,14 @@ python <skill目录>/scripts/corpus_lookup.py --check pending.json    # 整份�
 **第 2 关 · 逐个联网复核**
 
 批量抓取一律用 `python <skill>/scripts/dict_cache.py fetch <词...>`（并发 8，几十个词约半分钟抓完），**不要逐词 curl**——那是这一步最容易被拖成十几分钟的地方。抓完按 `@references/collocation-verify.md` 逐条判定。
+
+抓完用一条命令把整份清单的候选例句一次打出来：
+
+```bash
+python <skill>/scripts/dict_cache.py review pending.json --per-word 3
+```
+
+输出形如「`## nuisance` · 本篇用法 ＋ 2~3 条真实例句」，词典例句优先，词典没有干净例句的词**自动改贴语料库原句**（带 spoken/written 语域标注）。**判定要的全部信息就在这一屏里，看完一次判完，不要再逐词 `suggest`、不要分批 print**——一篇 20 个待核词逐词调用就是 20 次往返。输出已滤掉 `What is the pronunciation of…`、词源残片这类模板噪声，看到「词典与语料库都没有例句」才是真的没例句，转 B 级。
 
 **判定顺序（用户 2026-11-18 明确要求，别只看词典）：**
 
@@ -311,7 +371,12 @@ python <skill>/scripts/run_all.py SPEC --out OUT --pdf --browser <浏览器路�
 
 加载 `@references/layout-spec.md` 的验收标准：
 
-1. PDF：确认单页或两页内、黄底词与红注对齐、无溢出。
+1. PDF：确认单页或两页内、黄底词与红注对齐、无溢出。**页数用 PDF 字节流数**（`/Type /Page` 出现次数），不要为这个去装 pymupdf / pypdfium2——本机 Python 3.13 上这两个经常装不上，装的过程要耗掉好几次往返，而 PDF 就是背诵页 HTML 打出来的，版式问题直接在 A4 页面截图上看：
+   ```bash
+   "<Edge路径>" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+     --window-size=794,1123 --screenshot=check.png "file:///<背诵页.html 的绝对路径>"
+   ```
+   一次截图核完「黄底词对齐／有无溢出／版面留白」，不要多截几张拼着看。
 2. 听读页：抽 3 个词（1 个目标词、1 个屈折形式、1 个基础词）确认弹卡的音标、词性、中文都正确；点一次词义图确认能开灯箱；读一遍顶部背景段，确认与正文的人数、身份、时间不冲突、且 20–50 词。
 3. 搭配收尾：`check_collocations.py SPEC --strict` 退出码 0，输出里"已复核 N/N"是满的；交付时说明复核了多少个词、有没有走降级。
 4. 自然度收尾：`check_naturalness.py SPEC` 评分 ≥ 90、error 为 0；交付时说明改过哪些句子（用户在意"别别扭"，改了什么要交代）。

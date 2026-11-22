@@ -153,6 +153,69 @@ def fetch_words(words: list[str], concurrency: int = 8, force: bool = False) -> 
     return report
 
 
+# 词典页里的模板句与词源残片，含目标词但不是例句。判定时看到这些会误以为"有例句"，
+# 反而比没有更糟，所以在输出层一律滤掉。
+NOISE = re.compile(
+    r"what is the pronunciation|definition of|synonyms of|examples of"
+    r"|^origin\b|\borigin (?:vent|late|middle|old)\b|→|\( ?\d{3,4} ?\)"
+    r"|^see also|^compare\b|in Chinese|in Spanish|in Japanese"
+    r"|click for more|more examples|browse",
+    re.I,
+)
+
+
+def _clean_rows(rows: list[dict]) -> list[dict]:
+    """去噪 + 要求成句（至少 4 个词），例句排前面。"""
+    out = []
+    for it in rows:
+        text = (it.get("text") or "").strip()
+        if NOISE.search(text):
+            continue
+        if len(re.findall(r"[A-Za-z']+", text)) < 4:
+            continue
+        out.append(it)
+    out.sort(key=lambda it: (not it.get("example"), len(it.get("text") or "")))
+    return out
+
+
+def cmd_review(pending_path: Path, per_word: int = 3) -> int:
+    """把整份待核清单的候选例句一次打出来，供人一口气判完。
+
+    以前是逐词 suggest，一篇 20 个待核词就要调用 20 次，光这一步能拖几分钟；
+    现在一条命令输出「词 + 本篇用法 + 2~3 条真实例句」，判定所需信息全在一屏内。
+    """
+    pending = load_pending(pending_path)
+    items = pending.get("items", [])
+    total = 0
+    for item in items:
+        word = item.get("word")
+        if not word:
+            continue
+        phrase = item.get("auto_ok") or ""
+        print(f"## {word}" + (f"　· 本篇：{phrase}" if phrase else ""))
+        rows = _clean_rows(suggest(word, phrase))[:per_word]
+        if not rows:
+            rows = _clean_rows(examples(word, 40))[:per_word]
+        for it in rows:
+            print(f"   [{it.get('source') or ''}] {(it.get('text') or '')[:170]}")
+        if not rows:
+            # 词典没干净例句时，把语料库（C 级）命中一并摆出来，省得再跑一趟
+            corp = item.get("corpus") or {}
+            hits = (corp.get("best") or {}).get("hits", 0)
+            samples = [s for s in (corp.get("samples") or []) if isinstance(s, dict)]
+            samples = [s for s in samples if not NOISE.search(s.get("text") or "")][:per_word]
+            if samples:
+                print(f"   —— 词典无例句，语料库命中 {hits} 条：")
+                for s in samples:
+                    reg = s.get("register") or s.get("reg") or ""
+                    print(f"   [corpus{('/' + reg) if reg else ''}] {(s.get('text') or '')[:170]}")
+            else:
+                print("   （词典与语料库都没有例句，转 B 级查雅思真题/报刊）")
+        total += len(rows) if rows else 0
+    print(f"\n共 {len(items)} 个待核词，{total} 条例句")
+    return 0
+
+
 def cmd_enrich(pending_path: Path, limit: int = 5) -> int:
     pending = load_pending(pending_path)
     filled = 0
@@ -195,6 +258,10 @@ def main() -> int:
     p_sug.add_argument("word")
     p_sug.add_argument("--phrase", default="")
 
+    p_rev = sub.add_parser("review", help="整份待核清单的候选例句，一次打完")
+    p_rev.add_argument("pending", type=Path)
+    p_rev.add_argument("--per-word", type=int, default=3)
+
     p_enrich = sub.add_parser("enrich", help="把命中例句填进待复核清单")
     p_enrich.add_argument("pending", type=Path)
     p_enrich.add_argument("--limit", type=int, default=5)
@@ -214,6 +281,8 @@ def main() -> int:
     elif args.cmd == "suggest":
         for item in suggest(args.word, args.phrase):
             print(f"[{item['source']}] {item['text']}")
+    elif args.cmd == "review":
+        return cmd_review(args.pending, args.per_word)
     elif args.cmd == "enrich":
         return cmd_enrich(args.pending, args.limit)
     elif args.cmd == "stats":

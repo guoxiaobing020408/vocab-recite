@@ -114,6 +114,16 @@ def main() -> int:
         "capability": "句子与单词音频",
     })
 
+    # 配图核验要用 Pillow 拼对照图；缺它时 fetch_images 仍能跑，但核对环节做不了
+    pil = importlib.util.find_spec("PIL") is not None
+    checks.append({
+        "id": "pillow",
+        "ok": pil,
+        "required": False,
+        "detail": "已安装" if pil else "未安装 Pillow",
+        "capability": "配图对照图（语义核验）",
+    })
+
     net = True if args.no_network else network_ok()
     checks.append({
         "id": "network",
@@ -135,7 +145,7 @@ def main() -> int:
         "capability": "搭配复核本地秒查",
     })
 
-    STATUS_IDS = {"python", "browser", "edge-tts", "network"}
+    STATUS_IDS = {"python", "browser", "edge-tts", "pillow", "network"}
     missing_required = [c["id"] for c in checks if c["required"] and not c["ok"]]
     missing_optional = [c["id"] for c in checks
                         if not c["required"] and not c["ok"] and c["id"] in STATUS_IDS]
@@ -153,6 +163,9 @@ def main() -> int:
             actions.append("安装 Microsoft Edge 或 Google Chrome 后重跑；否则只交付文字版与打印用页面")
         elif item == "edge-tts":
             actions.append("安装语音库：python -m pip install edge-tts；未安装时网页改用浏览器自带语音")
+        elif item == "pillow":
+            actions.append("安装 Pillow（配图核验要用，走官方源，清华镜像常常缺包）："
+                           "python -m pip install pillow --index-url https://pypi.org/simple")
         elif item == "network":
             actions.append("联网后重跑；离线时网页只保留句子音频以外的功能，或用浏览器自带语音代替")
     if missing_required:

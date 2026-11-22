@@ -3181,6 +3181,414 @@
       "source": "https://dictionary.cambridge.org/dictionary/english/glow",
       "sentence": "It will. The new lamps give the stage a warm glow.",
       "date": "2026-11-20"
+    },
+    {
+      "word": "saturate",
+      "status": "confirmed",
+      "ok": [
+        "saturated\\s+with\\s+cheap"
+      ],
+      "bad": [],
+      "evidence": "The ground is saturated with salt.",
+      "source": "local corpus（spoken，11 条命中）· 检索 saturated with",
+      "sentence": "The market is saturated with cheap imports, and the consumer has stopped paying for handwork.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "speculate",
+      "status": "confirmed",
+      "ok": [
+        "speculate\\s+about\\s+the"
+      ],
+      "bad": [],
+      "evidence": "I can only speculate.",
+      "source": "local corpus（spoken，7 条命中）· 检索 only speculate",
+      "sentence": "So your margins are gone, and you can only speculate about the bank.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "counsel",
+      "status": "confirmed",
+      "ok": [
+        "counsel\\s+last\\s+winter"
+      ],
+      "bad": [],
+      "evidence": "Not by your counsel was I sent hither, but by the will of God: who hath made me as it were a father to Pharaoh, and lord of his whole house, and governor in all the land of Egypt.",
+      "source": "local corpus（spoken，1 条命中）· 检索 your counsel",
+      "sentence": "You gave me your counsel last winter. I was too passive to take it.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "dispense",
+      "status": "confirmed",
+      "ok": [
+        "dispense\\s+with\\s+the"
+      ],
+      "bad": [],
+      "evidence": "I can dispense with her help.",
+      "source": "local corpus（spoken，17 条命中）· 检索 dispense with",
+      "sentence": "Then dispense with the speeches and show me the real numbers.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "nuisance",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+nuisance"
+      ],
+      "bad": [],
+      "evidence": "Don't be a nuisance.",
+      "source": "local corpus（spoken，54 条命中）· 检索 a nuisance",
+      "sentence": "The pigeons are a nuisance, and they ruin the glaze on the good cups.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "interact",
+      "status": "confirmed",
+      "ok": [
+        "interact\\s+with\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Interact with other people.",
+      "source": "local corpus（spoken，255 条命中）· 检索 interact with",
+      "sentence": "They interact with the buyers better than either of us.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "anniversary",
+      "status": "confirmed",
+      "ok": [
+        "fortieth\\s+anniversary"
+      ],
+      "bad": [],
+      "evidence": "Ivan's restaurant celebrated its fortieth anniversary.",
+      "source": "local corpus（spoken，4 条命中）· 检索 fortieth anniversary",
+      "sentence": "Tomorrow is the fortieth anniversary. The whole staff is coming back.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "imperial",
+      "status": "confirmed",
+      "ok": [
+        "imperial\\s+palace"
+      ],
+      "bad": [],
+      "evidence": "I took him to the Kyoto Imperial Palace.",
+      "source": "local corpus（spoken，40 条命中）· 检索 imperial palace",
+      "sentence": "They will come. His office looks like an imperial palace, but he has no factory.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "disperse",
+      "status": "confirmed",
+      "ok": [
+        "dispersed\\s+after\\s+the"
+      ],
+      "bad": [],
+      "evidence": "It took several hours for the crowd to disperse.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "The buyers dispersed after the spring fair, and nobody has called since.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "cancel",
+      "status": "confirmed",
+      "ok": [
+        "canceled\\s+their\\s+contracts"
+      ],
+      "bad": [],
+      "evidence": "You can suspend or even cancel your contract for the period you are away.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "Three of them canceled their contracts the same week. I saw the letters.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "consumer",
+      "status": "confirmed",
+      "ok": [
+        "consumer\\s+has\\s+stopped"
+      ],
+      "bad": [],
+      "evidence": "Higher taxes will reduce consumer spending.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "The market is saturated with cheap imports, and the consumer has stopped paying for handwork.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "margin",
+      "status": "confirmed",
+      "ok": [
+        "margins\\s+are\\s+gone"
+      ],
+      "bad": [],
+      "evidence": "Our increased profits are due to improved margins.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "So your margins are gone, and you can only speculate about the bank.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "passive",
+      "status": "confirmed",
+      "ok": [
+        "passive\\s+to\\s+take"
+      ],
+      "bad": [],
+      "evidence": "They attack people who are too weak or too passive to resist.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "You gave me your counsel last winter. I was too passive to take it.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "conceal",
+      "status": "confirmed",
+      "ok": [
+        "concealed\\s+the\\s+loss"
+      ],
+      "bad": [],
+      "evidence": "Is there something you're concealing from me?",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "You concealed the loss from me for two months, and I signed the papers.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "torture",
+      "status": "confirmed",
+      "ok": [
+        "torture\\s+for\\s+you"
+      ],
+      "bad": [],
+      "evidence": "Playing the piano was torture for me.",
+      "source": "Tatoeba 语料库·口语（本地 corpus.sqlite）",
+      "sentence": "That silence was torture for you, and I knew it every night.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "manufacture",
+      "status": "confirmed",
+      "ok": [
+        "manufacture\\s+our\\s+tiles"
+      ],
+      "bad": [],
+      "evidence": "The car is manufactured in Germany.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "Now a man from the city wants to manufacture our tiles under his own name.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "deprive",
+      "status": "confirmed",
+      "ok": [
+        "deprive\\s+this\\s+town"
+      ],
+      "bad": [],
+      "evidence": "It is very damaging to deprive a child of affection.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "That would deprive this town of the only name it has left.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "promising",
+      "status": "confirmed",
+      "ok": [
+        "promising\\s+and\\s+eleven"
+      ],
+      "bad": [],
+      "evidence": "The commercial future of the company looks very promising.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "He says the pay is promising and eleven of the jobs stay.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "strain",
+      "status": "confirmed",
+      "ok": [
+        "strain\\s+on\\s+every"
+      ],
+      "bad": [],
+      "evidence": "Running puts a strain on your heart.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "Eleven out of forty is a strain on every family in this town.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "collective",
+      "status": "confirmed",
+      "ok": [
+        "collective\\s+choice\\s+tonight"
+      ],
+      "bad": [],
+      "evidence": "This has to be a collective decision.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "So we make a collective choice tonight. It cannot be yours alone.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "reserve",
+      "status": "confirmed",
+      "ok": [
+        "reserve\\s+of\\s+clay"
+      ],
+      "bad": [],
+      "evidence": "I have a reserve of food in case of emergency.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "We have a reserve of clay for six weeks. After that, nothing.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "omit",
+      "status": "confirmed",
+      "ok": [
+        "omit\\s+the\\s+bad"
+      ],
+      "bad": [],
+      "evidence": "The book omitted any mention of the king's illness.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "Did the report for the bank omit the bad quarter, or did it show everything?",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "hostile",
+      "status": "confirmed",
+      "ok": [
+        "hostile\\s+to\\s+anyone"
+      ],
+      "bad": [],
+      "evidence": "Her parents were openly hostile to me.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "It left it out, and I was hostile to anyone who asked why.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "perception",
+      "status": "confirmed",
+      "ok": [
+        "perception\\s+is\\s+already"
+      ],
+      "bad": [],
+      "evidence": "We have to change the public's perception that money is being wasted.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "Then public perception is already worse than the numbers.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "landscape",
+      "status": "confirmed",
+      "ok": [
+        "landscape\\s+of\\s+this"
+      ],
+      "bad": [],
+      "evidence": "The political landscape is changing.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "The whole landscape of this trade changed in five years. We did not.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "swing",
+      "status": "confirmed",
+      "ok": [
+        "swings\\s+open\\s+in"
+      ],
+      "bad": [],
+      "evidence": "The door of a garden shed had swung open.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "The yard gate swings open in the wind, so the stock gets wet.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "haul",
+      "status": "confirmed",
+      "ok": [
+        "haul\\s+the\\s+old"
+      ],
+      "bad": [],
+      "evidence": "They hauled the boat out of the water.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "It took us three hours to haul the old molds out of the shed.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "artificial",
+      "status": "confirmed",
+      "ok": [
+        "artificial\\s+next\\s+to"
+      ],
+      "bad": [],
+      "evidence": "Carter was saying all the right things, but his smile was artificial, and I knew I couldn't trust him.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "The new tiles from the city look artificial next to ours.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "integral",
+      "status": "confirmed",
+      "ok": [
+        "integral\\s+to\\s+our"
+      ],
+      "bad": [],
+      "evidence": "Statistics are integral to medical research.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "That old kiln is integral to our name. You cannot sell it.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "howl",
+      "status": "confirmed",
+      "ok": [
+        "howls\\s+through\\s+it"
+      ],
+      "bad": [],
+      "evidence": "The wind howled through the trees.",
+      "source": "Tatoeba 语料库·口语（本地 corpus.sqlite）",
+      "sentence": "The wind howls through it at night. Your father hated that sound.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "personnel",
+      "status": "confirmed",
+      "ok": [
+        "personnel\\s+learned\\s+this"
+      ],
+      "bad": [],
+      "evidence": "Many of the key personnel have left.",
+      "source": "词典例句（本地 dict_cache 缓存，Longman/Collins/Cambridge 合并）",
+      "sentence": "Half the personnel learned this trade from you, not from me.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "tutor",
+      "status": "confirmed",
+      "ok": [
+        "tutor\\s+buys\\s+our"
+      ],
+      "bad": [],
+      "evidence": "I suppose I should ask my tutor's advice.",
+      "source": "Tatoeba 语料库·口语（本地 corpus.sqlite）",
+      "sentence": "My daughter's tutor buys our cups every term, you know.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "vent",
+      "status": "confirmed",
+      "ok": [
+        "vent\\s+somewhere"
+      ],
+      "bad": [],
+      "evidence": "I need to vent to someone.",
+      "source": "Tatoeba 语料库·口语（本地 corpus.sqlite）",
+      "sentence": "I need to vent somewhere, and this yard is the only place.",
+      "date": "2026-11-21"
+    },
+    {
+      "word": "pray",
+      "status": "confirmed",
+      "ok": [
+        "pray\\s+they\\s+still"
+      ],
+      "bad": [],
+      "evidence": "I pray that Tom comes home.",
+      "source": "Tatoeba 语料库·口语（本地 corpus.sqlite）",
+      "sentence": "I pray they still come, after all those letters.",
+      "date": "2026-11-21"
     }
   ]
 }
