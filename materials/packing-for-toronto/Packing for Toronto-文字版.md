@@ -11,7 +11,7 @@ Next month, Mara moves to Toronto for a nursing job. Tonight she is packing up h
 > 下个月，Mara 就要去多伦多做护理工作了。今晚她在收拾公寓的行李，老友 Dan 过来帮忙——顺便吐槽自己这一周在公司里的遭遇。
 
 **DAN · 老友（男声）**
-So it's really happening. Any second thoughts, or are your **reservations** finally gone?
+So it's really happening. Any {{second thoughts}}, or are your **reservations** finally gone?
 
 > **reservations** /ˌrezərˈveɪʃn/ n. 保留意见；疑虑　·　本篇指"对决定的保留态度"，不是"预订"
 > 译文：所以真的定了？还有没有一丝犹豫，还是那份保留意见终于打消了？
@@ -29,7 +29,7 @@ A signed form for your own life? That's a bit **weird**, Mara.
 > 译文：为自己的人生签字画押？这有点奇怪吧，Mara。
 
 **MARA · 即将赴多伦多的护士（女声）**
-It keeps the peace. They agreed, as long as I promise weekend video calls.
+It {{keeps the peace}}. They agreed, as long as I promise weekend video calls.
 
 > 译文：这能息事宁人。他们同意了，只要我保证每周末都视频。
 
@@ -40,20 +40,20 @@ And the visa came through? So you're ready to **migrate** at last.
 > 译文：签证批下来了？这么说你终于可以正式移居了。
 
 **MARA · 即将赴多伦多的护士（女声）**
-There's an old **saying** — more **haste**, less speed. I filed everything two months early.
+There's an old **saying** — {{more **haste**, less speed}}. I filed everything two months early.
 
 > **saying** /ˈseɪɪŋ/ n. 谚语；格言　·　an old saying＝一句老话
 > **haste** /heɪst/ n. 匆忙；仓促　·　more haste, less speed＝欲速则不达
 > 译文：有句老话说得好——欲速则不达。我提前两个月就把材料都交了。
 
 **DAN · 老友（男声）**
-Smart. Did you take any **precautions** for the first winter? Those cold snaps are brutal.
+Smart. Did you take any **precautions** for the first winter? Those {{cold snaps}} are brutal.
 
 > **precautions** /prɪˈkɔːʃən/ n. 预防措施；防范措施　·　原形 precaution；常用搭配：take precautions
 > 译文：聪明。第一个冬天做了什么预防措施吗？那边寒潮可是很凶的。
 
 **MARA · 即将赴多伦多的护士（女声）**
-I **enrolled** in a settlement program that lends winter coats and connects newcomers.
+I **enrolled** in a {{settlement program}} that lends winter coats and connects newcomers.
 
 > **enrolled** /ɪnˈrəʊl/ v. 注册；报名；招收　·　原形 enrol；常用搭配：enrol on a course
 > 译文：我报名了一个定居辅导项目，出借冬装，也帮新人牵线搭桥。
@@ -65,7 +65,7 @@ Is your nursing diploma even **compatible** with their licensing rules over ther
 > 译文：你的护理文凭在那边的执业规定里到底兼不兼容？
 
 **MARA · 即将赴多伦多的护士（女声）**
-Not fully, so a bridging course is an **integral** part of getting licensed.
+Not fully, so a {{bridging course}} is an **integral** part of getting licensed.
 
 > **integral** /ˈɪntɪɡrəl/ adj. 不可或缺的；核心的　·　an integral part of＝…不可或缺的一部分
 > 译文：不完全兼容，所以要先修一门衔接课程，这是拿执照不可或缺的一环。
@@ -119,7 +119,7 @@ The agency does. Honestly, packing nearly **overwhelmed** me — I couldn't deci
 > 译文：交给中介。说实话，收拾行李差点让我应接不暇——哪些运走、哪些变卖，我根本拿不定主意。
 
 **DAN · 老友（男声）**
-But it's sorted now, I hope. Will you get any time for yourself once the course starts?
+But it's {{sorted}} now, I hope. Will you get any time for yourself once the course starts?
 
 > 译文：不过现在都理顺了吧？课程开始后，你还有属于自己的时间吗？
 
@@ -179,12 +179,12 @@ When the offer came with relocation help, my hesitation **hardened** into resolv
 > 译文：当录用通知附带搬迁补助寄到时，我的犹豫一夜之间凝成了决心。
 
 **MARA · 即将赴多伦多的护士（女声）**
-Enough about my boxes. You look wrecked — what happened at your office this week?
+Enough about my boxes. You look {{wrecked}} — what happened at your office this week?
 
 > 译文：别聊我的箱子了。你一脸疲惫——这周你办公室出什么事了？
 
 **DAN · 老友（男声）**
-Our new director rolled out a **scheme** to streamline shifts, then **shoved** the whole team onto nights.
+Our new director {{rolled out}} a **scheme** to streamline shifts, then **shoved** the whole team onto nights.
 
 > **scheme** /skiːm/ n. 计划；方案　·　英式英语常作中性"方案"
 > **shoved** /ʃʌv/ v. 猛推；乱塞　·　原形 shove；常用搭配：shove something into a bag
@@ -251,12 +251,12 @@ Each of us does the **tedious** audit reports alone, sometimes till midnight.
 > 译文：我们每人独自啃那些烦琐的审计报告，有时熬到半夜。
 
 **MARA · 即将赴多伦多的护士（女声）**
-Did anyone push back formally?
+Did anyone {{push back}} formally?
 
 > 译文：有人正式提出来吗？
 
 **DAN · 老友（男声）**
-The union rep filed a grievance, and the director finally **conceded** the rotation was unfair.
+The union rep {{filed a grievance}}, and the director finally **conceded** the rotation was unfair.
 
 > **conceded** /kənˈsiːd/ v. 不情愿地承认　·　原形 concede；常用搭配：concede that
 > 译文：工会代表递交了申诉，总监最终承认轮班安排不公平。
@@ -274,12 +274,12 @@ Better. They **adopted** a signup system, so we pick our own shifts.
 > 译文：好多了。他们采纳了自选排班制，我们现在自己挑班次。
 
 **MARA · 即将赴多伦多的护士（女声）**
-And did anyone get credit for pushing back?
+And did anyone {{get credit for pushing back}}?
 
 > 译文：那有人因为据理力争受到肯定吗？
 
 **DAN · 老友（男声）**
-The director **commended** our rep for standing up — at the town hall, no less.
+The director **commended** our rep for standing up — at the town hall, {{no less}}.
 
 > **commended** /kəˈmend/ v. 表扬；称赞　·　原形 commend；常用搭配：commend someone for something
 > 译文：总监还在全员大会上公开表扬了我们的代表敢于站出来。
