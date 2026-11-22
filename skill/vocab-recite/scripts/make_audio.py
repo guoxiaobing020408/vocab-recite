@@ -215,6 +215,57 @@ async def _resolve_real(word: str) -> Path | None:
         return None
     return Path(hit["path"]) if hit else None
 
+def phrase_items(spec: dict) -> list[dict]:
+    """spec.phrases：句子里的固定搭配（如 pushing back），每项 {ph, cn, note}。"""
+    items = spec.get("phrases") or []
+    out = []
+    for it in items:
+        if isinstance(it, dict) and it.get("ph"):
+            out.append(it)
+    return out
+
+
+def phrase_slug(text: str) -> str:
+    import re as _re
+    return _re.sub(r"[^a-z']+", "_", text.lower()).strip("_")
+
+
+async def run_phrases(spec: dict, out: Path, concurrency: int,
+                      manifest: dict | None = None) -> list:
+    """固定搭配的整短语读音：词典没有搭配音，走 TTS（dict_voice，英音）。"""
+    phrases = phrase_items(spec)
+    if not phrases:
+        return []
+    owns = manifest is None
+    if owns:
+        manifest = load_manifest(out)
+    pdir = out / "phrases"
+    pdir.mkdir(parents=True, exist_ok=True)
+    voice = spec.get("dict_voice") or "en-GB-SoniaNeural"
+    rate = "-8%"
+    semaphore = asyncio.Semaphore(concurrency)
+    failed: list[str] = []
+
+    async def worker(item: dict) -> None:
+        key = phrase_slug(item["ph"])
+        target = pdir / f"{key}.mp3"
+        pkey = "phrases/" + target.name
+        async with semaphore:
+            sig = sig_of(item["ph"], voice, rate)
+            if cached(target, manifest, sig, pkey) is not None:
+                return
+            seconds = await render(item["ph"], voice, rate, target)
+            if seconds > 0:
+                manifest[pkey] = {"sig": sig, "sec": round(seconds, 3)}
+            else:
+                failed.append(item["ph"])
+
+    await asyncio.gather(*(worker(it) for it in phrases))
+    if owns:
+        save_manifest(out, manifest)
+    return failed
+
+
 async def run_words(spec: dict, out: Path, concurrency: int,
                     manifest: dict | None = None) -> list:
     owns_manifest = manifest is None
@@ -297,9 +348,14 @@ async def run_all_audio(spec: dict, levels: list, out: Path,
         nonlocal bad_w
         bad_w = await run_words(spec, out, concurrency, manifest)
 
-    await asyncio.gather(do_sentences(), do_words())
+    bad_p: list = []
+    async def do_phrases():
+        nonlocal bad_p
+        bad_p = await run_phrases(spec, out, concurrency, manifest)
+
+    await asyncio.gather(do_sentences(), do_words(), do_phrases())
     save_manifest(out, manifest)
-    return wpm, bad_s + bad_w
+    return wpm, bad_s + bad_w + bad_p
 
 
 def _all_cached(spec: dict, levels: list, out: Path) -> bool:

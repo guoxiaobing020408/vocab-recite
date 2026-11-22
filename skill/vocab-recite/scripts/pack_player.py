@@ -60,19 +60,42 @@ def gloss_of(word: str, table: dict) -> dict | None:
     return None
 
 
+PHRASE_RE = re.compile(r"\{\{([^{]+?)\}\}")
+
+
+def phrase_key(text: str) -> str:
+    """短语归一化键：小写、只留字母/撇号、单空格分隔（与弹卡 JS 一致）。"""
+    return " ".join(re.findall(r"[a-z']+", text.lower()))
+
+
 def wrap_line(line: str, table: dict) -> str:
-    """[[word]] → 黄色高亮可点词元；其余单词也包成可点词元。"""
+    """[[word]] → 黄色高亮可点词元；{{phrase}} → 固定搭配可点短语；
+    其余单词也包成可点词元。"""
+    def words(part: str) -> str:
+        return TOKEN_RE.sub(
+            lambda m: f'<span class="w" data-w="{m.group(0).lower().strip(chr(39))}">{m.group(0)}</span>',
+            part)
+
+    def inner(part: str) -> str:
+        """普通片段：目标词高亮 + 其余词可点。"""
+        out = []
+        for k, seg in enumerate(MARK_RE.split(part)):
+            if k % 2 == 1:
+                word = seg
+                item = gloss_of(word, table)
+                label = f'<span class="tip">{item["pos"]} {item["cn"]}</span>' if item else ""
+                out.append(f'<b><span class="w" data-w="{word.lower()}">{word}</span></b>{label}')
+            else:
+                out.append(words(seg))
+        return "".join(out)
+
     pieces = []
-    for index, part in enumerate(MARK_RE.split(line)):
+    for index, part in enumerate(PHRASE_RE.split(line)):
         if index % 2 == 1:
-            word = part
-            item = gloss_of(word, table)
-            label = f'<span class="tip">{item["pos"]} {item["cn"]}</span>' if item else ""
-            pieces.append(f'<b><span class="w" data-w="{word.lower()}">{word}</span></b>{label}')
-        else:
-            pieces.append(TOKEN_RE.sub(
-                lambda m: f'<span class="w" data-w="{m.group(0).lower().strip(chr(39))}">{m.group(0)}</span>',
-                part))
+            # 短语内部照常处理目标词标记，整体再包一层可点短语
+            pieces.append(f'<span class="phw" data-ph="{phrase_key(part)}">{inner(part)}</span>')
+            continue
+        pieces.append(inner(part))
     return "".join(pieces)
 
 
@@ -146,6 +169,10 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
                 audio_dir / f"l{index:02d}_{line['who']}_{level['code']}.mp3", "audio/mpeg")
     for word in table:
         jobs[("word", word)] = (audio_dir / "words" / (word.replace("'", "_") + ".mp3"), "audio/mpeg")
+    for it in (spec.get("phrases") or []):
+        if isinstance(it, dict) and it.get("ph"):
+            slug = phrase_key(it["ph"]).replace(" ", "_")
+            jobs[("phrase", slug)] = (audio_dir / "phrases" / f"{slug}.mp3", "audio/mpeg")
     for stem, fname in images.items():
         jobs[("img", stem.lower())] = (audio_dir / "img" / fname, _mime_of(fname))
 
@@ -173,6 +200,21 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
 
     word_audio = {w: built[("word", w)] for w in table if built.get(("word", w))}
 
+    # 固定搭配卡：{键: {ph 原文, cn 中文义, note 搭配方式, audio 整短语读音}}
+    phrases: dict = {}
+    for it in (spec.get("phrases") or []):
+        if not (isinstance(it, dict) and it.get("ph")):
+            continue
+        key = phrase_key(it["ph"])
+        slug = key.replace(" ", "_")
+        phrases[key] = {
+            "ph": it["ph"],
+            "cn": it.get("cn", ""),
+            "note": it.get("note", ""),
+            "audio": built.get(("phrase", slug), ""),
+        }
+    phrases = {k: v for k, v in phrases.items() if v["audio"] or v["cn"] or v["note"]}
+
     # 词义配图：spec.images 是 {词干: 文件名}，内嵌后挂到能还原到该词干的词条上。
     art_uri = {stem.lower(): built.get(("img", stem.lower()), "") for stem in images}
     art_uri = {k: v for k, v in art_uri.items() if v}
@@ -183,6 +225,7 @@ def build(spec: dict, audio_dir: Path, allow_missing: bool) -> tuple[dict, list]
                     item["img"] = art_uri[cand]
                     break
     return {"lines": lines, "levels": levels, "words": table, "wordAudio": word_audio,
+            "phrases": phrases,
             "images": {"count": len(art_uri), "from": images_from}}, missing
 
 
@@ -228,6 +271,7 @@ def html_page(spec: dict, payload: dict) -> str:
         levels=json.dumps(levels, ensure_ascii=False),
         words=json.dumps(payload["words"], ensure_ascii=False),
         word_audio=json.dumps(payload["wordAudio"]),
+        phrases=json.dumps(payload.get("phrases") or {}, ensure_ascii=False),
         target=json.dumps(spec.get("target") or [], ensure_ascii=False),
     )
 
@@ -288,6 +332,9 @@ TEMPLATE = """<!DOCTYPE html>
   .tip {{ font-size: 10.5px; color: #c96a5a; margin: 0 3px 0 1px; }}
   .cn {{ font-size: 12.5px; color: #6b7684; line-height: 1.6; margin: 0; padding-left: 9px; border-left: 3px solid #e3ebf4; }}
   .w {{ cursor: pointer; border-radius: 4px; transition: background .12s, box-shadow .12s; }}
+  .phw {{ cursor: pointer; border-bottom: 2px dashed #d98a2b; padding-bottom: 1px; }}
+  .phw:hover {{ background: #fff3dd; border-radius: 4px; }}
+  .phw.hit {{ background: #ffe1ad; border-radius: 4px; }}
   body.dict-on .w:hover {{ background: #d7e9fc; box-shadow: inset 0 -1px 0 #6f9fd4; }}
   .w.hit {{ background: #bfdcff !important; box-shadow: inset 0 -2px 0 #2c5580 !important; }}
   .pop {{ position: fixed; z-index: 60; width: 306px; max-width: calc(100vw - 20px); max-height: min(72vh, 560px); max-height: min(72dvh, 560px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid #dbe4ee; border-radius: 14px; box-shadow: 0 14px 44px rgba(16,36,64,.30); padding: 13px 15px 11px; display: none; left: 0; top: 0; }}
@@ -452,6 +499,8 @@ const LINES = {payload};
 const LEVELS = {levels};
 const DICT = {words};
 const WAU = {word_audio};
+const PHR = {phrases};
+let curPhrase = null;
 const TARGET = new Set({target});
 
 /* 音频播放层：先用 <audio> + Blob URL，播不出来自动切 Web Audio 解码 */
@@ -783,7 +832,8 @@ function openWord(el) {{
   const w = el.dataset.w;
   const found = lookup(w);
   curWordEl = el;
-  document.querySelectorAll('.w.hit').forEach(x => x.classList.remove('hit'));
+  curPhrase = null;
+  document.querySelectorAll('.w.hit, .phw.hit').forEach(x => x.classList.remove('hit'));
   el.classList.add('hit');
 
   if (!found) {{
@@ -822,6 +872,26 @@ function openWord(el) {{
   place(el);
 }}
 
+function openPhrase(el) {{
+  const key = el.dataset.ph;
+  const p = PHR[key];
+  curPhrase = key;
+  document.querySelectorAll('.w.hit, .phw.hit').forEach(x => x.classList.remove('hit'));
+  el.classList.add('hit');
+  popHw.textContent = el.textContent;
+  popTag.style.display = 'none';
+  popPh.textContent = '';
+  popMean.innerHTML = '<span class="pos">搭配</span>' + (p && p.cn ? p.cn : '');
+  if (p && p.note) {{ popSub.style.display = 'block'; popSub.innerHTML = `<b>搭配</b>　${{p.note}}`; }}
+  else popSub.style.display = 'none';
+  popDeriv.style.display = 'none';
+  popForm.textContent = '';
+  popArt.style.display = 'none';
+  popHist.style.display = 'none';
+  pop.classList.add('show');
+  place(el);
+}}
+
 function place(el) {{
   if (window.innerWidth <= 620) {{ pop.style.left = pop.style.top = ''; return; }}
   const r = el.getBoundingClientRect();
@@ -837,8 +907,9 @@ function place(el) {{
 
 function hidePop() {{
   pop.classList.remove('show');
-  document.querySelectorAll('.w.hit').forEach(x => x.classList.remove('hit'));
+  document.querySelectorAll('.w.hit, .phw.hit').forEach(x => x.classList.remove('hit'));
   curWordEl = null;
+  curPhrase = null;
 }}
 
 function speak(w) {{
@@ -852,7 +923,7 @@ function speak(w) {{
   }}
   if (window.speechSynthesis) {{
     const u = new SpeechSynthesisUtterance(w);
-    u.lang = 'en-US';
+    u.lang = 'en-GB';
     u.rate = 0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
@@ -860,6 +931,8 @@ function speak(w) {{
 }}
 
 document.addEventListener('click', e => {{
+  const pEl = e.target.closest('.phw');
+  if (pEl) {{ e.stopPropagation(); e.preventDefault(); openPhrase(pEl); return; }}
   const wEl = e.target.closest('.w');
   if (wEl && dictOn) {{ e.stopPropagation(); e.preventDefault(); openWord(wEl); return; }}
   if (e.target.closest('.lite')) return;
@@ -882,7 +955,10 @@ document.getElementById('liteX').addEventListener('click', closeLite);
 document.addEventListener('keydown', e => {{
   if (e.key === 'Escape') {{ closeLite(); hidePop(); }}
 }});
-document.getElementById('popSpk').addEventListener('click', () => {{ const w = popHw.textContent; if (w) speak(w); }});
+document.getElementById('popSpk').addEventListener('click', () => {{
+  if (curPhrase && PHR[curPhrase] && PHR[curPhrase].audio) {{ AP.play(PHR[curPhrase].audio, null, null); return; }}
+  const w = popHw.textContent; if (w) speak(w);
+}});
 popHist.addEventListener('click', e => {{
   const t = e.target.closest('em'); if (!t) return;
   const el = document.querySelector(`.w[data-w="${{t.dataset.k}}"]`);

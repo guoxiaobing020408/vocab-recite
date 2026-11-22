@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -191,9 +192,37 @@ def copy_materials(src: Path, repo: Path, materials_dir: str, slug: str, overwri
         raise PermissionError(
             f"目标已存在：{dest}；确需覆盖请加 --overwrite"
         )
+
+    # 增量同步（用户 2026-11-22：整目录 rmtree 太慢——这个环境的删除走安全垫片，
+    # 每个文件约 1 秒，240 张缩略图就是 4 分钟）。只删源里已消失的文件，
+    # 变更/新增的逐个覆盖，其余原地不动。
+    ignore = _ignore_intermediates
     if dest.exists():
-        shutil.rmtree(dest)
-    shutil.copytree(src, dest, ignore=_ignore_intermediates)
+        src_files: dict[Path, Path] = {}
+        for dirpath, dirnames, filenames in os.walk(src):
+            skipped = ignore(dirpath, dirnames + filenames)
+            dirnames[:] = [d for d in dirnames if d not in skipped]
+            for name in filenames:
+                if name in skipped:
+                    continue
+                s = Path(dirpath) / name
+                src_files[s.relative_to(src)] = s
+        dst_files: dict[Path, Path] = {
+            p.relative_to(dest): p for p in dest.rglob("*") if p.is_file()}
+        removed = 0
+        for rel in sorted(set(dst_files) - set(src_files)):
+            dst_files[rel].unlink()
+            removed += 1
+        updated = 0
+        for rel, s in src_files.items():
+            d = dest / rel
+            if not d.exists() or d.stat().st_size != s.stat().st_size:
+                d.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(s, d)
+                updated += 1
+        print(f"增量同步：新增/更新 {updated} 个文件，删除 {removed} 个", file=sys.stderr)
+    else:
+        shutil.copytree(src, dest, ignore=_ignore_intermediates)
 
     kept = sorted(p.name for p in dest.rglob("*") if p.is_file())
     if not kept:
