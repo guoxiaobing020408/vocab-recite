@@ -176,7 +176,7 @@ python <skill>/scripts/check_balance.py SPEC --strict
 
 - 只有 autofill 也认不出的篇章特有色词（`kiln` 窑、`glaze` 釉面、`handwork` 手工）才需要查词典手写；这类通常 5–15 个。
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
-- **音色选型（默认值，别退回老音色）**：男声 `en-GB-RyanNeural`、女声 `en-GB-SoniaNeural`、`dict_voice` 用女声。**必须用英音声源**（用户 2026-11-22 明确要求）：词卡音标给的是英音，句子朗读也得是英音，两者要一致。英音没有 Multilingual 版，Ryan/Sonia 是标准 Neural 声源，英式发音自然。别退回 `en-US-*` 美音（用户反馈与英音词卡不符），也别退回更老的 `GuyNeural`/`AriaNeural` News 播音腔。
+- **音色选型（默认值，别退回老音色）**：句子朗读男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感与流畅度明显最好（用户 2026-11-22 实测：英音标准 Neural 声源 Ryan/Sonia 停顿多、机械感重，明确要求句子朗读换回美音 Multilingual）。**但词卡真人音与音标保持英音**：`fetch_pronunciation.py` 默认 accent=uk 不动，词光音标取 uk 字段——词卡是查词典的场合，英音标音；句子是听故事，流畅优先。别退回更老的 `GuyNeural`/`AriaNeural` News 播音腔（机器感重已弃用）。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
 
 ### 第 3.2 步：补词族（派生词，默认做）

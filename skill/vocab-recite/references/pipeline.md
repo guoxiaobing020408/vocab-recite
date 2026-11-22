@@ -7,11 +7,11 @@
   "title": "The Morning Interview",
   "cn_title": "晨间访谈",
   "subtitle": "男女双声 · 四档语速 · 点词查义",
-  "dict_voice": "en-GB-SoniaNeural",
+  "dict_voice": "en-US-AvaMultilingualNeural",
   "target": ["politics", "crashed"],
   "speakers": {
-    "A": {"label": "DANIEL · 主持人（男声）", "voice": "en-GB-RyanNeural", "gender": "male"},
-    "B": {"label": "MARIA · 市长（女声）", "voice": "en-GB-SoniaNeural", "gender": "female"}
+    "A": {"label": "DANIEL · 主持人（男声）", "voice": "en-US-AndrewMultilingualNeural", "gender": "male"},
+    "B": {"label": "MARIA · 市长（女声）", "voice": "en-US-AvaMultilingualNeural", "gender": "female"}
   },
   "levels": [
     {"code": "follow", "name": "跟读", "pause_ms": 1200, "ref": "练习速度，不对应考试", "rate": {"male": -21, "female": -18}}

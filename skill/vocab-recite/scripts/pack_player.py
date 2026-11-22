@@ -923,7 +923,7 @@ function speak(w) {{
   }}
   if (window.speechSynthesis) {{
     const u = new SpeechSynthesisUtterance(w);
-    u.lang = 'en-GB';
+    u.lang = 'en-US';
     u.rate = 0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);

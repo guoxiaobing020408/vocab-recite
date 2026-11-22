@@ -241,7 +241,7 @@ async def run_phrases(spec: dict, out: Path, concurrency: int,
         manifest = load_manifest(out)
     pdir = out / "phrases"
     pdir.mkdir(parents=True, exist_ok=True)
-    voice = spec.get("dict_voice") or "en-GB-SoniaNeural"
+    voice = spec.get("dict_voice") or "en-US-AvaMultilingualNeural"
     rate = "-8%"
     semaphore = asyncio.Semaphore(concurrency)
     failed: list[str] = []
@@ -278,7 +278,7 @@ async def run_words(spec: dict, out: Path, concurrency: int,
         ThreadPoolExecutor(max_workers=max(16, concurrency)))
     words_dir = out / "words"
     words_dir.mkdir(parents=True, exist_ok=True)
-    voice = spec.get("dict_voice") or "en-GB-SoniaNeural"
+    voice = spec.get("dict_voice") or "en-US-AvaMultilingualNeural"
     rate = "-8%"
     semaphore = asyncio.Semaphore(concurrency)
     failed: list[str] = []
@@ -369,7 +369,7 @@ def _all_cached(spec: dict, levels: list, out: Path) -> bool:
             target = out / f"l{index:02d}_{line['who']}_{level['code']}.mp3"
             if cached(target, manifest, sig_of(plain(line["en"]), speaker["voice"], rate)) is None:
                 return False
-    voice = spec.get("dict_voice") or "en-GB-SoniaNeural"
+    voice = spec.get("dict_voice") or "en-US-AvaMultilingualNeural"
     for item in spec["words"]:
         w = item["w"]
         name = w.replace("'", "_") + ".mp3"

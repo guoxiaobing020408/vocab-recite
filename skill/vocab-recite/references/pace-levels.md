@@ -57,4 +57,5 @@ PY
 - 同一说话人连续两句：`pause_ms`
 - 换人说话：`pause_ms × 1.6`
 
-> **2026-11-22 音色变更**：应用户要求（词卡英音音标须与朗读一致）整体换为英音声源 `en-GB-RyanNeural`（男）/ `en-GB-SoniaNeural`（女）。上表 rate 百分比沿用美音时代的标定值，GB 标准声源语感与 Multilingual 相近，如发现某档明显过快/过慢再做一次逐句实测微调。
+> **2026-11-22 音色变更（两次）**：先换英音标准声源 en-GB-RyanNeural/SoniaNeural 试听，用户实测停顿多、机械感重，当天换回美音 Multilingual（Andrew/Ava）。最终分工：句子与搭配朗读用美音 Multilingual（流畅优先），词卡真人音与音标保持英音。上表 rate 标定值对两代声源都适用（换回后实测 wpm 与标定一致）。
+ **2026-11-22 音色变更**：应用户要求（词卡英音音标须与朗读一致）整体换为英音声源 `en-GB-RyanNeural`（男）/ `en-GB-SoniaNeural`（女）。上表 rate 百分比沿用美音时代的标定值，GB 标准声源语感与 Multilingual 相近，如发现某档明显过快/过慢再做一次逐句实测微调。
