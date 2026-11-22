@@ -176,7 +176,7 @@ python <skill>/scripts/check_balance.py SPEC --strict
 
 - 只有 autofill 也认不出的篇章特有色词（`kiln` 窑、`glaze` 釉面、`handwork` 手工）才需要查词典手写；这类通常 5–15 个。
 - `levels` 默认用四档语速（依据与实测值见 `@references/pace-levels.md`），换音色时必须重新标定；
-- **音色选型（默认值，别退回老音色）**：男声 `en-US-AndrewMultilingualNeural`、女声 `en-US-AvaMultilingualNeural`、`dict_voice` 用女声。这三个是微软新一代 Conversation 级音色，真人感明显强于旧的 `GuyNeural`/`AriaNeural`（旧的是 News 播音腔，用户反馈机器感重已弃用）。备选：男声 `BrianMultilingualNeural`（更随意）、女声 `EmmaMultilingualNeural`（更轻快）；同一篇里对话双方必须来自不同音色族，不能都用 Andrew/Ava 系里的同一个。
+- **音色选型（默认值，别退回老音色）**：男声 `en-GB-RyanNeural`、女声 `en-GB-SoniaNeural`、`dict_voice` 用女声。**必须用英音声源**（用户 2026-11-22 明确要求）：词卡音标给的是英音，句子朗读也得是英音，两者要一致。英音没有 Multilingual 版，Ryan/Sonia 是标准 Neural 声源，英式发音自然。别退回 `en-US-*` 美音（用户反馈与英音词卡不符），也别退回更老的 `GuyNeural`/`AriaNeural` News 播音腔。
 - 可直接参照 assets/example-dialogue.json 的完整示例。
 
 ### 第 3.2 步：补词族（派生词，默认做）

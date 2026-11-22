@@ -2,7 +2,7 @@
   "title": "The Morning Interview",
   "cn_title": "晨间访谈",
   "subtitle": "男女双声 · 四档语速 · 点词查义",
-  "dict_voice": "en-US-AvaMultilingualNeural",
+  "dict_voice": "en-GB-SoniaNeural",
   "target": [
     "crash",
     "bare",
@@ -33,12 +33,12 @@
   "speakers": {
     "A": {
       "label": "DANIEL · 主持人（男声）",
-      "voice": "en-US-AndrewMultilingualNeural",
+      "voice": "en-GB-RyanNeural",
       "gender": "male"
     },
     "B": {
       "label": "MARIA · 市长（女声）",
-      "voice": "en-US-AvaMultilingualNeural",
+      "voice": "en-GB-SoniaNeural",
       "gender": "female"
     }
   },
