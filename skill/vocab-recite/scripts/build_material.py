@@ -84,10 +84,16 @@ def gloss_text(item: dict) -> str:
 
 
 def enrich(line: str, table: dict) -> str:
-    """把 [[word]] 换成黄色高亮，释义另起一行放在句下（见 gloss_row）。"""
+    """把 [[word]] 换成黄色高亮、{{phrase}} 换成虚线下划线，释义另起一行放在句下。"""
+    text = html.escape(line)
+    text = re.sub(
+        r"\{\{([^{}]+)\}\}",
+        lambda m: f'<span class="phw">{m.group(1)}</span>',
+        text,
+    )
     return MARK_RE.sub(
         lambda m: f'<b class="w">{html.escape(m.group(1))}</b>',
-        html.escape(line),
+        text,
     )
 
 
@@ -230,6 +236,7 @@ def to_html(spec: dict, table: dict) -> str:
   .scene .tr {{ font-size: 8.6pt; padding: 3px 8px; margin: 0; background: #fff; }}
   .en {{ line-height: 1.72; font-size: 12pt; margin: 0 0 3px 0; text-align: justify; }}
   .en .w {{ background: #ffe27a; border-radius: 3px; padding: 0 4px; font-weight: 700; color: #4a3400; }}
+  .en .phw {{ border-bottom: 1.2px dashed #a8501c; padding: 0 2px; }}
   .turn {{ border-left: 3px solid #dbe4ee; padding-left: 10px; margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }}
   .who {{ display: inline-block; font-size: 7.9pt; font-weight: 700; letter-spacing: .4px; border-radius: 8px; padding: 0 8px; margin: 2px 0 1px 0; }}
   .who.a {{ background: #fbeee2; color: #a2521f; }}

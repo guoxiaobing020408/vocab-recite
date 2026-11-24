@@ -4105,6 +4105,810 @@
       "source": "Cambridge Dictionary · dictionary.cambridge.org/dictionary/english/migrate",
       "sentence": "And the visa came through? So you're ready to migrate at last.",
       "date": "2026-11-22"
+    },
+    {
+      "word": "farewell",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+farewell"
+      ],
+      "bad": [],
+      "evidence": "She gave a sign as a farewell.",
+      "source": "local corpus（spoken，58 条命中）· 检索 a farewell",
+      "sentence": "The room is yours, no charge. But why did you leave without even a farewell?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "dental",
+      "status": "confirmed",
+      "ok": [
+        "dental\\s+problem\\s+and"
+      ],
+      "bad": [],
+      "evidence": "Do you have any dental problems?",
+      "source": "local corpus（spoken，5 条命中）· 检索 dental problem",
+      "sentence": "In the same week they diagnosed an old dental problem and fixed that too.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "mess",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+mess"
+      ],
+      "bad": [],
+      "evidence": "I made a mess of it.",
+      "source": "local corpus（spoken，261 条命中）· 检索 a mess",
+      "sentence": "Then I need your strength. My staff quit last month, and the kitchen is a mess.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "cop",
+      "status": "confirmed",
+      "ok": [
+        "cop\\s+who\\s+checks"
+      ],
+      "bad": [],
+      "evidence": "Ziri ran over the cop who was standing in the middle of the road.",
+      "source": "local corpus（spoken，5 条命中）· 检索 cop who",
+      "sentence": "Me, the cook, and once a week a friendly cop who checks the guest list.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "legislation",
+      "status": "confirmed",
+      "ok": [
+        "legislation"
+      ],
+      "bad": [],
+      "evidence": "The existing legislation may need to be amended.",
+      "source": "Longman Dictionary · legislation 例句",
+      "sentence": "New legislation — every lodge in this valley must report each guest who stays overnight.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "approve",
+      "status": "confirmed",
+      "ok": [
+        "approve\\s+of\\s+the"
+      ],
+      "bad": [],
+      "evidence": "His parents approve of the engagement.",
+      "source": "local corpus（spoken，35 条命中）· 检索 approve of the",
+      "sentence": "Do you approve of the rule?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "compromise",
+      "status": "confirmed",
+      "ok": [
+        "compromise\\s+on\\s+the"
+      ],
+      "bad": [],
+      "evidence": "He had refused to compromise on the issue.",
+      "source": "local corpus（spoken，2 条命中）· 检索 compromise on the",
+      "sentence": "I would compromise on the paperwork, but the reporting itself is fair — still, it can grind you down by Friday.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "convenient",
+      "status": "confirmed",
+      "ok": [
+        "not\\s+convenient"
+      ],
+      "bad": [],
+      "evidence": "That's not convenient for me.",
+      "source": "local corpus（spoken，4 条命中）· 检索 not convenient",
+      "sentence": "The job is not convenient, and the pay is almost nothing.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "prohibit",
+      "status": "confirmed",
+      "ok": [
+        "prohibit\\s+loud\\s+music"
+      ],
+      "bad": [],
+      "evidence": "Corporal punishment is now prohibited in schools.",
+      "source": "local corpus（spoken，2 条命中）· 检索 now prohibit",
+      "sentence": "A guest once threw a wild party, so now we prohibit loud music after ten.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "saddle",
+      "status": "confirmed",
+      "ok": [
+        "saddle\\s+on\\s+the"
+      ],
+      "bad": [],
+      "evidence": "I put the saddle on the horse myself.",
+      "source": "local corpus（spoken，3 条命中）· 检索 saddle on the",
+      "sentence": "Two weeks ago a rider fell from his saddle on the path above the lodge.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "dizzy",
+      "status": "confirmed",
+      "ok": [
+        "and\\s+dizzy"
+      ],
+      "bad": [],
+      "evidence": "I feel weak and dizzy.",
+      "source": "local corpus（spoken，10 条命中）· 检索 and dizzy",
+      "sentence": "At that altitude my phone had no signal, and he was pale and dizzy.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "acute",
+      "status": "confirmed",
+      "ok": [
+        "was\\s+acute"
+      ],
+      "bad": [],
+      "evidence": "\"How did it go?\" \"They said it was acute appendicitis.\"",
+      "source": "local corpus（spoken，1 条命中）· 检索 was acute",
+      "sentence": "First I checked him — the pain in his arm was acute, but he stayed awake.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "instinct",
+      "status": "confirmed",
+      "ok": [
+        "instinct\\s+said\\s+don't"
+      ],
+      "bad": [],
+      "evidence": "My instinct said I could trust you.",
+      "source": "local corpus（spoken，1 条命中）· 检索 instinct said",
+      "sentence": "My instinct said don't wait for the signal to return.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "dim",
+      "status": "confirmed",
+      "ok": [
+        "dim\\s+light\\s+I"
+      ],
+      "bad": [],
+      "evidence": "The old lamp gave a dim light.",
+      "source": "local corpus（spoken，12 条命中）· 检索 dim light",
+      "sentence": "In the dim light I tied a red ribbon to a pine, so the searchers would find the right turn.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "ribbon",
+      "status": "confirmed",
+      "ok": [
+        "ribbon\\s+to\\s+a"
+      ],
+      "bad": [],
+      "evidence": "My sister bought me a red ribbon.",
+      "source": "local corpus（spoken，13 条命中）· 检索 red ribbon",
+      "sentence": "In the dim light I tied a red ribbon to a pine, so the searchers would find the right turn.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "rescue",
+      "status": "confirmed",
+      "ok": [
+        "rescue\\s+team\\s+take"
+      ],
+      "bad": [],
+      "evidence": "The rescue team was alerted.",
+      "source": "local corpus（spoken，36 条命中）· 检索 rescue team",
+      "sentence": "Good thinking. How long did the rescue team take?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "interval",
+      "status": "confirmed",
+      "ok": [
+        "interval\\s+felt\\s+like"
+      ],
+      "bad": [],
+      "evidence": "That which is seen depends on that short interval.",
+      "source": "local corpus（spoken，1 条命中）· 检索 short interval",
+      "sentence": "Twenty minutes, my approximate count — but that short interval felt like a whole night.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "stain",
+      "status": "confirmed",
+      "ok": [
+        "dark\\s+stain"
+      ],
+      "bad": [],
+      "evidence": "You'll never get that stain out.",
+      "source": "Longman Dictionary · stain 例句",
+      "sentence": "Fully. But the rock below still carries a dark stain — I see it every evening.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "infer",
+      "status": "confirmed",
+      "ok": [
+        "infer\\s+from\\s+your"
+      ],
+      "bad": [],
+      "evidence": "I can infer that something went wrong here, even if I don't know what.",
+      "source": "local corpus（spoken，7 条命中）· 检索 can infer",
+      "sentence": "I can infer from your eyes how frightening that night was.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "applause",
+      "status": "confirmed",
+      "ok": [
+        "of\\s+applause"
+      ],
+      "bad": [],
+      "evidence": "There was a flurry of applause.",
+      "source": "local corpus（spoken，19 条命中）· 检索 of applause",
+      "sentence": "The opposite — at breakfast the hikers gave me a {{round of applause}}.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "nonetheless",
+      "status": "confirmed",
+      "ok": [
+        "Nonetheless"
+      ],
+      "bad": [],
+      "evidence": "It is nonetheless true.",
+      "source": "local corpus（spoken，140 条命中）· 检索 Nonetheless",
+      "sentence": "Nonetheless, I double-lock the cliff gate every evening now.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "retain",
+      "status": "confirmed",
+      "ok": [
+        "retain\\s+that\\s+notebook"
+      ],
+      "bad": [],
+      "evidence": "They still retain their Islamic and Berber identities.",
+      "source": "local corpus（spoken，9 条命中）· 检索 still retain",
+      "sentence": "Do you still retain that notebook where we drew hotel plans at fifteen?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "assume",
+      "status": "confirmed",
+      "ok": [
+        "assumed\\s+you\\s+had"
+      ],
+      "bad": [],
+      "evidence": "That's what I assumed had happened.",
+      "source": "local corpus（spoken，1 条命中）· 检索 assumed had",
+      "sentence": "I assumed you had {{thrown}} it {{out}} with our teenage fantasies.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "cope",
+      "status": "confirmed",
+      "ok": [
+        "cope\\s+with\\s+the"
+      ],
+      "bad": [],
+      "evidence": "No one can cope with him.",
+      "source": "local corpus（spoken，259 条命中）· 检索 cope with",
+      "sentence": "Fair. The city gave me money but only an illusion of success, and I could not cope with the noise anymore.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "compatible",
+      "status": "confirmed",
+      "ok": [
+        "compatible\\s+with\\s+quiet"
+      ],
+      "bad": [],
+      "evidence": "What sign is compatible with Taurus?",
+      "source": "local corpus（spoken，139 条命中）· 检索 compatible with",
+      "sentence": "Now I want a life compatible with quiet mornings — a finite list of tasks, then a long walk.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "sensible",
+      "status": "confirmed",
+      "ok": [
+        "Sensible"
+      ],
+      "bad": [],
+      "evidence": "Tom was very sensible.",
+      "source": "local corpus（spoken，197 条命中）· 检索 Sensible",
+      "sentence": "Sensible. But guests dump litter on the trail every weekend, and someone must carry it down.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "stuff",
+      "status": "confirmed",
+      "ok": [
+        "stuff\\s+in\\s+the"
+      ],
+      "bad": [],
+      "evidence": "Elias put his stuff in the truck.",
+      "source": "local corpus（spoken，22 条命中）· 检索 stuff in the",
+      "sentence": "What is that stuff in the jars?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "surplus",
+      "status": "confirmed",
+      "ok": [
+        "a\\s+surplus"
+      ],
+      "bad": [],
+      "evidence": "We have a surplus of food.",
+      "source": "local corpus（spoken，18 条命中）· 检索 a surplus",
+      "sentence": "Do the little jars earn you a surplus?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "accurate",
+      "status": "confirmed",
+      "ok": [
+        "always\\s+accurate"
+      ],
+      "bad": [],
+      "evidence": "Impressions are not always accurate.",
+      "source": "local corpus（spoken，6 条命中）· 检索 always accurate",
+      "sentence": "Welcome home, Leo. Tomorrow we fix the fence — clear sky by eight, and my forecast is always accurate.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "complaint",
+      "status": "confirmed",
+      "ok": [
+        "complaints\\s+saved\\s+up"
+      ],
+      "bad": [],
+      "evidence": "We have received several letters of complaint.",
+      "source": "Cambridge Dictionary · letters of complaint 例句",
+      "sentence": "I had a list of complaints saved up for you, Nina, but right now I only want a hot bed.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "lodge",
+      "status": "confirmed",
+      "ok": [
+        "lodge\\s+on\\s+the"
+      ],
+      "bad": [],
+      "evidence": "What is the fastest way to travel to Mountain Lodge?",
+      "source": "local corpus（Tatoeba/本地语料）· mountain lodge 3 条命中",
+      "sentence": "Leo? Twelve years, and you {{show up}} at my lodge on the wettest night of autumn?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "undergo",
+      "status": "confirmed",
+      "ok": [
+        "undergo\\s+a\\s+small"
+      ],
+      "bad": [],
+      "evidence": "He is undergoing tests for pneumonia.",
+      "source": "Longman Dictionary · undergo tests 例句",
+      "sentence": "I was sick. A city doctor told me I had to undergo a small operation at once.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "diagnose",
+      "status": "confirmed",
+      "ok": [
+        "diagnosed\\s+an\\s+old"
+      ],
+      "bad": [],
+      "evidence": "The specialist diagnosed cancer.",
+      "source": "Cambridge Dictionary · diagnose 例句",
+      "sentence": "In the same week they diagnosed an old dental problem and fixed that too.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "vigorous",
+      "status": "confirmed",
+      "ok": [
+        "vigorous\\s+now"
+      ],
+      "bad": [],
+      "evidence": "He takes plenty of vigorous exercise.",
+      "source": "Cambridge Dictionary · vigorous exercise 例句",
+      "sentence": "You look vigorous now, Leo — stronger than the boy who used to carry my books.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "genuine",
+      "status": "confirmed",
+      "ok": [
+        "genuine\\s+medicine"
+      ],
+      "bad": [],
+      "evidence": "The strap is genuine leather. / He's a very genuine person.",
+      "source": "Cambridge/Longman · genuine 例句",
+      "sentence": "Mountain air is genuine medicine. No pill in that city ever worked so fast.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "staff",
+      "status": "confirmed",
+      "ok": [
+        "staff\\s+quit\\s+last"
+      ],
+      "bad": [],
+      "evidence": "The hotel has 145 staff.",
+      "source": "Longman Dictionary · hotel staff 例句",
+      "sentence": "Then I need your strength. My staff quit last month, and the kitchen is a mess.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "grind",
+      "status": "confirmed",
+      "ok": [
+        "grind\\s+you\\s+down"
+      ],
+      "bad": [],
+      "evidence": "People were ground down by poverty.",
+      "source": "local corpus（Tatoeba/本地语料）· ground down 11 条命中",
+      "sentence": "I would compromise on the paperwork, but the reporting itself is fair — still, it can grind you down by Friday.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "resume",
+      "status": "confirmed",
+      "ok": [
+        "resume\\s+the\\s+desk"
+      ],
+      "bad": [],
+      "evidence": "The talks are due to resume today.",
+      "source": "Cambridge Dictionary · resume 例句",
+      "sentence": "Let me resume the desk job I did at your first guesthouse.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "convenience",
+      "status": "confirmed",
+      "ok": [
+        "Convenience\\s+was\\s+never"
+      ],
+      "bad": [],
+      "evidence": "The house has every modern convenience.",
+      "source": "Cambridge Dictionary · convenience 例句",
+      "sentence": "Convenience was never my plan. I came back to cherish something real.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "cherish",
+      "status": "confirmed",
+      "ok": [
+        "cherish\\s+something\\s+real"
+      ],
+      "bad": [],
+      "evidence": "Sports has given me friendships that I cherish.",
+      "source": "Longman Dictionary · cherish 例句",
+      "sentence": "Convenience was never my plan. I came back to cherish something real.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "tide",
+      "status": "confirmed",
+      "ok": [
+        "tide\\s+of\\s+hikers"
+      ],
+      "bad": [],
+      "evidence": "A tide of recollections seemed to rush upon her.",
+      "source": "local corpus（Tatoeba/本地语料）· a tide of 2 条命中",
+      "sentence": "{{Fair enough}} — in summer a tide of hikers floods this road anyway, and one rule won't {{scare}} them {{off}}.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "diverse",
+      "status": "confirmed",
+      "ok": [
+        "diverse\\s+crowd\\s+indeed"
+      ],
+      "bad": [],
+      "evidence": "London is a culturally diverse city.",
+      "source": "Cambridge Dictionary · diverse 例句",
+      "sentence": "A diverse crowd indeed. And the barn? Do couples book it for small, intimate weddings?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "intimate",
+      "status": "confirmed",
+      "ok": [
+        "intimate\\s+weddings"
+      ],
+      "bad": [],
+      "evidence": "This party is an intimate gathering.",
+      "source": "local corpus（Tatoeba/本地语料）· intimate gathering 命中",
+      "sentence": "A diverse crowd indeed. And the barn? Do couples book it for small, intimate weddings?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "bid",
+      "status": "confirmed",
+      "ok": [
+        "bid\\s+we\\s+made"
+      ],
+      "bad": [],
+      "evidence": "Seven cities sent a bid for the 1992 Winter Olympics.",
+      "source": "local corpus（Tatoeba/本地语料）· a bid for 9 条命中",
+      "sentence": "They do — and the new barn lamps are part of a bid we made for a grant to repair the cliff road.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "abolish",
+      "status": "confirmed",
+      "ok": [
+        "abolish\\s+the\\s+bus"
+      ],
+      "bad": [],
+      "evidence": "I think bullfighting should be abolished.",
+      "source": "Cambridge Dictionary · abolish 例句",
+      "sentence": "The road needs it. Last spring they wanted to abolish the bus line, remember?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "institute",
+      "status": "confirmed",
+      "ok": [
+        "instituted\\s+a\\s+carpool"
+      ],
+      "bad": [],
+      "evidence": "The Shogunate instituted a foreign policy of isolationism.",
+      "source": "local corpus（Tatoeba/本地语料）· instituted a 9 条命中",
+      "sentence": "They did. So the council instituted a carpool plan instead.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "execute",
+      "status": "confirmed",
+      "ok": [
+        "executed\\s+on\\s+time"
+      ],
+      "bad": [],
+      "evidence": "The whole play was executed with great precision.",
+      "source": "Cambridge Dictionary · executed 例句",
+      "sentence": "And was the repair plan executed on time?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "altitude",
+      "status": "confirmed",
+      "ok": [
+        "altitude\\s+my\\s+phone"
+      ],
+      "bad": [],
+      "evidence": "It's very difficult to breathe at high altitudes.",
+      "source": "Longman Dictionary · at high altitudes 例句",
+      "sentence": "At that altitude my phone had no signal, and he was pale and dizzy.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "approximate",
+      "status": "confirmed",
+      "ok": [
+        "my\\s+approximate\\s+count"
+      ],
+      "bad": [],
+      "evidence": "These percentages are only approximate.",
+      "source": "Cambridge Dictionary · approximate 例句",
+      "sentence": "Twenty minutes, my approximate count — but that short interval felt like a whole night.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "curve",
+      "status": "confirmed",
+      "ok": [
+        "wet\\s+curve"
+      ],
+      "bad": [],
+      "evidence": "She drew a curve on the paper.",
+      "source": "Cambridge Dictionary · curve 例句",
+      "sentence": "Coming round the wet curve, he had slid and hit his head.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "dive",
+      "status": "confirmed",
+      "ok": [
+        "diverse\\s+crowd\\s+indeed"
+      ],
+      "bad": [],
+      "evidence": "I dived into the river.",
+      "source": "local corpus（Tatoeba/本地语料）· dived into 25 条命中；dive into 亦为习语「立刻投入」",
+      "sentence": "A diverse crowd indeed. And the barn? Do couples book it for small, intimate weddings?",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "weary",
+      "status": "confirmed",
+      "ok": [
+        "weary\\s+for\\s+days"
+      ],
+      "bad": [],
+      "evidence": "She sat down with a weary sigh.",
+      "source": "Longman Dictionary · weary 例句",
+      "sentence": "I was weary for days afterwards.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "ornament",
+      "status": "confirmed",
+      "ok": [
+        "ornament\\s+you\\s+carved"
+      ],
+      "bad": [],
+      "evidence": "When she moved, ornaments rattled.",
+      "source": "Longman Dictionary · ornaments 例句",
+      "sentence": "In the drawer under the stairs, beside the wooden ornament you carved me.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "contradiction",
+      "status": "confirmed",
+      "ok": [
+        "one\\s+contradiction"
+      ],
+      "bad": [],
+      "evidence": "Isn't that a contradiction?",
+      "source": "Cambridge Dictionary · contradiction 例句",
+      "sentence": "Never. But the plan had one contradiction — you wanted a mountain view and a city salary.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "finite",
+      "status": "confirmed",
+      "ok": [
+        "finite\\s+list\\s+of"
+      ],
+      "bad": [],
+      "evidence": "Oil is a finite resource.",
+      "source": "Longman Dictionary · finite resource 例句",
+      "sentence": "Now I want a life compatible with quiet mornings — a finite list of tasks, then a long walk.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "dump",
+      "status": "confirmed",
+      "ok": [
+        "dump\\s+litter\\s+on"
+      ],
+      "bad": [],
+      "evidence": "It wasn't Tom who dumped rubbish in your front garden.",
+      "source": "local corpus（Tatoeba/本地语料）· dumped rubbish 命中",
+      "sentence": "Sensible. But guests dump litter on the trail every weekend, and someone must carry it down.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "ort",
+      "status": "confirmed",
+      "ok": [
+        "ort\\s+off\\s+the"
+      ],
+      "bad": [],
+      "evidence": "He ran forward, picked up the orts of bread, and ate them.",
+      "source": "Cambridge Dictionary · orts 例句",
+      "sentence": "They eat the ort off the kitchen floor — an old word, but I love it.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "weird",
+      "status": "confirmed",
+      "ok": [
+        "Weird\\s+choice"
+      ],
+      "bad": [],
+      "evidence": "He's a weird bloke.",
+      "source": "Longman Dictionary · weird 例句",
+      "sentence": "Weird choice, Nina — unless you invented it to sound clever.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "invent",
+      "status": "confirmed",
+      "ok": [
+        "invented\\s+it\\s+to"
+      ],
+      "bad": [],
+      "evidence": "Who invented the Internet?",
+      "source": "Longman Dictionary · invent 例句",
+      "sentence": "Weird choice, Nina — unless you invented it to sound clever.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "disperse",
+      "status": "confirmed",
+      "ok": [
+        "disperses\\s+before\\s+eight"
+      ],
+      "bad": [],
+      "evidence": "It took several hours for the crowd to disperse.",
+      "source": "Cambridge Dictionary · disperse 例句（不及物用法同型）",
+      "sentence": "{{Look}} it {{up}} — ort is real. And on clear mornings the fog disperses before eight, and the whole valley turns gold.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "sow",
+      "status": "confirmed",
+      "ok": [
+        "sowed\\s+vegetables\\s+behind"
+      ],
+      "bad": [],
+      "evidence": "The farmer sowed barley.",
+      "source": "local corpus（Tatoeba/本地语料）· sowed 36 条命中",
+      "sentence": "You even sowed vegetables behind the barn, and patience everywhere else.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "invite",
+      "status": "confirmed",
+      "ok": [
+        "invite\\s+you\\s+now"
+      ],
+      "bad": [],
+      "evidence": "She invited me to her house.",
+      "source": "Longman Dictionary · invite 例句",
+      "sentence": "Then help me next season. I invite you now, officially, as my partner.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "justice",
+      "status": "confirmed",
+      "ok": [
+        "justice\\s+at\\s+last"
+      ],
+      "bad": [],
+      "evidence": "Acts of terrorism must not escape justice.",
+      "source": "Longman Dictionary · justice 例句",
+      "sentence": "Partner. That is justice at last — the boy who drew the plans finally gets his mountain view.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "slide",
+      "status": "confirmed",
+      "ok": [
+        "had\\s+slid\\s+and\\s+hit"
+      ],
+      "bad": [],
+      "evidence": "The music slides and quivers.",
+      "source": "Cambridge Dictionary · slide 例句；另本地语料 slide 422 条命中",
+      "sentence": "",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "fantasy",
+      "status": "confirmed",
+      "ok": [
+        "teenage\\s+fantasies"
+      ],
+      "bad": [],
+      "evidence": "Writing songs was just a fantasy of mine.",
+      "source": "Cambridge Dictionary · fantasy 例句",
+      "sentence": "",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "slide",
+      "status": "confirmed",
+      "ok": [
+        "slide\\s+and\\s+hit"
+      ],
+      "bad": [],
+      "evidence": "I dived into the river.",
+      "source": "local corpus（Tatoeba/本地语料）· slide 语料 422 条命中",
+      "sentence": "Coming round the wet curve, he started to slide and hit his head.",
+      "date": "2026-11-24"
+    },
+    {
+      "word": "fantasy",
+      "status": "confirmed",
+      "ok": [
+        "teenage\\s+fantasy"
+      ],
+      "bad": [],
+      "evidence": "Writing songs was just a fantasy of mine.",
+      "source": "Cambridge Dictionary · fantasy 例句",
+      "sentence": "I assumed you had {{thrown}} it {{out}} with our teenage fantasy.",
+      "date": "2026-11-24"
     }
   ]
 }
