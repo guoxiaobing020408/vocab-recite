@@ -264,6 +264,15 @@ def main() -> int:
                                 "seconds": round(time.time() - lib_mark, 1), "tail": lib_out.strip()[-600:]})
         report["library_dir"] = str((lib_root / "library").resolve())
 
+        # 入口主页：把根目录下所有篇目汇总成 index.html（含本篇），
+        # 仓库里的 materials/index.html 由 publish_github 复制后刷新。
+        idx_mark = time.time()
+        idx_rc, idx_out = run_inproc("build_index", ["--root", str(lib_root)])
+        report["steps"].append({"step": "index", "returncode": idx_rc,
+                                "seconds": round(time.time() - idx_mark, 1), "tail": idx_out.strip()[-400:]})
+        if idx_rc == 0:
+            report["index"] = str(lib_root / "index.html")
+
     for step in report["steps"]:
         if step["returncode"] != 0:
             report["ok"] = False

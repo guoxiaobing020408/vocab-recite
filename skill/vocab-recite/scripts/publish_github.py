@@ -234,6 +234,25 @@ def copied_files(dest: Path) -> list[str]:
     return sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file())
 
 
+def refresh_index(repo: Path, materials_dir: str) -> str:
+    """刷新仓库 materials 根目录的入口主页 index.html（篇目增删后重算）。
+
+    返回写入的绝对路径；失败返回空串——主页只是入口，不能拖住成品提交。
+    """
+    base = (repo / materials_dir).resolve()
+    if not base.is_dir():
+        return ""
+    try:
+        here = str(Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import build_index
+        info = build_index.build(base)
+        return info.get("out", "") if info.get("ok") else ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="把成品提交并推送到私有仓库")
     ap.add_argument("material_dir", nargs="?", help="成品目录")
@@ -309,6 +328,13 @@ def main() -> int:
 
     plan["relative_path"] = rel
 
+    # 刷新仓库根目录的入口主页：已推的篇目 + 本次这篇，重新生成 materials/index.html 一并提交
+    index_path = ""
+    if not args.dry_run:
+        index_path = refresh_index(repo, materials_dir)
+        if index_path:
+            plan["index"] = index_path
+
     try:
         ensure_branch(repo, branch)
         ensure_gitattributes(repo)
@@ -333,7 +359,11 @@ def main() -> int:
     else:
         plan["first_push"] = True
 
-    add = run_git(repo, "add", "-A", "--", rel, ".gitattributes")
+    add_targets = [rel, ".gitattributes"]
+    idx_rel = f"{materials_dir}/index.html"
+    if index_path and (repo / idx_rel).exists() and idx_rel not in add_targets:
+        add_targets.append(idx_rel)
+    add = run_git(repo, "add", "-A", "--", *add_targets)
     if add.returncode != 0:
         return fail(EXIT_COMMIT, f"git add 失败：{add.stderr.strip()[:200]}", **plan)
 
