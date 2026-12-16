@@ -1,7 +1,7 @@
 ---
 name: vocab-recite
 description: "把一批英语生词编成简短的语境故事或双人对话，一次产出文字版、A4 背诵页 PDF、可听可点词的单文件网页（内嵌分句音频，四档语速随选），并把成品默认提交到用户的 GitHub 私有仓库。当用户发来生词列表或手写单词照片，说「用这些词编个故事帮我记单词」「做个背单词的 PDF」「这些词做成能听的四级/六级/雅思语速」「点单词能看中文意思」「点词能看词义插画/配图」「把材料传上 GitHub」时使用。四档实测语速不做加速、男女双声、全文每个单词都可点查音标词性中文释义，目标词还带词义插画（主用开源词库 Word Atlas，缺图自动补生成）；生成前会过三道闸口——搭配复核、目标词分布、句子自然度（语序/从句堆叠/常见表达），避免为塞词写出别扭句子。语料复核默认走本地库（345 万句：Tatoeba + 简明维基 + 剑雅真题抽句），零联网毫秒级；生词卡发音优先用真人词典音。"
-version: 2.16.0
+version: 2.17.0
 agent_created: true
 ---
 
@@ -451,7 +451,12 @@ python <skill>/scripts/build_index.py --root <workspace>/vocab-story
 python <skill>/scripts/build_index.py --root ~/WorkBuddy/vocab-recite-repo/materials   # 仓库侧主页
 ```
 
-产物 `<root>/index.html`：单文件离线主页，按日期倒序列出该目录下全部成品（本地 `vocab-story/` 或仓库 `materials/` 都认）。
+产物 `<root>/index.html`：单文件离线主页，按日期倒序列出该目录下全部成品。两种布局都认，链接按实际布局生成：
+
+- **分目录**（本地 `vocab-story/<日期>-<slug>/`）：链接写 `<slug>/<原文件名>`（文件名带空格和中文会做 URL 编码）。
+- **扁平**（仓库 `materials/` 与 NAS 站点）：成品平铺在根目录，链接只写文件名，如 `valley-lodge--listen.html`。
+
+为什么仓库与站点用扁平：nginx 静态托管的 worker 是普通用户，读文件要「每层目录可进入 + 文件可读」；外来的子目录容易丢父目录的 ACL 继承（fnOS 等 NAS 上表现为根目录 index 200、子目录文件全 403），文件名里的空格/中文还要过 URL 编码。单层 + 纯 ASCII 文件名直接绕开这两类问题。
 
 - 每篇一张卡片：标题 + 中文名、日期、句数 / 目标词数 / 形式、背景段（有就显示）、可展开的目标词表，四个入口 **听读页 / 背诵页 / PDF / 文字版**；缺哪件哪件置灰。
 - 顶部有站内搜索（标题、中文名、目标词都能搜），`library/生词复习页.html` 存在时页头多一个直达链接。
@@ -470,6 +475,7 @@ python <skill目录>/scripts/publish_github.py <成品目录> --slug <英文短�
 
 - slug 由英文标题转小写、空格换连字符，例如 `the-morning-interview`。
 - **推上去的就是这个目录里的全部成品**：内嵌音频的听读页 HTML、背诵页 PDF、文字版 Markdown。用户要的"每次生成的故事都进 GitHub"指的就是这三样。推送时脚本顺带把仓库 `materials/index.html`（全部篇目的入口主页，见第 6.6 步）重新生成并一起提交。
+- **仓库 `materials/` 是单层扁平目录**：成品以 `<slug>--listen.html`、`<slug>--recite.html`、`<slug>--print.pdf`、`<slug>--text.md` 直接放在 `materials/` 根下（旧篇的整段音频若还在则为 `<slug>--audio-<follow|cet4|cet6|ielts>.mp3`），不再建 `<slug>/` 子目录；图片、试听稿、截图等中间产物不进仓库。同名已存在时仍需 `--overwrite` 才覆盖。
 - 不推 ZIP。中间文件（spec.json、分句分词音频、wpm.json）由脚本按排除规则自动跳过，不会进仓库。
 - 按退出码给一句话说明，不贴 stderr 原文：`0` 已推送；`2` 未配置仓库、本次只交本地文件；`3` 仓库不可用；`4`/`5` 复制或提交失败；`6` 推送失败但本地提交已保留。
 - **推送失败不阻塞交付。** 三件套这时已经可用，直接在交付里注明"本次未推送到 GitHub，原因：xxx"即可，不要反复重试拖住用户。

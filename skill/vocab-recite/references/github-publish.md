@@ -82,7 +82,7 @@ python <skill目录>/scripts/publish_github.py <成品目录> --slug morning-int
 | `--slug` | 缺省时取成品目录名 |
 | `--dry-run` | 只打印将要提交的内容，不提交不推送 |
 | `--no-push` | 提交到本地，不推送（网络故障时用） |
-| `--overwrite` | 仓库内已有同名目录时允许覆盖；**不加就拒绝并退出码 4** |
+| `--overwrite` | 仓库内已有同 slug 的 `materials/<slug>--*` 文件时允许覆盖；**不加就拒绝并退出码 4** |
 | `--check` | 只检查配置与仓库连通性，不动文件 |
 
 ## 技能本体同步
@@ -90,9 +90,13 @@ python <skill目录>/scripts/publish_github.py <成品目录> --slug morning-int
 仓库里两条线分开，互不覆盖：
 
 ```
-materials/            每次生成的成品，publish_github.py 管
-  2026-11-11-the-night-the-roof-leaned/
-    ...
+materials/            每次生成的成品，publish_github.py 管（单层扁平，无子目录）
+  valley-lodge--listen.html
+  valley-lodge--recite.html
+  valley-lodge--print.pdf
+  valley-lodge--text.md
+  index.html          全部篇目的入口主页（build_index.py 生成）
+  ...
 
 skill/                技能本体，publish_skill.py 管
   vocab-recite/

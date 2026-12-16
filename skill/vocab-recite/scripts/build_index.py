@@ -15,6 +15,12 @@
 产物 <root>/index.html：单文件离线主页（无外链、无依赖），按日期倒序列出全部篇目，
 每篇给「听读页 / 背诵页 / PDF / 文字版」四个入口，附目标词表与站内搜索。
 root/library/生词复习页.html 存在时，页头会多一个直达按钮。
+
+两种布局都认（链接按实际布局生成）：
+- 分目录（本地 vocab-story/<日期>-<slug>/）：链接写「<slug>/<原文件名>」；
+- 扁平（仓库 materials/ 与 NAS 站点）：成品直接平铺在根目录，命名
+  <slug>--listen.html / <slug>--recite.html / <slug>--print.pdf / <slug>--text.md，
+  链接只写文件名。没有子目录、没有空格和中文，nginx 只按根目录 ACL 放行即可。
 """
 from __future__ import annotations
 
@@ -128,15 +134,98 @@ def git_dates(root: Path) -> dict:
             cur = line[2:].strip()
         elif cur and line.strip():
             top = line.strip().split("/")[0]
+            if "--" in top:  # 扁平布局：文件名 <slug>--listen.html 等，slug 取 -- 之前
+                top = top.split("--", 1)[0]
             dates[top] = cur  # log 由新到旧，后写覆盖先写 → 留下最早那次
     return dates
 
 
+# 扁平布局的成品后缀 → 内部键；也用于 publish_github.py 的命名
+FLAT_FILE_SUFFIXES = (
+    ("listen", "--listen.html"),
+    ("recite", "--recite.html"),
+    ("md", "--text.md"),
+    ("pdf", "--print.pdf"),
+)
+
+
+def _fill_story(story: dict, files: dict[str, Path], source_dir: Path | None,
+                gdates: dict, root: Path) -> dict:
+    """把一篇的标题、统计、目标词、日期补齐。分目录时 source_dir 非空，扁平为 None。"""
+    slug = story["slug"]
+    for key, path in files.items():
+        if path and path.exists():
+            story["files"][key] = path.name if source_dir is None else f"{source_dir.name}/{path.name}"
+    spec_path = (source_dir / "spec.json") if source_dir is not None else None
+    md = files.get("md")
+
+    if spec_path is not None and spec_path.exists():
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        story["title"] = spec.get("title") or slug
+        story["cn_title"] = spec.get("cn_title") or ""
+        story["sentences"] = len(spec.get("lines") or [])
+        story["target"] = [w if isinstance(w, str) else w.get("w", "") for w in (spec.get("target") or [])]
+        story["target"] = [w for w in story["target"] if w]
+        intro = spec.get("intro") or {}
+        if isinstance(intro, dict):
+            story["intro_en"] = (intro.get("en") or "").strip()
+            story["intro_cn"] = (intro.get("cn") or "").strip()
+        speakers = spec.get("speakers") or {}
+        n_spk = len(speakers) if isinstance(speakers, dict) else 0
+        if n_spk >= 2:
+            story["kind"] = f"{n_spk} 人对话"
+        elif n_spk == 1:
+            story["kind"] = "独白"
+        elif (spec.get("subtitle") or ""):
+            story["kind"] = "语境故事"
+    elif md:
+        story.update({k: v for k, v in parse_md(md).items() if v})
+        story["kind"] = story.get("kind") or "语境故事"
+
+    m = DATE_RE.match(slug)
+    if m:
+        story["date"] = m.group(1)
+    elif gdates.get(slug):
+        story["date"] = gdates[slug]
+    else:
+        anchor = next((p for p in (files.get("listen"), md, files.get("pdf")) if p and p.exists()), None)
+        story["date"] = datetime.fromtimestamp((anchor or root).stat().st_mtime).strftime("%Y-%m-%d")
+    if not story["title"]:
+        story["title"] = slug
+    return story
+
+
+def _new_story(slug: str) -> dict:
+    return {"slug": slug, "title": slug, "cn_title": "", "kind": "", "sentences": 0,
+            "target": [], "intro_en": "", "intro_cn": "", "date": "", "files": {}}
+
+
 def collect(root: Path) -> list[dict]:
-    stories: list[dict] = []
     gdates = git_dates(root)
+    stories: list[dict] = []
+    seen: set[str] = set()
+
+    # 1) 扁平布局：根目录下 <slug>--listen.html / --recite.html / --text.md / --print.pdf
+    flat: dict[str, dict[str, Path]] = {}
+    for p in sorted(root.iterdir()):
+        if not p.is_file():
+            continue
+        for key, suffix in FLAT_FILE_SUFFIXES:
+            if p.name.endswith(suffix) and len(p.name) > len(suffix):
+                slug = p.name[:-len(suffix)]
+                if slug:
+                    flat.setdefault(slug, {})[key] = p
+                break
+    for slug, files in sorted(flat.items()):
+        if "listen" not in files and "md" not in files:
+            continue
+        story = _fill_story(_new_story(slug), files, None, gdates, root)
+        stories.append(story)
+        seen.add(slug)
+
+    # 2) 分目录布局（本地 vocab-story/<日期>-<slug>/），已在扁平里出现的 slug 不重复收
     for sub in sorted(root.iterdir()):
-        if not sub.is_dir() or sub.name in SKIP_DIRS or sub.name.startswith((".", "_")):
+        if not sub.is_dir() or sub.name in SKIP_DIRS or sub.name.startswith((".", "_")) or sub.name in seen:
             continue
         listen = next(iter(sorted(sub.glob("*听读页*.html"))), None)
         recite = next(iter(sorted(sub.glob("*背诵页*.html"))), None)
@@ -145,47 +234,8 @@ def collect(root: Path) -> list[dict]:
         spec_path = sub / "spec.json"
         if not (listen or spec_path):
             continue
-
-        story = {"slug": sub.name, "title": sub.name, "cn_title": "", "kind": "", "sentences": 0,
-                 "target": [], "intro_en": "", "intro_cn": "", "date": "", "files": {}}
-        for key, path in (("listen", listen), ("recite", recite), ("pdf", pdf), ("md", md)):
-            if path and path.exists():
-                story["files"][key] = f"{sub.name}/{path.name}"
-
-        if spec_path.exists():
-            spec = json.loads(spec_path.read_text(encoding="utf-8"))
-            story["title"] = spec.get("title") or sub.name
-            story["cn_title"] = spec.get("cn_title") or ""
-            story["sentences"] = len(spec.get("lines") or [])
-            story["target"] = [w if isinstance(w, str) else w.get("w", "") for w in (spec.get("target") or [])]
-            story["target"] = [w for w in story["target"] if w]
-            intro = spec.get("intro") or {}
-            if isinstance(intro, dict):
-                story["intro_en"] = (intro.get("en") or "").strip()
-                story["intro_cn"] = (intro.get("cn") or "").strip()
-            speakers = spec.get("speakers") or {}
-            n_spk = len(speakers) if isinstance(speakers, dict) else 0
-            if n_spk >= 2:
-                story["kind"] = f"{n_spk} 人对话"
-            elif n_spk == 1:
-                story["kind"] = "独白"
-            elif (spec.get("subtitle") or ""):
-                story["kind"] = "语境故事"
-        elif md:
-            story.update({k: v for k, v in parse_md(md).items() if v})
-            story["kind"] = story.get("kind") or "语境故事"
-
-        m = DATE_RE.match(sub.name)
-        if m:
-            story["date"] = m.group(1)
-        elif gdates.get(sub.name):
-            story["date"] = gdates[sub.name]
-        else:
-            anchor = (listen or md or sub).stat().st_mtime
-            story["date"] = datetime.fromtimestamp(anchor).strftime("%Y-%m-%d")
-        if not story["title"]:
-            story["title"] = story["slug"]
-        stories.append(story)
+        files = {"listen": listen, "recite": recite, "pdf": pdf, "md": md}
+        stories.append(_fill_story(_new_story(sub.name), files, sub, gdates, root))
 
     stories.sort(key=lambda s: (s["date"], s["slug"]), reverse=True)
     return stories

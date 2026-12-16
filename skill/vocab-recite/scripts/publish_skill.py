@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import filecmp
 import json
 import shutil
 import subprocess
@@ -67,16 +68,34 @@ def read_front_matter(skill_dir: Path) -> dict:
 
 
 def sync_tree(src: Path, dest: Path) -> int:
-    """清空目标后整目录复制，返回复制的文件数。只动 skill/<name>，不碰别的技能。"""
-    if dest.exists():
-        for child in dest.iterdir():
-            if child.is_dir() and not child.is_symlink():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
+    """增量同步技能包到仓库，返回同步的文件数。只动 skill/<name>，不碰别的技能。
+
+    不整目录清空重建：这个环境的删除走安全垫片，一次删 ≥50 个文件会被拦下，
+    整目录 rmtree 曾把仓库里的技能删掉一半。这里只做「复制新增/变化的、
+    删除源里已不存在的」，单次删除量等于真正下线的文件数，远低于阈值。
+    """
+    def ignored(rel: Path) -> bool:
+        return any(part in {"__pycache__", ".cache", ".DS_Store", "Thumbs.db"} or part.endswith(".pyc")
+                   for part in rel.parts)
+
+    src_files = {p.relative_to(src): p for p in src.rglob("*") if p.is_file() and not ignored(p.relative_to(src))}
     dest.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(src, dest, ignore=IGNORE, dirs_exist_ok=True)
-    return sum(1 for p in dest.rglob("*") if p.is_file())
+
+    for p in list(dest.rglob("*")):
+        if p.is_file() and p.relative_to(dest) not in src_files:
+            p.unlink()
+    for d in sorted((x for x in dest.rglob("*") if x.is_dir()), key=lambda x: len(x.parts), reverse=True):
+        try:
+            d.rmdir()  # 只删得掉空目录
+        except OSError:
+            pass
+
+    for rel, s in sorted(src_files.items()):
+        d = dest / rel
+        if not d.exists() or not filecmp.cmp(s, d, shallow=False):
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(s, d)
+    return len(src_files)
 
 
 def main() -> int:

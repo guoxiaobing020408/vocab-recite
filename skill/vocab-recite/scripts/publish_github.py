@@ -180,58 +180,76 @@ def fallback_push_via_api(repo: Path, branch: str) -> dict:
     return {"ok": proc.returncode == 0, "code": proc.returncode, "tail": tail}
 
 
-def copy_materials(src: Path, repo: Path, materials_dir: str, slug: str, overwrite: bool) -> Path:
+AUDIO_LEVELS = {"跟读": "follow", "四级": "cet4", "六级": "cet6", "雅思": "ielts"}
+
+
+def flat_suffix(name: str) -> str:
+    """成品文件名 → 仓库扁平命名后缀（<slug>--listen.html 等）。非成品返回空串。
+
+    仓库 materials/ 与 NAS 站点是单层扁平目录：没有子目录、没有空格和中文，
+    nginx 静态托管只依赖根目录的 ACL，不会因为外来子目录丢继承而 403。
+    图片、试听稿、test 截图等中间产物一律不收；旧的整段 MP3 若还在则保留为 --audio-<level>.mp3。
+    """
+    if name.endswith(".html") and "听读页" in name:
+        return "--listen.html"
+    if name.endswith(".html") and "背诵页" in name:
+        return "--recite.html"
+    if name.endswith(".md") and "文字版" in name:
+        return "--text.md"
+    if name.endswith(".pdf"):
+        return "--print.pdf"
+    for cn, level in AUDIO_LEVELS.items():
+        if name.endswith(f"-{cn}.mp3"):
+            return f"--audio-{level}.mp3"
+    return ""
+
+
+def copy_materials(src: Path, repo: Path, materials_dir: str, slug: str, overwrite: bool) -> list[Path]:
+    """把一篇成品平铺进仓库 materials/ 根目录：<slug>--listen.html、<slug>--recite.html……
+
+    只增删改以 <slug>-- 开头的文件，不碰其他篇；返回写入的扁平文件绝对路径。
+    """
     base = (repo / materials_dir).resolve()
     base.mkdir(parents=True, exist_ok=True)
-    dest = (base / slug).resolve()
+    repo_root = repo.resolve()
+    if base != repo_root and repo_root not in base.parents:
+        raise RuntimeError(f"目标路径越界，拒绝写入：{base}")
 
-    # 只允许删除 materials_dir 下、与 slug 同名的目录
-    if dest == base or base not in dest.parents:
-        raise RuntimeError(f"目标路径越界，拒绝写入：{dest}")
-    if dest.exists() and not overwrite:
+    mapping: dict[str, Path] = {}
+    for dirpath, _dirnames, filenames in os.walk(src):
+        for name in filenames:
+            suffix = flat_suffix(name)
+            if not suffix:
+                continue
+            key = f"{slug}{suffix}"
+            if key in mapping:
+                raise RuntimeError(f"成品目录里有多个文件会映射到同一个仓库名 {key}：{mapping[key]} / {name}")
+            mapping[key] = Path(dirpath) / name
+    if not mapping:
+        raise RuntimeError(f"成品目录里没有可推送的文件：{src}")
+
+    existing = sorted(p for p in base.glob(f"{slug}--*") if p.is_file())
+    if existing and not overwrite:
         raise PermissionError(
-            f"目标已存在：{dest}；确需覆盖请加 --overwrite"
+            f"目标已存在：{base / (slug + '--*')}；确需覆盖请加 --overwrite"
         )
 
-    # 增量同步（用户 2026-11-22：整目录 rmtree 太慢——这个环境的删除走安全垫片，
-    # 每个文件约 1 秒，240 张缩略图就是 4 分钟）。只删源里已消失的文件，
-    # 变更/新增的逐个覆盖，其余原地不动。
-    ignore = _ignore_intermediates
-    if dest.exists():
-        src_files: dict[Path, Path] = {}
-        for dirpath, dirnames, filenames in os.walk(src):
-            skipped = ignore(dirpath, dirnames + filenames)
-            dirnames[:] = [d for d in dirnames if d not in skipped]
-            for name in filenames:
-                if name in skipped:
-                    continue
-                s = Path(dirpath) / name
-                src_files[s.relative_to(src)] = s
-        dst_files: dict[Path, Path] = {
-            p.relative_to(dest): p for p in dest.rglob("*") if p.is_file()}
-        removed = 0
-        for rel in sorted(set(dst_files) - set(src_files)):
-            dst_files[rel].unlink()
+    removed = 0
+    for old in existing:
+        if old.name not in mapping:
+            old.unlink()
             removed += 1
-        updated = 0
-        for rel, s in src_files.items():
-            d = dest / rel
-            if not d.exists() or d.stat().st_size != s.stat().st_size:
-                d.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(s, d)
-                updated += 1
-        print(f"增量同步：新增/更新 {updated} 个文件，删除 {removed} 个", file=sys.stderr)
-    else:
-        shutil.copytree(src, dest, ignore=_ignore_intermediates)
 
-    kept = sorted(p.name for p in dest.rglob("*") if p.is_file())
-    if not kept:
-        raise RuntimeError(f"成品目录里没有可推送的文件：{src}")
-    return dest
-
-
-def copied_files(dest: Path) -> list[str]:
-    return sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file())
+    updated = 0
+    written: list[Path] = []
+    for key, s in sorted(mapping.items()):
+        d = base / key
+        if (not d.exists()) or d.stat().st_size != s.stat().st_size:
+            shutil.copy2(s, d)
+            updated += 1
+        written.append(d)
+    print(f"扁平同步：新增/更新 {updated} 个文件，清理旧文件 {removed} 个", file=sys.stderr)
+    return written
 
 
 def refresh_index(repo: Path, materials_dir: str) -> str:
@@ -309,20 +327,15 @@ def main() -> int:
     plan = {"repo_path": str(repo), "slug": slug, "branch": branch,
             "materials_dir": materials_dir, "source": str(src), **info}
 
-    # 成品目录本身就在仓库内：原地提交
-    in_place = repo.resolve() in src.parents or repo.resolve() == src
+    if repo.resolve() in src.parents or repo.resolve() == src:
+        return fail(EXIT_COPY, "成品目录不能位于仓库内：materials/ 已改为扁平布局，请从生成目录发布", **plan)
 
     try:
-        if in_place:
-            target = src
-            rel = target.relative_to(repo.resolve()).as_posix()
-        else:
-            rel = f"{materials_dir}/{slug}"
-            target = repo / rel
-            if not args.dry_run:
-                target = copy_materials(src, repo, materials_dir, slug, args.overwrite)
-                plan["pushed_files"] = copied_files(target)
-            plan["copied_to"] = str(target)
+        rel = f"{materials_dir}/{slug}--*"
+        if not args.dry_run:
+            written = copy_materials(src, repo, materials_dir, slug, args.overwrite)
+            plan["pushed_files"] = [p.name for p in written]
+        plan["copied_to"] = str((repo / materials_dir).resolve())
     except Exception as exc:  # noqa: BLE001
         return fail(EXIT_COPY, str(exc), **plan)
 
@@ -359,9 +372,9 @@ def main() -> int:
     else:
         plan["first_push"] = True
 
-    add_targets = [rel, ".gitattributes"]
+    add_targets = [materials_dir, ".gitattributes"]
     idx_rel = f"{materials_dir}/index.html"
-    if index_path and (repo / idx_rel).exists() and idx_rel not in add_targets:
+    if index_path and (repo / idx_rel).exists():
         add_targets.append(idx_rel)
     add = run_git(repo, "add", "-A", "--", *add_targets)
     if add.returncode != 0:

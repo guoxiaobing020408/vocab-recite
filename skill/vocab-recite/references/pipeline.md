@@ -127,4 +127,4 @@ Python 3.8）；默认的 `python` 是 3.13 且只有 pypdf，同样 23 册要�
 
 根目录另有 `index.html`（`build_index.py` 生成，`run_all.py` 收尾自动跑）：全部篇目的入口主页，每篇给听读页/背诵页/PDF/文字版四个入口，带搜索与目标词表。仓库侧 `materials/index.html` 由 `publish_github.py` 推送时自动刷新。
 
-同一目录也是推送单元：`publish_github.py` 复制时自动跳过 `spec.json`、`wpm.json`、`.audio_manifest.json`、`words/`、`audio*/`、`wordaudio*/`、`__pycache__`、`*.pyc`，以及分句音频 `l01_A_cet4.mp3` 这类中间文件；整段 MP3 现在按中间产物排除，也不进仓库。所以中间文件可以放心留在同一目录里。
+同一目录也是推送单元：`publish_github.py` 只挑出成品（听读页/背诵页 HTML、文字版 MD、PDF；旧篇的整段 MP3 若有也保留），以 `<slug>--listen.html` / `--recite.html` / `--print.pdf` / `--text.md` 平铺拷进仓库 `materials/` 根目录，其余 `spec.json`、`wpm.json`、`img/`、分句音频 `l01_A_cet4.mp3` 等中间文件一律不进仓库。所以中间文件可以放心留在同一目录里。仓库侧 `materials/index.html` 由 `publish_github.py` 推送时自动刷新，链接直接指向这些扁平文件名。
